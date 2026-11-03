@@ -1,0 +1,24 @@
+# Datos y artefactos pesados (nunca al repositorio; plan v1.3, regla D-H3)
+data/
+runs/
+modelo_congelado/
+registros/duplicados_mosaicos/
+registros/gradcam_interna/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.dcm
+
+# Entorno
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,19 @@
+[project]
+name = "tesis-tb-validacion-externa"
+version = "0.1.0"
+description = "Modelo CNN para radiografías de tórax compatibles con TB pulmonar activa y su validación externa retrospectiva en el HNERM (tesis USIL)"
+requires-python = ">=3.13,<3.14"
+authors = [
+  { name = "William Jheampiere Pinedo Millones" },
+  { name = "Jair Florentino Saavedra García" },
+]
+# Las dependencias fijadas viven en entorno/requirements.txt (paso 0.2)
+# y se sellan en entorno/requirements.lock en el paso 3.3.
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv]
+package = false
