@@ -25,3 +25,43 @@ descarga:
   lineas_esperadas:
     entrenamiento: 6600
     validacion: 1800
+
+auditoria:
+  ficha: registros/ficha_auditoria_tbx11k.csv
+  notas: registros/ficha_auditoria_tbx11k_notas.md
+  recuentos: registros/auditoria_recuentos.json
+  # Particiones oficiales usadas (la prueba oficial no se usa: sin etiquetas públicas).
+  particiones_oficiales:
+    entrenamiento: lists/TBX11K_train.txt
+    validacion: lists/TBX11K_val.txt
+  # Carpeta de la imagen -> categoría publicada (las imágenes tb se resuelven por sus cajas).
+  carpeta_a_categoria:
+    health: sana
+    sick: enferma_sin_tb
+  # Etiquetas de caja de TBX11K (annotations/xml/<id>.xml, campo <name>).
+  etiqueta_caja_activa: ActiveTuberculosis
+  etiqueta_caja_latente: ObsoletePulmonaryTuberculosis
+  # D-H5: imágenes tb sin cajas aprobadas explícitamente. Cualquier otra imagen tb
+  # sin cajas detiene el paso (no se improvisa).
+  tb_sin_anotacion_aprobadas: [tb1199]
+  # Tabla 3: categoría publicada -> clase del estudio (1 positiva, 0 negativa, excluida).
+  mapeo_clase:
+    sana: 0
+    enferma_sin_tb: 0
+    activa: 1
+    activa_y_latente: 1
+    latente: excluida
+    tb_sin_anotacion: excluida
+  # Tabla 3: recuentos esperados (Liu et al., 2024).
+  recuentos_esperados:
+    entrenamiento: {sana: 3000, enferma_sin_tb: 3000, activa: 473, activa_y_latente: 23, latente: 104, tb_sin_anotacion: 0}
+    validacion:    {sana: 800,  enferma_sin_tb: 800,  activa: 157, activa_y_latente: 7,  latente: 36,  tb_sin_anotacion: 0}
+  elegibles_esperados:
+    entrenamiento: {total: 6496, positivas: 496}
+    validacion:    {total: 1764, positivas: 164}
+  # Diferencias con la Tabla 3 ya revisadas y aprobadas por los tesistas.
+  diferencias_aprobadas:
+    - {particion: entrenamiento, categoria: latente, esperado: 104, observado: 103, decision: D-H5}
+    - {particion: entrenamiento, categoria: tb_sin_anotacion, esperado: 0, observado: 1, decision: D-H5}
+  # Integridad de imagen (paso 1.3)
+  dimensiones_esperadas: [512, 512]
