@@ -33,5 +33,17 @@ La especificación de cada paso está en [`docs/PLAN_DESARROLLO_HERMES_v1.3.md`]
 - Etiquetas de los hitos: `particion-congelada`, `modelo-congelado`, `prueba-interna-evaluada`.
 - Semillas: partición 2026; entrenamiento 1, 2 y 3; bootstrap 2027.
 
+## Entorno (paso 0.2)
+Windows 11 nativo, RTX 3060, Python 3.13.16 con `uv`:
+
+```bash
+python -m uv venv --python 3.13.16 .venv
+python -m uv pip install --python .venv/Scripts/python.exe --index-strategy unsafe-best-match -r entorno/requirements.txt
+env -u PYTHONPATH .venv/Scripts/python.exe entorno/verificar_entorno.py   # debe terminar en "ENTORNO OK"
+env -u PYTHONPATH .venv/Scripts/python.exe -m pytest -q
+```
+
+`PYTHONPATH` debe estar vacío: Hermes exporta su propio entorno, que contaminaría las versiones. `verificar_entorno.py` falla si lo detecta.
+
 ## Datos
 TBX11K (Liu et al., 2024), licencia CC BY 4.0, https://mmcheng.net/tb. Se descarga a mano en `data/raw/`.

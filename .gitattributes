@@ -1,0 +1,7 @@
+# Fin de línea uniforme en el repositorio.
+* text=auto eol=lf
+# Registros: byte a byte, porque sus SHA-256 se verifican.
+registros/** -text
+entorno/requirements.lock -text
+*.png binary
+*.pdf binary
