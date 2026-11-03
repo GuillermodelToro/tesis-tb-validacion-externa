@@ -106,6 +106,8 @@ Verificado cuando: existen la ficha de auditoría (Anexo E) y la partición cong
 - Verificación: `pytest tests/test_duplicados.py`. Usa imágenes sintéticas: una copia exacta y una ligeramente modificada deben detectarse, y dos imágenes distintas no.
 - Archivos: `src/datos/duplicados.py`, `tests/test_duplicados.py`.
 - Bloqueado por: 1.3.
+- **D-H8 (respondida 03/11/2026):** la regla «misma partición: se conserva el menor id» también se aplica **dentro de la validación oficial**. La prueba interna puede quedar por debajo de 1 764 imágenes (hay 8 pares repetidos, todos `enferma_sin_tb`). Las 164 positivas no cambian. La diferencia se documenta en la ficha E y en `duplicados_resumen.json`.
+- **Hallazgo 1.4 (03/11/2026), pendiente de decisión:** pHash de 64 bits con Hamming ≤ 5 da 2 840 pares (126 exactos y 2 714 casi duplicados). La revisión de mosaicos muestra que casi todos los casi duplicados son pacientes distintos. La planilla trae la columna `correlacion` (ayuda para revisar, no decide) y está ordenada de mayor a menor. Hay 116 casi duplicados con correlación ≥ 0,95 y 27 con ≥ 0,995.
 - **D-H4 (respondida): un tesista confirma a ojo.** Hermes genera `duplicados_candidatos.csv` con la columna `confirmado` vacía y **se detiene**. El tesista revisa los mosaicos y llena la columna con `si` o `no`. Hermes continúa cuando no quede ninguna celda vacía. Los duplicados exactos por SHA-256 se confirman solos.
 
 #### Paso 1.5: Partición de desarrollo y congelamiento (Tamaño: S)
@@ -304,7 +306,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | Fase | Estado |
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
-| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. En curso: 1.4 |
+| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. En curso: 1.4, detenido en D-H4 (confirmación visual) |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |
@@ -343,6 +345,7 @@ Ninguno de estos cambios toca la Tabla 9, el espacio de búsqueda ni la regla de
 5. **Paso 2.2:** determinismo ampliado (`cudnn.deterministic`, `use_deterministic_algorithms` y `CUBLAS_WORKSPACE_CONFIG`).
 6. **Paso 5.1:** se programa en las semanas 3–7 para que no bloquee el H3.
 7. **D-I5:** respaldo de `registros/` y `entorno/` en Google Drive.
+9. **D-H8** (paso 1.4): duplicados dentro de la prueba interna resueltos con la regla de menor id.
 8. **D-H5, D-H6 y D-H7** (paso 1.1): tb1199 sin anotación, copia a `data/raw/TBX11K` y manifiesto SHA-256 en lugar del .zip.
 
 ## Respaldo en Drive (D-I5)

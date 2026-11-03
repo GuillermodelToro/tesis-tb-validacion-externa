@@ -65,3 +65,18 @@ auditoria:
     - {particion: entrenamiento, categoria: tb_sin_anotacion, esperado: 0, observado: 1, decision: D-H5}
   # Integridad de imagen (paso 1.3)
   dimensiones_esperadas: [512, 512]
+
+duplicados:
+  candidatos: registros/duplicados_candidatos.csv
+  mosaicos: registros/duplicados_mosaicos     # fuera de Git
+  resumen: registros/duplicados_resumen.json
+  hash_tamano: 8                              # pHash de 64 bits (imagehash.phash, hash_size=8)
+  hamming_max: 5                              # casi duplicado si distancia <= 5
+  alcance: elegibles                          # solo filas con clase_estudio != excluida
+  # Resolución (D-H4 y plan v1.3, paso 1.4):
+  #  - par entrenamiento <-> validación: se elimina la copia del entrenamiento;
+  #  - par dentro de una partición: se conserva el menor id_imagen.
+  #  Los exactos (SHA-256) se confirman solos; los casi duplicados los confirma un tesista.
+  # D-H8 (03/11/2026): la regla «misma partición» también se aplica dentro de la validación
+  # oficial (prueba interna); la diferencia con 1 764 se documenta en la ficha E.
+  resolver_dentro_de_prueba_interna: true
