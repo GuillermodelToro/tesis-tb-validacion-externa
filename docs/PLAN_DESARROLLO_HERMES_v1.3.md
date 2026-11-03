@@ -304,7 +304,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | Fase | Estado |
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
-| 1 TBX11K y partición (H2) | 1.1 completo (03/11/2026). En curso: 1.2 |
+| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. En curso: 1.4 |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |

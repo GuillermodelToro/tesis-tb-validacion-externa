@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-11-03T01:34:14-05:00",
+  "n_filas": 8400,
+  "recuentos_observados": {
+    "entrenamiento": {
+      "activa": 473,
+      "latente": 103,
+      "activa_y_latente": 23,
+      "tb_sin_anotacion": 1,
+      "sana": 3000,
+      "enferma_sin_tb": 3000
+    },
+    "validacion": {
+      "latente": 36,
+      "activa": 157,
+      "activa_y_latente": 7,
+      "sana": 800,
+      "enferma_sin_tb": 800
+    }
+  },
+  "recuentos_esperados_tabla3": {
+    "entrenamiento": {
+      "sana": 3000,
+      "enferma_sin_tb": 3000,
+      "activa": 473,
+      "activa_y_latente": 23,
+      "latente": 104,
+      "tb_sin_anotacion": 0
+    },
+    "validacion": {
+      "sana": 800,
+      "enferma_sin_tb": 800,
+      "activa": 157,
+      "activa_y_latente": 7,
+      "latente": 36,
+      "tb_sin_anotacion": 0
+    }
+  },
+  "elegibles_observados": {
+    "entrenamiento": {
+      "total": 6496,
+      "positivas": 496
+    },
+    "validacion": {
+      "total": 1764,
+      "positivas": 164
+    }
+  },
+  "elegibles_esperados_tabla3": {
+    "entrenamiento": {
+      "total": 6496,
+      "positivas": 496
+    },
+    "validacion": {
+      "total": 1764,
+      "positivas": 164
+    }
+  },
+  "diferencias_aprobadas": [
+    {
+      "particion": "entrenamiento",
+      "categoria": "latente",
+      "esperado": 104,
+      "observado": 103,
+      "decision": "D-H5"
+    },
+    {
+      "particion": "entrenamiento",
+      "categoria": "tb_sin_anotacion",
+      "esperado": 0,
+      "observado": 1,
+      "decision": "D-H5"
+    }
+  ],
+  "diferencias_no_aprobadas": [],
+  "imagenes_corruptas": [],
+  "imagenes_fuera_de_512x512": [],
+  "modos_de_imagen": {
+    "RGB": 8400
+  },
+  "resultado": "OK"
+}
