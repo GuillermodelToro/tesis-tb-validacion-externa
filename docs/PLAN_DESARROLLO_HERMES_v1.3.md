@@ -300,8 +300,8 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 ## Progreso
 | Fase | Estado |
 | --- | --- |
-| 0 Entorno | Pendiente |
-| 1 TBX11K y partición (H2) | Pendiente |
+| 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
+| 1 TBX11K y partición (H2) | Detenida en 1.1: falta el .zip de TBX11K en `data/raw/` (paso humano D-H1) |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |
@@ -340,3 +340,6 @@ Ninguno de estos cambios toca la Tabla 9, el espacio de búsqueda ni la regla de
 5. **Paso 2.2:** determinismo ampliado (`cudnn.deterministic`, `use_deterministic_algorithms` y `CUBLAS_WORKSPACE_CONFIG`).
 6. **Paso 5.1:** se programa en las semanas 3–7 para que no bloquee el H3.
 7. **D-I5:** respaldo de `registros/` y `entorno/` en Google Drive.
+
+## Respaldo en Drive (D-I5)
+Carpeta privada «Tesis TB - respaldos» (id `1KLO708DEb3fx3cuF61DXbchx5xihw3og`), con las subcarpetas `entorno/` y `registros/`. Solo se respaldan archivos de esas dos carpetas del repositorio.
