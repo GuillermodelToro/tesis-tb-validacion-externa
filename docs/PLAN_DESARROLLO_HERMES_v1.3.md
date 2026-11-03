@@ -61,6 +61,8 @@ Verificado cuando: existen la ficha de auditoría (Anexo E) y la partición cong
 - Bloqueado por: 0.2.
 - **D-H1 (respondida): los tesistas descargan a mano** el .zip oficial desde https://mmcheng.net/tb y lo copian a `data/raw/`. Hermes no lo descarga.
 - **Paso humano:** el zip debe estar en `data/raw/`. Hermes se detiene hasta que el archivo exista.
+- **D-H6 (respondida 03/11/2026):** los tesistas entregaron el conjunto ya extraído en `Documents\pfc2\TBX11K\TBX11K`. Hermes lo **copia** a `data/raw/TBX11K` y deja el original como respaldo.
+- **D-H7 (respondida 03/11/2026):** el .zip no se conservó. En lugar de su SHA-256 se registra `registros/manifiesto_tbx11k.csv` (ruta, bytes y SHA-256 de cada archivo) y el SHA-256 global del manifiesto en `registros/descarga_tbx11k.json`. Las corridas siguientes de `verificar_descarga` fallan si cambia cualquier archivo.
 
 #### Paso 1.2: Mapear clases (Tamaño: S)
 - Criterios de aceptación:
@@ -79,6 +81,7 @@ Verificado cuando: existen la ficha de auditoría (Anexo E) y la partición cong
     - TB activa y TB activa + latente → **1**.
     - TB latente sola → **excluida** del entrenamiento y de las métricas principales, pero se registra. Las 36 imágenes latentes de la validación oficial se conservan como el subconjunto `latente_interna` para el análisis descriptivo del OE2 (paso 4.2).
     - La prueba oficial no se usa.
+  - **D-H5 (respondida 03/11/2026):** `tb/tb1199.png` (entrenamiento oficial) está en la carpeta `tb` pero no tiene cajas de anotación, ni en el XML ni en el JSON. Se registra con `categoria_publicada = tb_sin_anotacion` y `clase_estudio = excluida`. La diferencia con la Tabla 3 (103 latentes observadas frente a 104 esperadas) se documenta en la ficha E. Los elegibles no cambian: 6 496, con 496 positivas.
 - Verificación: `pytest tests/test_mapeo.py`. Comprueba que cada categoría va a su clase y que no se pierden filas.
 - Archivos: `src/datos/auditoria.py`, `configs/datos.yaml` (tabla de mapeo), `tests/test_mapeo.py`.
 - Bloqueado por: 1.1.
@@ -301,7 +304,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | Fase | Estado |
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
-| 1 TBX11K y partición (H2) | Detenida en 1.1: falta el .zip de TBX11K en `data/raw/` (paso humano D-H1) |
+| 1 TBX11K y partición (H2) | 1.1 completo (03/11/2026). En curso: 1.2 |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |
@@ -340,6 +343,7 @@ Ninguno de estos cambios toca la Tabla 9, el espacio de búsqueda ni la regla de
 5. **Paso 2.2:** determinismo ampliado (`cudnn.deterministic`, `use_deterministic_algorithms` y `CUBLAS_WORKSPACE_CONFIG`).
 6. **Paso 5.1:** se programa en las semanas 3–7 para que no bloquee el H3.
 7. **D-I5:** respaldo de `registros/` y `entorno/` en Google Drive.
+8. **D-H5, D-H6 y D-H7** (paso 1.1): tb1199 sin anotación, copia a `data/raw/TBX11K` y manifiesto SHA-256 en lugar del .zip.
 
 ## Respaldo en Drive (D-I5)
 Carpeta privada «Tesis TB - respaldos» (id `1KLO708DEb3fx3cuF61DXbchx5xihw3og`), con las subcarpetas `entorno/` y `registros/`. Solo se respaldan archivos de esas dos carpetas del repositorio.

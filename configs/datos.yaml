@@ -1,0 +1,27 @@
+# Configuración de datos (plan v1.3, Fase 1). Ningún parámetro va escrito en el código.
+
+rutas:
+  raiz_tbx11k: data/raw/TBX11K          # copia del conjunto extraído (D-H6)
+  registros: registros
+
+descarga:
+  url_oficial: https://mmcheng.net/tb
+  # D-H7: no se conserva el .zip; la integridad se fija con un manifiesto SHA-256 por archivo.
+  manifiesto: registros/manifiesto_tbx11k.csv
+  registro: registros/descarga_tbx11k.json
+  origen_extraccion: C:\Users\USUARIO\Documents\pfc2\TBX11K\TBX11K
+  listas_oficiales:
+    entrenamiento: lists/TBX11K_train.txt
+    validacion: lists/TBX11K_val.txt
+  # Estructura mínima que debe existir para continuar (si falta, el paso se detiene).
+  estructura_requerida:
+    - README.md
+    - lists/TBX11K_train.txt
+    - lists/TBX11K_val.txt
+    - annotations/xml
+    - imgs/health
+    - imgs/sick
+    - imgs/tb
+  lineas_esperadas:
+    entrenamiento: 6600
+    validacion: 1800
