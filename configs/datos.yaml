@@ -85,3 +85,18 @@ duplicados:
     ssim_auto_si: 0.99          # SSIM alineada ≥ 0,99 → misma imagen, `si` automático
     n_revision: 100             # los 100 pares siguientes los revisa Hermes; tesistas validan si/dudoso
     sugerencias: registros/sugerencias_hermes.csv
+
+particion:
+  semilla: 2026
+  fraccion_validacion_desarrollo: 0.20   # 80/20 del entrenamiento oficial elegible
+  estratificar_por: categoria_publicada
+  salida: registros/particion.csv        # columnas: id, conjunto
+  hashes: registros/hashes.txt
+  resumen: registros/particion_resumen.json
+  tolerancia_proporcion: 0.01            # ±1 % por clase entre conjuntos de desarrollo
+  # Nombres de conjunto (ficha E, Tabla 23)
+  conjuntos:
+    entrenamiento: entrenamiento
+    ajuste: validacion_desarrollo
+    prueba: prueba_interna
+    latente: latente_interna             # TB latente de la validación oficial (OE2, paso 4.2)

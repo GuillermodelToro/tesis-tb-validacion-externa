@@ -129,6 +129,8 @@ Verificado cuando: existen la ficha de auditoría (Anexo E) y la partición cong
 - Archivos: `src/datos/particion.py`, `configs/datos.yaml`.
 - Bloqueado por: 1.4.
 - **Hito H2:** etiqueta Git `particion-congelada`.
+- **Nota v1.4 (paso 1.5):** el criterio de prueba «sin pHash ≤ 5 entre conjuntos» se lee como «sin pares **confirmados** entre conjuntos». Con la 64-bit pHash hay miles de pares ≤ 5 que son pacientes distintos (D-H4 v1.4).
+- **Resultado (21/11/2026):** entrenamiento 5 056 (396 positivas), validación de desarrollo 1 265 (100), prueba interna 1 749 (164) y latente interna 36. SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16`.
 
 ---
 
@@ -312,7 +314,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | Fase | Estado |
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
-| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. 1.4 completo (190 eliminadas; 0 duplicados confirmados entre particiones). En curso: 1.5 |
+| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. 1.1–1.5 completos. **H2 alcanzado** (`particion-congelada`, 21/11/2026) |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |

@@ -1,0 +1,48 @@
+{
+  "fecha": "2026-11-21T16:59:24-05:00",
+  "semilla": 2026,
+  "sha256_particion": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16",
+  "conjuntos": {
+    "entrenamiento": {
+      "n": 5056,
+      "positivas": 396,
+      "proporcion_positivas": 0.0783,
+      "por_categoria": {
+        "activa": 378,
+        "activa_y_latente": 18,
+        "enferma_sin_tb": 2269,
+        "sana": 2391
+      }
+    },
+    "latente_interna": {
+      "n": 36,
+      "positivas": 0,
+      "proporcion_positivas": 0.0,
+      "por_categoria": {
+        "latente": 36
+      }
+    },
+    "prueba_interna": {
+      "n": 1749,
+      "positivas": 164,
+      "proporcion_positivas": 0.0938,
+      "por_categoria": {
+        "activa": 157,
+        "activa_y_latente": 7,
+        "enferma_sin_tb": 788,
+        "sana": 797
+      }
+    },
+    "validacion_desarrollo": {
+      "n": 1265,
+      "positivas": 100,
+      "proporcion_positivas": 0.0791,
+      "por_categoria": {
+        "activa": 95,
+        "activa_y_latente": 5,
+        "enferma_sin_tb": 567,
+        "sana": 598
+      }
+    }
+  }
+}

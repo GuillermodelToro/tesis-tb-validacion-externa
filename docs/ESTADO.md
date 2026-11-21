@@ -11,7 +11,8 @@
 | 1.2 Mapear clases | ✅ | `tests/test_mapeo.py`; ficha E con 8 400 filas |
 | 1.3 Auditar recuentos | ✅ | `python -m src.datos.auditoria --check` → 0 (solo diferencias D-H5); 8 400 imágenes 512 × 512, 0 corruptas |
 | 1.4 Duplicados | ✅ | `python -m src.datos.duplicados --aplicar` → 0; 0 grupos con más de una imagen incluida |
-| 1.5 en adelante | pendiente | — |
+| 1.5 Partición (H2) | ✅ | `python -m src.datos.particion --verificar` → OK; etiqueta `particion-congelada` |
+| 2.1 en adelante | pendiente (siguiente: 2.1 preprocesamiento y cargador; en paralelo 4.1 y 5.1) | — |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:
@@ -36,7 +37,7 @@
 ```bash
 cd C:/Users/USUARIO/Documents/pfc2/tesis-tb-validacion-externa
 env -u PYTHONPATH .venv/Scripts/python.exe entorno/verificar_entorno.py
-env -u PYTHONPATH .venv/Scripts/python.exe -m pytest -q          # 23 pruebas
+env -u PYTHONPATH .venv/Scripts/python.exe -m pytest -q          # 29 pruebas
 env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.verificar_descarga
 ```
 `PYTHONPATH` debe estar vacío: Hermes exporta su propio entorno.
@@ -45,3 +46,13 @@ env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.verificar_descarga
 - **GitHub:** todo el código, `registros/` (sin mosaicos) y `docs/`.
 - **Drive:** carpeta «Tesis TB - respaldos» (`1KLO708DEb3fx3cuF61DXbchx5xihw3og`), con `entorno/` y `registros/`.
 - **Disco local:** `data/raw/TBX11K` (copia) y `Documents\pfc2\TBX11K\TBX11K` (original).
+
+## Partición congelada (H2)
+| Conjunto | n | Positivas |
+|---|---|---|
+| entrenamiento | 5 056 | 396 |
+| validacion_desarrollo | 1 265 | 100 |
+| prueba_interna | 1 749 | 164 |
+| latente_interna | 36 | — |
+
+SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16`.
