@@ -100,3 +100,9 @@ particion:
     ajuste: validacion_desarrollo
     prueba: prueba_interna
     latente: latente_interna             # TB latente de la validación oficial (OE2, paso 4.2)
+
+dicom:                       # paso 5.1 (Cap. III); se registra en el congelamiento (3.3)
+  lado: 512
+  relleno: 0                 # negro, centrado
+  interpolacion: bilineal
+  # orden fijo: modality LUT -> VOI LUT/ventana -> inversión MONOCHROME1 -> 8 bits -> cuadrado -> 512
