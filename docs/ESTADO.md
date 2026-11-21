@@ -10,17 +10,13 @@
 | 1.1 Obtener TBX11K | ✅ | `python -m src.datos.verificar_descarga` → OK; SHA del manifiesto `b4be7e5d9e5abdd485aa270cce2cf47609ba53ab4ecb312d68c023433d85f08c` |
 | 1.2 Mapear clases | ✅ | `tests/test_mapeo.py`; ficha E con 8 400 filas |
 | 1.3 Auditar recuentos | ✅ | `python -m src.datos.auditoria --check` → 0 (solo diferencias D-H5); 8 400 imágenes 512 × 512, 0 corruptas |
-| 1.4 Duplicados | ⏸ **detenido** | `python -m src.datos.revision_duplicados` → código 4 (38 pares por validar) |
+| 1.4 Duplicados | ✅ | `python -m src.datos.duplicados --aplicar` → 0; 0 grupos con más de una imagen incluida |
 | 1.5 en adelante | pendiente | — |
 
-## Pendiente para los tesistas (bloquea 1.4)
-En `registros/duplicados_candidatos.csv`, filtren `origen_decision = pendiente_tesista` (38 filas: 2 «si» y 36 «dudoso» de Hermes). Abran el `mosaico` de cada fila y escriban `si` o `no` en `confirmado`. Criterio (D-H9): `si` si es la misma imagen **o el mismo paciente**; ayuda que coincidan marcas, clips, placas o el hábito corporal. Guarden como CSV UTF-8 con comas y luego ejecuten:
-
-```bash
-env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.duplicados --aplicar
-```
-
-Estado actual del resto: 126 exactos (si), 29 por SSIM ≥ 0,99 (si), 62 «no» de Hermes y 2 585 en «no» por regla v1.4. Después viene el paso 1.5 y el hito H2.
+## Resultado del paso 1.4
+193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:
+- entrenamiento: 6 321 (496 positivas);
+- prueba interna: 1 749 (164 positivas).
 
 ## Decisiones registradas (detalle en `docs/PLAN_DESARROLLO_HERMES_v1.4.md`)
 - **D-I1:** Windows nativo.
@@ -33,6 +29,7 @@ Estado actual del resto: 126 exactos (si), 29 por SSIM ≥ 0,99 (si), 62 «no» 
 - **D-H7:** manifiesto SHA-256 en lugar del .zip.
 - **D-H4 v1.4:** SSIM ≥ 0,99 automático + pre-revisión de Hermes (100 pares) + validación de los tesistas.
 - **D-H9:** el mismo paciente cuenta como duplicado (mejor esfuerzo).
+- **D-H10:** «dudoso» → `si`.
 - **D-H8:** duplicados dentro de la prueba interna → se conserva el menor id. La prueba interna queda en unas 1 756 imágenes; las positivas siguen siendo 164.
 
 ## Cómo retomar

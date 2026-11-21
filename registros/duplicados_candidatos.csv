@@ -154,61 +154,61 @@ P2176,casi_phash,0,0.99960,s0138,entrenamiento,enferma_sin_tb,s2287,entrenamient
 P2372,casi_phash,4,0.98608,s0926,validacion,enferma_sin_tb,s2154,validacion,enferma_sin_tb,false,s2154,registros/duplicados_mosaicos/P2372_s0926_s2154.png,si,0.99956,27,,,auto_ssim
 P2211,casi_phash,2,0.99673,s0256,validacion,enferma_sin_tb,s2194,entrenamiento,enferma_sin_tb,true,s2194,registros/duplicados_mosaicos/P2211_s0256_s2194.png,si,0.99890,28,,,auto_ssim
 P2703,casi_phash,0,0.99519,s3050,entrenamiento,enferma_sin_tb,s4626,entrenamiento,enferma_sin_tb,false,s4626,registros/duplicados_mosaicos/P2703_s3050_s4626.png,si,0.99736,29,,,auto_ssim
-P2185,casi_phash,2,0.94396,s0175,entrenamiento,enferma_sin_tb,s3106,entrenamiento,enferma_sin_tb,false,s3106,registros/duplicados_mosaicos/P2185_s0175_s3106.png,,0.82100,30,si,misma marca en el cuello,pendiente_tesista
-P2156,casi_phash,4,0.95724,s0017,validacion,enferma_sin_tb,s4489,validacion,enferma_sin_tb,false,s4489,registros/duplicados_mosaicos/P2156_s0017_s4489.png,,0.72828,31,si,mismos clips metálicos en la misma posición; dos tomas,pendiente_tesista
-P2474,casi_phash,4,0.89065,s1532,entrenamiento,enferma_sin_tb,s3714,entrenamiento,enferma_sin_tb,false,s3714,registros/duplicados_mosaicos/P2474_s1532_s3714.png,,0.72559,32,dudoso,hábito corporal y diafragma elevado muy similares (grupo s1532),pendiente_tesista
-P2472,casi_phash,4,0.89283,s1532,entrenamiento,enferma_sin_tb,s1647,entrenamiento,enferma_sin_tb,false,s1647,registros/duplicados_mosaicos/P2472_s1532_s1647.png,,0.72538,33,dudoso,grupo s1532,pendiente_tesista
-P1481,casi_phash,4,0.97375,h2493,entrenamiento,sana,h2871,entrenamiento,sana,false,h2871,registros/duplicados_mosaicos/P1481_h2493_h2871.png,,0.71019,34,dudoso,anatomía muy parecida,pendiente_tesista
+P2185,casi_phash,2,0.94396,s0175,entrenamiento,enferma_sin_tb,s3106,entrenamiento,enferma_sin_tb,false,s3106,registros/duplicados_mosaicos/P2185_s0175_s3106.png,si,0.82100,30,si,misma marca en el cuello,tesista_D-H10
+P2156,casi_phash,4,0.95724,s0017,validacion,enferma_sin_tb,s4489,validacion,enferma_sin_tb,false,s4489,registros/duplicados_mosaicos/P2156_s0017_s4489.png,si,0.72828,31,si,mismos clips metálicos en la misma posición; dos tomas,tesista_D-H10
+P2474,casi_phash,4,0.89065,s1532,entrenamiento,enferma_sin_tb,s3714,entrenamiento,enferma_sin_tb,false,s3714,registros/duplicados_mosaicos/P2474_s1532_s3714.png,si,0.72559,32,dudoso,hábito corporal y diafragma elevado muy similares (grupo s1532),tesista_D-H10
+P2472,casi_phash,4,0.89283,s1532,entrenamiento,enferma_sin_tb,s1647,entrenamiento,enferma_sin_tb,false,s1647,registros/duplicados_mosaicos/P2472_s1532_s1647.png,si,0.72538,33,dudoso,grupo s1532,tesista_D-H10
+P1481,casi_phash,4,0.97375,h2493,entrenamiento,sana,h2871,entrenamiento,sana,false,h2871,registros/duplicados_mosaicos/P1481_h2493_h2871.png,si,0.71019,34,dudoso,anatomía muy parecida,tesista_D-H10
 P2306,casi_phash,2,0.86515,s0698,entrenamiento,enferma_sin_tb,s3287,entrenamiento,enferma_sin_tb,false,s3287,registros/duplicados_mosaicos/P2306_s0698_s3287.png,no,0.69538,35,no,,hermes_no
 P0854,casi_phash,4,0.94552,h1263,entrenamiento,sana,h1511,entrenamiento,sana,false,h1511,registros/duplicados_mosaicos/P0854_h1263_h1511.png,no,0.69295,36,no,,hermes_no
-P2312,casi_phash,4,0.85152,s0727,validacion,enferma_sin_tb,s1290,entrenamiento,enferma_sin_tb,true,s1290,registros/duplicados_mosaicos/P2312_s0727_s1290.png,,0.68954,37,dudoso,misma patología y marcadores parecidos,pendiente_tesista
-P2204,casi_phash,4,0.93197,s0223,entrenamiento,enferma_sin_tb,s3367,validacion,enferma_sin_tb,true,s0223,registros/duplicados_mosaicos/P2204_s0223_s3367.png,,0.68542,38,dudoso,anatomía casi idéntica,pendiente_tesista
-P0578,casi_phash,2,0.94096,h0842,validacion,sana,h1418,entrenamiento,sana,true,h1418,registros/duplicados_mosaicos/P0578_h0842_h1418.png,,0.67975,39,dudoso,anatomía muy parecida,pendiente_tesista
+P2312,casi_phash,4,0.85152,s0727,validacion,enferma_sin_tb,s1290,entrenamiento,enferma_sin_tb,true,s1290,registros/duplicados_mosaicos/P2312_s0727_s1290.png,si,0.68954,37,dudoso,misma patología y marcadores parecidos,tesista_D-H10
+P2204,casi_phash,4,0.93197,s0223,entrenamiento,enferma_sin_tb,s3367,validacion,enferma_sin_tb,true,s0223,registros/duplicados_mosaicos/P2204_s0223_s3367.png,si,0.68542,38,dudoso,anatomía casi idéntica,tesista_D-H10
+P0578,casi_phash,2,0.94096,h0842,validacion,sana,h1418,entrenamiento,sana,true,h1418,registros/duplicados_mosaicos/P0578_h0842_h1418.png,si,0.67975,39,dudoso,anatomía muy parecida,tesista_D-H10
 P0588,casi_phash,4,0.97266,h0850,entrenamiento,sana,h3400,entrenamiento,sana,false,h3400,registros/duplicados_mosaicos/P0588_h0850_h3400.png,no,0.67652,40,no,,hermes_no
 P0696,casi_phash,4,0.94804,h1004,entrenamiento,sana,h4979,entrenamiento,sana,false,h4979,registros/duplicados_mosaicos/P0696_h1004_h4979.png,no,0.67652,41,no,,hermes_no
-P2496,casi_phash,4,0.86454,s1675,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2496_s1675_s2611.png,,0.67357,42,dudoso,grupo s2611 (diafragma elevado,pendiente_tesista
-P2598,casi_phash,4,0.93593,s2243,validacion,enferma_sin_tb,s2927,entrenamiento,enferma_sin_tb,true,s2927,registros/duplicados_mosaicos/P2598_s2243_s2927.png,,0.67320,43,dudoso,anatomía parecida; dispositivos distintos,pendiente_tesista
+P2496,casi_phash,4,0.86454,s1675,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2496_s1675_s2611.png,si,0.67357,42,dudoso,grupo s2611 (diafragma elevado,tesista_D-H10
+P2598,casi_phash,4,0.93593,s2243,validacion,enferma_sin_tb,s2927,entrenamiento,enferma_sin_tb,true,s2927,registros/duplicados_mosaicos/P2598_s2243_s2927.png,si,0.67320,43,dudoso,anatomía parecida; dispositivos distintos,tesista_D-H10
 P2395,casi_phash,4,0.88160,s1079,entrenamiento,enferma_sin_tb,s2138,entrenamiento,enferma_sin_tb,false,s2138,registros/duplicados_mosaicos/P2395_s1079_s2138.png,no,0.67268,44,no,placa clavicular solo en A,hermes_no
-P2473,casi_phash,4,0.88455,s1532,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2473_s1532_s2611.png,,0.67162,45,dudoso,grupo s1532/s2611,pendiente_tesista
-P2728,casi_phash,4,0.93875,s3287,entrenamiento,enferma_sin_tb,s4851,entrenamiento,enferma_sin_tb,false,s4851,registros/duplicados_mosaicos/P2728_s3287_s4851.png,,0.67071,46,dudoso,anatomía parecida,pendiente_tesista
+P2473,casi_phash,4,0.88455,s1532,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2473_s1532_s2611.png,si,0.67162,45,dudoso,grupo s1532/s2611,tesista_D-H10
+P2728,casi_phash,4,0.93875,s3287,entrenamiento,enferma_sin_tb,s4851,entrenamiento,enferma_sin_tb,false,s4851,registros/duplicados_mosaicos/P2728_s3287_s4851.png,si,0.67071,46,dudoso,anatomía parecida,tesista_D-H10
 P0687,casi_phash,4,0.96574,h0995,entrenamiento,sana,h3712,entrenamiento,sana,false,h3712,registros/duplicados_mosaicos/P0687_h0995_h3712.png,no,0.66983,47,no,,hermes_no
-P2715,casi_phash,4,0.93552,s3158,entrenamiento,enferma_sin_tb,s4092,entrenamiento,enferma_sin_tb,false,s4092,registros/duplicados_mosaicos/P2715_s3158_s4092.png,,0.66796,48,dudoso,misma marca en el cuello (grupo s4092),pendiente_tesista
+P2715,casi_phash,4,0.93552,s3158,entrenamiento,enferma_sin_tb,s4092,entrenamiento,enferma_sin_tb,false,s4092,registros/duplicados_mosaicos/P2715_s3158_s4092.png,si,0.66796,48,dudoso,misma marca en el cuello (grupo s4092),tesista_D-H10
 P2571,casi_phash,4,0.90567,s2031,validacion,enferma_sin_tb,s4242,entrenamiento,enferma_sin_tb,true,s4242,registros/duplicados_mosaicos/P2571_s2031_s4242.png,no,0.66435,49,no,,hermes_no
 P0825,casi_phash,4,0.95542,h1227,entrenamiento,sana,h4945,entrenamiento,sana,false,h4945,registros/duplicados_mosaicos/P0825_h1227_h4945.png,no,0.66393,50,no,,hermes_no
-P2467,casi_phash,4,0.89314,s1516,entrenamiento,enferma_sin_tb,s2927,entrenamiento,enferma_sin_tb,false,s2927,registros/duplicados_mosaicos/P2467_s1516_s2927.png,,0.66350,51,dudoso,hábito parecido,pendiente_tesista
-P0111,casi_phash,2,0.96586,h0104,entrenamiento,sana,h4750,validacion,sana,true,h0104,registros/duplicados_mosaicos/P0111_h0104_h4750.png,,0.66243,52,dudoso,anatomía casi idéntica,pendiente_tesista
+P2467,casi_phash,4,0.89314,s1516,entrenamiento,enferma_sin_tb,s2927,entrenamiento,enferma_sin_tb,false,s2927,registros/duplicados_mosaicos/P2467_s1516_s2927.png,si,0.66350,51,dudoso,hábito parecido,tesista_D-H10
+P0111,casi_phash,2,0.96586,h0104,entrenamiento,sana,h4750,validacion,sana,true,h0104,registros/duplicados_mosaicos/P0111_h0104_h4750.png,si,0.66243,52,dudoso,anatomía casi idéntica,tesista_D-H10
 P1079,casi_phash,4,0.94607,h1717,entrenamiento,sana,h4219,validacion,sana,true,h1717,registros/duplicados_mosaicos/P1079_h1717_h4219.png,no,0.66162,53,no,,hermes_no
-P2181,casi_phash,4,0.88777,s0162,validacion,enferma_sin_tb,s3611,validacion,enferma_sin_tb,false,s3611,registros/duplicados_mosaicos/P2181_s0162_s3611.png,,0.66112,54,dudoso,cardiomegalia y silueta parecidas,pendiente_tesista
+P2181,casi_phash,4,0.88777,s0162,validacion,enferma_sin_tb,s3611,validacion,enferma_sin_tb,false,s3611,registros/duplicados_mosaicos/P2181_s0162_s3611.png,si,0.66112,54,dudoso,cardiomegalia y silueta parecidas,tesista_D-H10
 P2062,casi_phash,4,0.93480,h4259,entrenamiento,sana,h4889,entrenamiento,sana,false,h4889,registros/duplicados_mosaicos/P2062_h4259_h4889.png,no,0.66072,55,no,,hermes_no
 P2237,casi_phash,4,0.89590,s0384,entrenamiento,enferma_sin_tb,s3139,entrenamiento,enferma_sin_tb,false,s3139,registros/duplicados_mosaicos/P2237_s0384_s3139.png,no,0.66009,56,no,,hermes_no
 P1142,casi_phash,2,0.97480,h1832,entrenamiento,sana,h3348,entrenamiento,sana,false,h3348,registros/duplicados_mosaicos/P1142_h1832_h3348.png,no,0.65969,57,no,,hermes_no
-P2731,casi_phash,4,0.85541,s3330,entrenamiento,enferma_sin_tb,s4583,entrenamiento,enferma_sin_tb,false,s4583,registros/duplicados_mosaicos/P2731_s3330_s4583.png,,0.65784,58,dudoso,diafragma y burbuja gástrica parecidos,pendiente_tesista
+P2731,casi_phash,4,0.85541,s3330,entrenamiento,enferma_sin_tb,s4583,entrenamiento,enferma_sin_tb,false,s4583,registros/duplicados_mosaicos/P2731_s3330_s4583.png,si,0.65784,58,dudoso,diafragma y burbuja gástrica parecidos,tesista_D-H10
 P2238,casi_phash,4,0.85379,s0384,entrenamiento,enferma_sin_tb,s4838,entrenamiento,enferma_sin_tb,false,s4838,registros/duplicados_mosaicos/P2238_s0384_s4838.png,no,0.65747,59,no,,hermes_no
-P2733,casi_phash,2,0.91865,s3346,entrenamiento,enferma_sin_tb,s4647,validacion,enferma_sin_tb,true,s3346,registros/duplicados_mosaicos/P2733_s3346_s4647.png,,0.65725,60,dudoso,grupo s4647,pendiente_tesista
-P2784,casi_phash,2,0.91865,s4112,entrenamiento,enferma_sin_tb,s4647,validacion,enferma_sin_tb,true,s4112,registros/duplicados_mosaicos/P2784_s4112_s4647.png,,0.65725,61,dudoso,grupo s4647,pendiente_tesista
-P2798,casi_phash,4,0.93416,s4290,validacion,enferma_sin_tb,s4306,entrenamiento,enferma_sin_tb,true,s4306,registros/duplicados_mosaicos/P2798_s4290_s4306.png,,0.65563,62,dudoso,anatomía parecida,pendiente_tesista
+P2733,casi_phash,2,0.91865,s3346,entrenamiento,enferma_sin_tb,s4647,validacion,enferma_sin_tb,true,s3346,registros/duplicados_mosaicos/P2733_s3346_s4647.png,si,0.65725,60,dudoso,grupo s4647,tesista_D-H10
+P2784,casi_phash,2,0.91865,s4112,entrenamiento,enferma_sin_tb,s4647,validacion,enferma_sin_tb,true,s4112,registros/duplicados_mosaicos/P2784_s4112_s4647.png,si,0.65725,61,dudoso,grupo s4647,tesista_D-H10
+P2798,casi_phash,4,0.93416,s4290,validacion,enferma_sin_tb,s4306,entrenamiento,enferma_sin_tb,true,s4306,registros/duplicados_mosaicos/P2798_s4290_s4306.png,si,0.65563,62,dudoso,anatomía parecida,tesista_D-H10
 P1598,casi_phash,4,0.96045,h2743,entrenamiento,sana,h3975,entrenamiento,sana,false,h3975,registros/duplicados_mosaicos/P1598_h2743_h3975.png,no,0.65456,63,no,,hermes_no
 P0069,casi_phash,4,0.90332,h0062,entrenamiento,sana,h2520,entrenamiento,sana,false,h2520,registros/duplicados_mosaicos/P0069_h0062_h2520.png,no,0.65403,64,no,,hermes_no
 P0504,casi_phash,4,0.95396,h0729,entrenamiento,sana,h2357,entrenamiento,sana,false,h2357,registros/duplicados_mosaicos/P0504_h0729_h2357.png,no,0.65375,65,no,,hermes_no
 P2323,casi_phash,4,0.90461,s0785,entrenamiento,enferma_sin_tb,s3718,entrenamiento,enferma_sin_tb,false,s3718,registros/duplicados_mosaicos/P2323_s0785_s3718.png,no,0.65283,66,no,,hermes_no
 P1511,casi_phash,4,0.94273,h2526,validacion,sana,h3819,entrenamiento,sana,true,h3819,registros/duplicados_mosaicos/P1511_h2526_h3819.png,no,0.65269,67,no,,hermes_no
-P2401,casi_phash,4,0.90650,s1108,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2401_s1108_s2611.png,,0.65096,68,dudoso,grupo s2611,pendiente_tesista
+P2401,casi_phash,4,0.90650,s1108,entrenamiento,enferma_sin_tb,s2611,entrenamiento,enferma_sin_tb,false,s2611,registros/duplicados_mosaicos/P2401_s1108_s2611.png,si,0.65096,68,dudoso,grupo s2611,tesista_D-H10
 P2409,casi_phash,4,0.94057,s1135,entrenamiento,enferma_sin_tb,s2981,validacion,enferma_sin_tb,true,s1135,registros/duplicados_mosaicos/P2409_s1135_s2981.png,no,0.64963,69,no,,hermes_no
-P1862,casi_phash,4,0.95730,h3605,entrenamiento,sana,h3873,entrenamiento,sana,false,h3873,registros/duplicados_mosaicos/P1862_h3605_h3873.png,,0.64944,70,dudoso,anatomía parecida,pendiente_tesista
+P1862,casi_phash,4,0.95730,h3605,entrenamiento,sana,h3873,entrenamiento,sana,false,h3873,registros/duplicados_mosaicos/P1862_h3605_h3873.png,si,0.64944,70,dudoso,anatomía parecida,tesista_D-H10
 P2622,casi_phash,4,0.89896,s2362,entrenamiento,enferma_sin_tb,s4633,entrenamiento,enferma_sin_tb,false,s4633,registros/duplicados_mosaicos/P2622_s2362_s4633.png,no,0.64852,71,no,,hermes_no
-P1731,casi_phash,4,0.97014,h3137,entrenamiento,sana,h4287,entrenamiento,sana,false,h4287,registros/duplicados_mosaicos/P1731_h3137_h4287.png,,0.64834,72,dudoso,anatomía casi idéntica,pendiente_tesista
+P1731,casi_phash,4,0.97014,h3137,entrenamiento,sana,h4287,entrenamiento,sana,false,h4287,registros/duplicados_mosaicos/P1731_h3137_h4287.png,si,0.64834,72,dudoso,anatomía casi idéntica,tesista_D-H10
 P2515,casi_phash,4,0.93686,s1725,entrenamiento,enferma_sin_tb,s2228,entrenamiento,enferma_sin_tb,false,s2228,registros/duplicados_mosaicos/P2515_s1725_s2228.png,no,0.64797,73,no,,hermes_no
 P2208,casi_phash,4,0.91242,s0232,entrenamiento,enferma_sin_tb,s4521,entrenamiento,enferma_sin_tb,false,s4521,registros/duplicados_mosaicos/P2208_s0232_s4521.png,no,0.64739,74,no,,hermes_no
-P2329,casi_phash,4,0.90381,s0792,validacion,enferma_sin_tb,s3430,entrenamiento,enferma_sin_tb,true,s3430,registros/duplicados_mosaicos/P2329_s0792_s3430.png,,0.64712,75,dudoso,grupo s0792,pendiente_tesista
-P2330,casi_phash,4,0.90381,s0792,validacion,enferma_sin_tb,s3648,validacion,enferma_sin_tb,false,s3648,registros/duplicados_mosaicos/P2330_s0792_s3648.png,,0.64712,76,dudoso,grupo s0792,pendiente_tesista
+P2329,casi_phash,4,0.90381,s0792,validacion,enferma_sin_tb,s3430,entrenamiento,enferma_sin_tb,true,s3430,registros/duplicados_mosaicos/P2329_s0792_s3430.png,si,0.64712,75,dudoso,grupo s0792,tesista_D-H10
+P2330,casi_phash,4,0.90381,s0792,validacion,enferma_sin_tb,s3648,validacion,enferma_sin_tb,false,s3648,registros/duplicados_mosaicos/P2330_s0792_s3648.png,si,0.64712,76,dudoso,grupo s0792,tesista_D-H10
 P2788,casi_phash,4,0.86010,s4127,entrenamiento,enferma_sin_tb,s4583,entrenamiento,enferma_sin_tb,false,s4583,registros/duplicados_mosaicos/P2788_s4127_s4583.png,no,0.64707,77,no,placa clavicular solo en A,hermes_no
-P0979,casi_phash,4,0.95602,h1508,entrenamiento,sana,h4941,entrenamiento,sana,false,h4941,registros/duplicados_mosaicos/P0979_h1508_h4941.png,,0.64637,78,dudoso,anatomía parecida,pendiente_tesista
+P0979,casi_phash,4,0.95602,h1508,entrenamiento,sana,h4941,entrenamiento,sana,false,h4941,registros/duplicados_mosaicos/P0979_h1508_h4941.png,si,0.64637,78,dudoso,anatomía parecida,tesista_D-H10
 P2344,casi_phash,4,0.88174,s0832,validacion,enferma_sin_tb,s4111,entrenamiento,enferma_sin_tb,true,s4111,registros/duplicados_mosaicos/P2344_s0832_s4111.png,no,0.64601,79,no,,hermes_no
 P2616,casi_phash,4,0.82457,s2356,entrenamiento,enferma_sin_tb,s4290,validacion,enferma_sin_tb,true,s2356,registros/duplicados_mosaicos/P2616_s2356_s4290.png,no,0.64577,80,no,,hermes_no
 P2716,casi_phash,4,0.84989,s3166,validacion,enferma_sin_tb,s4275,entrenamiento,enferma_sin_tb,true,s4275,registros/duplicados_mosaicos/P2716_s3166_s4275.png,no,0.64528,81,no,,hermes_no
 P1987,casi_phash,4,0.95674,h4012,entrenamiento,sana,h4538,validacion,sana,true,h4012,registros/duplicados_mosaicos/P1987_h4012_h4538.png,no,0.64523,82,no,,hermes_no
 P1321,casi_phash,4,0.93018,h2170,entrenamiento,sana,h4636,entrenamiento,sana,false,h4636,registros/duplicados_mosaicos/P1321_h2170_h4636.png,no,0.64518,83,no,,hermes_no
-P1510,casi_phash,4,0.96493,h2526,validacion,sana,h3797,entrenamiento,sana,true,h3797,registros/duplicados_mosaicos/P1510_h2526_h3797.png,,0.64504,84,dudoso,anatomía parecida,pendiente_tesista
+P1510,casi_phash,4,0.96493,h2526,validacion,sana,h3797,entrenamiento,sana,true,h3797,registros/duplicados_mosaicos/P1510_h2526_h3797.png,si,0.64504,84,dudoso,anatomía parecida,tesista_D-H10
 P2487,casi_phash,4,0.88690,s1625,entrenamiento,enferma_sin_tb,s2541,entrenamiento,enferma_sin_tb,false,s2541,registros/duplicados_mosaicos/P2487_s1625_s2541.png,no,0.64498,85,no,,hermes_no
 P2727,casi_phash,2,0.93032,s3287,entrenamiento,enferma_sin_tb,s4231,validacion,enferma_sin_tb,true,s3287,registros/duplicados_mosaicos/P2727_s3287_s4231.png,no,0.64466,86,no,,hermes_no
 P2348,casi_phash,4,0.86260,s0839,entrenamiento,enferma_sin_tb,s3255,entrenamiento,enferma_sin_tb,false,s3255,registros/duplicados_mosaicos/P2348_s0839_s3255.png,no,0.64449,87,no,,hermes_no
@@ -220,17 +220,17 @@ P0619,casi_phash,2,0.89467,h0906,entrenamiento,sana,h4636,entrenamiento,sana,fal
 P2061,casi_phash,4,0.88832,h4259,entrenamiento,sana,h4316,validacion,sana,true,h4259,registros/duplicados_mosaicos/P2061_h4259_h4316.png,no,0.64190,93,no,,hermes_no
 P0438,casi_phash,4,0.94640,h0599,entrenamiento,sana,h2862,validacion,sana,true,h0599,registros/duplicados_mosaicos/P0438_h0599_h2862.png,no,0.64133,94,no,,hermes_no
 P2753,casi_phash,4,0.91387,s3647,entrenamiento,enferma_sin_tb,s3807,entrenamiento,enferma_sin_tb,false,s3807,registros/duplicados_mosaicos/P2753_s3647_s3807.png,no,0.64129,95,no,,hermes_no
-P1004,casi_phash,4,0.94414,h1558,validacion,sana,h2828,entrenamiento,sana,true,h2828,registros/duplicados_mosaicos/P1004_h1558_h2828.png,,0.64115,96,dudoso,anatomía parecida,pendiente_tesista
+P1004,casi_phash,4,0.94414,h1558,validacion,sana,h2828,entrenamiento,sana,true,h2828,registros/duplicados_mosaicos/P1004_h1558_h2828.png,si,0.64115,96,dudoso,anatomía parecida,tesista_D-H10
 P2341,casi_phash,4,0.88022,s0832,validacion,enferma_sin_tb,s1255,entrenamiento,enferma_sin_tb,true,s1255,registros/duplicados_mosaicos/P2341_s0832_s1255.png,no,0.64101,97,no,,hermes_no
 P2342,casi_phash,4,0.88022,s0832,validacion,enferma_sin_tb,s1995,entrenamiento,enferma_sin_tb,true,s1995,registros/duplicados_mosaicos/P2342_s0832_s1995.png,no,0.64101,98,no,,hermes_no
 P2335,casi_phash,4,0.90235,s0821,entrenamiento,enferma_sin_tb,s2927,entrenamiento,enferma_sin_tb,false,s2927,registros/duplicados_mosaicos/P2335_s0821_s2927.png,no,0.64017,99,no,,hermes_no
 P1185,casi_phash,4,0.93874,h1907,entrenamiento,sana,h3514,entrenamiento,sana,false,h3514,registros/duplicados_mosaicos/P1185_h1907_h3514.png,no,0.63975,100,no,,hermes_no
-P1952,casi_phash,2,0.95183,h3853,validacion,sana,h4211,validacion,sana,false,h4211,registros/duplicados_mosaicos/P1952_h3853_h4211.png,,0.63957,101,dudoso,anatomía parecida,pendiente_tesista
-P0966,casi_phash,4,0.92677,h1462,entrenamiento,sana,h4261,entrenamiento,sana,false,h4261,registros/duplicados_mosaicos/P0966_h1462_h4261.png,,0.63953,102,dudoso,anatomía parecida,pendiente_tesista
+P1952,casi_phash,2,0.95183,h3853,validacion,sana,h4211,validacion,sana,false,h4211,registros/duplicados_mosaicos/P1952_h3853_h4211.png,si,0.63957,101,dudoso,anatomía parecida,tesista_D-H10
+P0966,casi_phash,4,0.92677,h1462,entrenamiento,sana,h4261,entrenamiento,sana,false,h4261,registros/duplicados_mosaicos/P0966_h1462_h4261.png,si,0.63953,102,dudoso,anatomía parecida,tesista_D-H10
 P2427,casi_phash,4,0.86659,s1211,entrenamiento,enferma_sin_tb,tb0286,validacion,activa,true,s1211,registros/duplicados_mosaicos/P2427_s1211_tb0286.png,no,0.63924,103,no,collar solo en A,hermes_no
-P2510,casi_phash,2,0.95731,s1710,entrenamiento,enferma_sin_tb,s4092,entrenamiento,enferma_sin_tb,false,s4092,registros/duplicados_mosaicos/P2510_s1710_s4092.png,,0.63919,104,dudoso,misma marca en el cuello (grupo s4092),pendiente_tesista
+P2510,casi_phash,2,0.95731,s1710,entrenamiento,enferma_sin_tb,s4092,entrenamiento,enferma_sin_tb,false,s4092,registros/duplicados_mosaicos/P2510_s1710_s4092.png,si,0.63919,104,dudoso,misma marca en el cuello (grupo s4092),tesista_D-H10
 P2737,casi_phash,4,0.90506,s3389,entrenamiento,enferma_sin_tb,s3832,entrenamiento,enferma_sin_tb,false,s3832,registros/duplicados_mosaicos/P2737_s3389_s3832.png,no,0.63892,105,no,placa clavicular solo en B,hermes_no
-P2693,casi_phash,4,0.91702,s2913,entrenamiento,enferma_sin_tb,s3166,validacion,enferma_sin_tb,true,s2913,registros/duplicados_mosaicos/P2693_s2913_s3166.png,,0.63884,106,dudoso,anatomía parecida,pendiente_tesista
+P2693,casi_phash,4,0.91702,s2913,entrenamiento,enferma_sin_tb,s3166,validacion,enferma_sin_tb,true,s2913,registros/duplicados_mosaicos/P2693_s2913_s3166.png,si,0.63884,106,dudoso,anatomía parecida,tesista_D-H10
 P2203,casi_phash,4,0.87283,s0223,entrenamiento,enferma_sin_tb,s3282,validacion,enferma_sin_tb,true,s0223,registros/duplicados_mosaicos/P2203_s0223_s3282.png,no,0.63883,107,no,,hermes_no
 P0937,casi_phash,4,0.91144,h1418,entrenamiento,sana,h2218,validacion,sana,true,h1418,registros/duplicados_mosaicos/P0937_h1418_h2218.png,no,0.63796,108,no,,hermes_no
 P2347,casi_phash,4,0.90738,s0839,entrenamiento,enferma_sin_tb,s3179,validacion,enferma_sin_tb,true,s0839,registros/duplicados_mosaicos/P2347_s0839_s3179.png,no,0.63791,109,no,,hermes_no
@@ -238,21 +238,21 @@ P2426,casi_phash,4,0.84504,s1211,entrenamiento,enferma_sin_tb,s4111,entrenamient
 P2396,casi_phash,4,0.87190,s1079,entrenamiento,enferma_sin_tb,s3179,validacion,enferma_sin_tb,true,s1079,registros/duplicados_mosaicos/P2396_s1079_s3179.png,no,0.63626,111,no,placa clavicular solo en A,hermes_no
 P1777,casi_phash,4,0.92234,h3264,entrenamiento,sana,h4224,entrenamiento,sana,false,h4224,registros/duplicados_mosaicos/P1777_h3264_h4224.png,no,0.63616,112,no,,hermes_no
 P2303,casi_phash,4,0.84200,s0698,entrenamiento,enferma_sin_tb,s0927,entrenamiento,enferma_sin_tb,false,s0927,registros/duplicados_mosaicos/P2303_s0698_s0927.png,no,0.63601,113,no,,hermes_no
-P1131,casi_phash,4,0.96442,h1828,entrenamiento,sana,h4859,entrenamiento,sana,false,h4859,registros/duplicados_mosaicos/P1131_h1828_h4859.png,,0.63598,114,dudoso,anatomía parecida,pendiente_tesista
+P1131,casi_phash,4,0.96442,h1828,entrenamiento,sana,h4859,entrenamiento,sana,false,h4859,registros/duplicados_mosaicos/P1131_h1828_h4859.png,si,0.63598,114,dudoso,anatomía parecida,tesista_D-H10
 P1435,casi_phash,4,0.91178,h2371,validacion,sana,h3247,entrenamiento,sana,true,h3247,registros/duplicados_mosaicos/P1435_h2371_h3247.png,no,0.63578,115,no,,hermes_no
-P1414,casi_phash,4,0.86091,h2314,validacion,sana,h2901,validacion,sana,false,h2901,registros/duplicados_mosaicos/P1414_h2314_h2901.png,,0.63535,116,dudoso,anatomía parecida,pendiente_tesista
+P1414,casi_phash,4,0.86091,h2314,validacion,sana,h2901,validacion,sana,false,h2901,registros/duplicados_mosaicos/P1414_h2314_h2901.png,si,0.63535,116,dudoso,anatomía parecida,tesista_D-H10
 P1487,casi_phash,4,0.91951,h2508,entrenamiento,sana,h3912,entrenamiento,sana,false,h3912,registros/duplicados_mosaicos/P1487_h2508_h3912.png,no,0.63520,117,no,,hermes_no
 P1096,casi_phash,4,0.95736,h1774,validacion,sana,tb0015,validacion,activa,false,tb0015,registros/duplicados_mosaicos/P1096_h1774_tb0015.png,no,0.63510,118,no,,hermes_no
 P0036,casi_phash,4,0.96762,h0033,entrenamiento,sana,h2170,entrenamiento,sana,false,h2170,registros/duplicados_mosaicos/P0036_h0033_h2170.png,no,0.63497,119,no,,hermes_no
 P2374,casi_phash,4,0.79837,s0927,entrenamiento,enferma_sin_tb,s4231,validacion,enferma_sin_tb,true,s0927,registros/duplicados_mosaicos/P2374_s0927_s4231.png,no,0.63447,120,no,,hermes_no
 P2178,casi_phash,4,0.85882,s0159,entrenamiento,enferma_sin_tb,s4091,entrenamiento,enferma_sin_tb,false,s4091,registros/duplicados_mosaicos/P2178_s0159_s4091.png,no,0.63367,121,no,,hermes_no
-P0107,casi_phash,4,0.93031,h0104,entrenamiento,sana,h2526,validacion,sana,true,h0104,registros/duplicados_mosaicos/P0107_h0104_h2526.png,,0.63362,122,dudoso,anatomía parecida,pendiente_tesista
+P0107,casi_phash,4,0.93031,h0104,entrenamiento,sana,h2526,validacion,sana,true,h0104,registros/duplicados_mosaicos/P0107_h0104_h2526.png,si,0.63362,122,dudoso,anatomía parecida,tesista_D-H10
 P2493,casi_phash,4,0.85684,s1650,entrenamiento,enferma_sin_tb,s3959,entrenamiento,enferma_sin_tb,false,s3959,registros/duplicados_mosaicos/P2493_s1650_s3959.png,no,0.63334,123,no,,hermes_no
-P1513,casi_phash,4,0.91089,h2526,validacion,sana,h4958,entrenamiento,sana,true,h4958,registros/duplicados_mosaicos/P1513_h2526_h4958.png,,0.63264,124,dudoso,anatomía parecida,pendiente_tesista
-P2220,casi_phash,4,0.86392,s0274,entrenamiento,enferma_sin_tb,s0839,entrenamiento,enferma_sin_tb,false,s0839,registros/duplicados_mosaicos/P2220_s0274_s0839.png,,0.63246,125,dudoso,anatomía parecida,pendiente_tesista
+P1513,casi_phash,4,0.91089,h2526,validacion,sana,h4958,entrenamiento,sana,true,h4958,registros/duplicados_mosaicos/P1513_h2526_h4958.png,si,0.63264,124,dudoso,anatomía parecida,tesista_D-H10
+P2220,casi_phash,4,0.86392,s0274,entrenamiento,enferma_sin_tb,s0839,entrenamiento,enferma_sin_tb,false,s0839,registros/duplicados_mosaicos/P2220_s0274_s0839.png,si,0.63246,125,dudoso,anatomía parecida,tesista_D-H10
 P2546,casi_phash,4,0.92096,s1958,entrenamiento,enferma_sin_tb,s1965,validacion,enferma_sin_tb,true,s1958,registros/duplicados_mosaicos/P2546_s1958_s1965.png,no,0.63210,126,no,,hermes_no
 P2264,casi_phash,4,0.85714,s0515,entrenamiento,enferma_sin_tb,s1282,entrenamiento,enferma_sin_tb,false,s1282,registros/duplicados_mosaicos/P2264_s0515_s1282.png,no,0.63197,127,no,,hermes_no
-P2522,casi_phash,4,0.90507,s1756,validacion,enferma_sin_tb,s4739,entrenamiento,enferma_sin_tb,true,s4739,registros/duplicados_mosaicos/P2522_s1756_s4739.png,,0.63169,128,dudoso,anatomía parecida,pendiente_tesista
+P2522,casi_phash,4,0.90507,s1756,validacion,enferma_sin_tb,s4739,entrenamiento,enferma_sin_tb,true,s4739,registros/duplicados_mosaicos/P2522_s1756_s4739.png,si,0.63169,128,dudoso,anatomía parecida,tesista_D-H10
 P2718,casi_phash,4,0.86330,s3179,validacion,enferma_sin_tb,s4111,entrenamiento,enferma_sin_tb,true,s4111,registros/duplicados_mosaicos/P2718_s3179_s4111.png,no,0.63167,129,no,,hermes_no
 P2508,casi_phash,4,0.88287,s1710,entrenamiento,enferma_sin_tb,s3138,entrenamiento,enferma_sin_tb,false,s3138,registros/duplicados_mosaicos/P2508_s1710_s3138.png,no,0.63081,130,,,regla_v1.4
 P2482,casi_phash,4,0.90636,s1620,entrenamiento,enferma_sin_tb,s1831,entrenamiento,enferma_sin_tb,false,s1831,registros/duplicados_mosaicos/P2482_s1620_s1831.png,no,0.63073,131,,,regla_v1.4

@@ -112,6 +112,7 @@ Verificado cuando: existen la ficha de auditoría (Anexo E) y la partición cong
   2. Si SSIM ≥ 0,99, marca `si` automático: es la misma imagen recodificada (29 pares).
   3. Hermes revisa a ojo los 100 pares siguientes y deja su sugerencia (si/dudoso/no) en `registros/sugerencias_hermes.csv`. **Un tesista valida** los si y dudoso (38 pares), y los «no» de Hermes quedan en `no`.
   4. El resto (2 585 pares) queda en `no` por esta regla escrita.
+- **D-H10 (respondida 03/11/2026):** los tesistas deciden que todo par marcado «dudoso» o «si» por Hermes se confirma como duplicado (criterio conservador contra la fuga). Los 38 pares quedan con `confirmado = si` y `origen_decision = tesista_D-H10`. Resultado de `--aplicar`: 193 pares confirmados, 178 grupos y 190 imágenes eliminadas (175 de entrenamiento y 15 de validación, todas `sana` o `enferma_sin_tb`). Quedan elegibles: entrenamiento 6 321 (496 positivas) y prueba interna 1 749 (164 positivas). Ningún grupo conserva más de una imagen.
 - **D-H9 (respondida 03/11/2026):** dos radiografías distintas del **mismo paciente** también cuentan como duplicado y se resuelven con la misma regla. Su detección es de **mejor esfuerzo**: TBX11K no publica identificadores de paciente, y la lista de candidatos solo cubre los pares con pHash ≤ 5. Ese límite se documenta en la ficha E y coincide con la limitación «Información limitada de TBX11K» del informe. El hito H2 se lee como «cero duplicados confirmados entre particiones» con esta definición operativa.
 - **D-H4 (respondida): un tesista confirma a ojo.** Hermes genera `duplicados_candidatos.csv` con la columna `confirmado` vacía y **se detiene**. El tesista revisa los mosaicos y llena la columna con `si` o `no`. Hermes continúa cuando no quede ninguna celda vacía. Los duplicados exactos por SHA-256 se confirman solos.
 
@@ -311,7 +312,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | Fase | Estado |
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
-| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. En curso: 1.4, detenido en D-H4 v1.4 (38 pares por validar) |
+| 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. 1.4 completo (190 eliminadas; 0 duplicados confirmados entre particiones). En curso: 1.5 |
 | 2 Las 27 ejecuciones | Pendiente |
 | 3 Selección y congelamiento (H3) | Pendiente |
 | 4 Evaluación interna | Pendiente |
@@ -358,4 +359,5 @@ Carpeta privada «Tesis TB - respaldos» (id `1KLO708DEb3fx3cuF61DXbchx5xihw3og`
 
 ## Cambios v1.4 (aprobados el 03/11/2026)
 1. **D-H4 v1.4:** confirmación de casi duplicados con SSIM alineada (≥ 0,99 automático), pre-revisión de Hermes en 100 pares y validación de los tesistas solo en los si y dudoso.
+3. **D-H10:** los «dudoso» se confirman como duplicados.
 2. **D-H9:** el mismo paciente cuenta como duplicado; su detección es de mejor esfuerzo y queda documentada como limitación.
