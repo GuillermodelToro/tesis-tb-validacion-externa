@@ -41,3 +41,8 @@ Generado por `python entorno/verificar_entorno.py --informe`.
 - Hermes exporta `PYTHONPATH` con su propio entorno; los comandos del proyecto se ejecutan con `PYTHONPATH` vacío (`env -u PYTHONPATH .venv/Scripts/python.exe ...`). Este script falla si detecta rutas ajenas en `sys.path`.
 - Versiones cambiadas respecto de la línea base: ninguna.
 - Reproducibilidad: en GPU el resultado puede no ser idéntico bit a bit aun con semillas fijas y cuDNN determinista (paso 2.2).
+
+## Entrenamiento (paso 2.2, piloto del 21/11/2026)
+- **Lote 16 con AMP:** sin OOM en las tres arquitecturas. Memoria pico: ResNet50 3,89 GB, DenseNet121 5,37 GB y EfficientNet-B0 3,65 GB. **No hace falta** la acumulación 2 × 8.
+- **Determinismo:** `cudnn.benchmark=False`, `cudnn.deterministic=True`, `use_deterministic_algorithms(True, warn_only=True)` y `CUBLAS_WORKSPACE_CONFIG=:4096:8`. El piloto no emitió advertencias de operaciones no deterministas. Cada `meta.json` registra las que aparezcan. Aun así, en la GPU el resultado puede no ser idéntico bit a bit.
+- **DataLoader:** 4 workers persistentes (spawn) dan unas 137 img/s de carga, más que la GPU (50 a 87 img/s en entrenamiento). La GPU limita el ritmo.
