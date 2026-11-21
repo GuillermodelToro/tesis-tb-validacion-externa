@@ -27,7 +27,7 @@ docs/             planes de desarrollo e implementación
 Quedan fuera de Git: `data/`, `runs/`, `modelo_congelado/` y los pesos (`*.pt`).
 
 ## Plan
-La especificación de cada paso está en [`docs/PLAN_DESARROLLO_HERMES_v1.3.md`](docs/PLAN_DESARROLLO_HERMES_v1.3.md) y el calendario en [`docs/PLAN_IMPLEMENTACION_v1.0.md`](docs/PLAN_IMPLEMENTACION_v1.0.md).
+La especificación de cada paso está en [`docs/PLAN_DESARROLLO_HERMES_v1.4.md`](docs/PLAN_DESARROLLO_HERMES_v1.3.md) y el calendario en [`docs/PLAN_IMPLEMENTACION_v1.0.md`](docs/PLAN_IMPLEMENTACION_v1.0.md).
 
 - Cada paso termina con su verificación en verde y un commit `paso X.Y: <título>`.
 - Etiquetas de los hitos: `particion-congelada`, `modelo-congelado`, `prueba-interna-evaluada`.

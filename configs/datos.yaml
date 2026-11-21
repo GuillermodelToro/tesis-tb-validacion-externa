@@ -80,3 +80,8 @@ duplicados:
   # D-H8 (03/11/2026): la regla «misma partición» también se aplica dentro de la validación
   # oficial (prueba interna); la diferencia con 1 764 se documenta en la ficha E.
   resolver_dentro_de_prueba_interna: true
+  # D-H4 v1.4 y D-H9 (03/11/2026): pre-revisión de los casi duplicados (src/datos/revision_duplicados.py)
+  revision_v1_4:
+    ssim_auto_si: 0.99          # SSIM alineada ≥ 0,99 → misma imagen, `si` automático
+    n_revision: 100             # los 100 pares siguientes los revisa Hermes; tesistas validan si/dudoso
+    sugerencias: registros/sugerencias_hermes.csv
