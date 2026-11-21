@@ -1,0 +1,37 @@
+# Protocolo de entrenamiento (Tabla 9 del informe; plan v1.4, Fase 2).
+# No se modifica después de H2 salvo decisión registrada de los tesistas.
+
+arquitecturas: [resnet50, densenet121, efficientnet_b0]
+tasas_aprendizaje: [1.0e-4, 3.0e-4, 1.0e-3]
+semillas: [1, 2, 3]
+pesos: IMAGENET1K_V1
+
+tam_lote: 16
+# Paso 2.2: si hay OOM con lote 16 se usa 2 × 8 (lote efectivo 16) y se registra en el
+# informe del entorno. Valor por arquitectura; 1 = sin acumulación.
+acumulacion_gradiente: {resnet50: 1, densenet121: 1, efficientnet_b0: 1}
+decaimiento_pesos: 1.0e-4
+epocas_max: 30
+paciencia: 5                 # parada temprana sobre el AUC de validación
+amp: true                    # precisión mixta
+especificidad_minima: 0.70   # para sens_con_esp70
+
+entrada: 512
+normalizacion:               # ImageNet
+  media: [0.485, 0.456, 0.406]
+  desviacion: [0.229, 0.224, 0.225]
+aumento:                     # solo entrenamiento; sin volteo
+  rotacion_grados: 10
+  escala: [0.9, 1.1]
+  traslacion: 0.05
+  brillo: 0.10
+  contraste: 0.10
+
+# Windows: los workers se crean con spawn (plan v1.4).
+num_workers: 4
+dir_runs: runs
+
+piloto:                      # paso 2.2: no cuenta dentro de las 27 y se borra
+  n_entrenamiento: 200
+  n_validacion: 200
+  epocas: 1
