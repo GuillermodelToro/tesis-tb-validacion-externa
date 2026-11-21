@@ -315,10 +315,10 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
 | 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. 1.1–1.5 completos. **H2 alcanzado** (`particion-congelada`, 21/11/2026) |
-| 2 Las 27 ejecuciones | Pendiente |
+| 2 Las 27 ejecuciones | 2.1 y 2.2 completos (sin OOM; 8 a 14 h estimadas). 2.3: lanzador listo, falta el paso humano |
 | 3 Selección y congelamiento (H3) | Pendiente |
-| 4 Evaluación interna | Pendiente |
-| 5 DICOM y prototipo | Pendiente |
+| 4 Evaluación interna | 4.1 completo (contrastes.py escrito y probado, sin ejecutar) |
+| 5 DICOM y prototipo | 5.1 completo |
 
 ## Segunda verificación (31/10/2026): lo que faltaba y se corrigió en v1.2
 1. **OE2 secundario (Tabla 7):** faltaba evaluar las tres arquitecturas en la prueba interna con DeLong pareado. Ahora se congelan dos modelos secundarios (3.1 y 3.3) y se agrega la prueba pareada (4.1 y 4.2).

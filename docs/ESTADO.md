@@ -12,7 +12,12 @@
 | 1.3 Auditar recuentos | ✅ | `python -m src.datos.auditoria --check` → 0 (solo diferencias D-H5); 8 400 imágenes 512 × 512, 0 corruptas |
 | 1.4 Duplicados | ✅ | `python -m src.datos.duplicados --aplicar` → 0; 0 grupos con más de una imagen incluida |
 | 1.5 Partición (H2) | ✅ | `python -m src.datos.particion --verificar` → OK; etiqueta `particion-congelada` |
-| 2.1 en adelante | pendiente (siguiente: 2.1 preprocesamiento y cargador; en paralelo 4.1 y 5.1) | — |
+| 2.1 Preprocesamiento y cargador | ✅ | `tests/test_preprocesamiento.py` (incluye workers con spawn y bloqueo de la prueba interna) |
+| 2.2 Entrenamiento y piloto | ✅ | `python -m src.modelos.entrenar --piloto` → sin OOM; `registros/estimacion_tiempo.md`: 20 h como máximo, de 8 a 14 h esperadas |
+| 2.3 Las 27 ejecuciones | ⏸ lanzador listo | falta el paso humano: desactivar la suspensión y lanzar `python -m src.modelos.lanzar_rejilla` |
+| 4.1 Métricas y DeLong | ✅ | `tests/test_metricas.py`, `tests/test_delong.py` (valores publicados) |
+| 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
+| 3.x, 4.2, 4.3, 5.2 | pendiente | — |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:
@@ -37,7 +42,7 @@
 ```bash
 cd C:/Users/USUARIO/Documents/pfc2/tesis-tb-validacion-externa
 env -u PYTHONPATH .venv/Scripts/python.exe entorno/verificar_entorno.py
-env -u PYTHONPATH .venv/Scripts/python.exe -m pytest -q          # 29 pruebas
+env -u PYTHONPATH .venv/Scripts/python.exe -m pytest -q          # 62 pruebas
 env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.verificar_descarga
 ```
 `PYTHONPATH` debe estar vacío: Hermes exporta su propio entorno.
