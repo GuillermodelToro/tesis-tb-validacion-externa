@@ -11,3 +11,8 @@ dir_congelado: modelo_congelado
 responsables:
   - William Jheampiere Pinedo Millones
   - Jair Florentino Saavedra García
+# D-H11 (22/11/2026): observaciones que viajan en el registro de congelamiento (Tabla 25) para el asesor (H3)
+observaciones_congelamiento:
+  - "Efecto techo: AUC de validación ≥ 0,999 en las tres arquitecturas con la tasa elegida; sens@esp70 = 1,0 en todas."
+  - "La selección se resolvió por el último desempate de la Tabla 9 (menos parámetros): DenseNet121 vs EfficientNet-B0, ΔAUC = 0,00015 (< 0,005) y Δsens = 0 (< 0,01)."
+  - "τ = 0,8988 (regla de la Tabla 9) da sens 0,90 y esp 1,00 en validación; τ′ = 0,0519 da sens 1,00 y esp 0,99. Se congela sin cambiar la regla para preservar la preespecificación (D-H11); τ′ se informa como análisis secundario preespecificado (Tabla 7)."

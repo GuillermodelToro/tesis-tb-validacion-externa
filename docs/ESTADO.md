@@ -17,7 +17,7 @@
 | 2.3 Las 27 ejecuciones | ✅ | `lanzar_rejilla --estado` → 27/27; todas del commit `7d2e1cd` |
 | 3.1 Selección | ✅ | EfficientNet-B0 (desempate por parámetros) |
 | 3.2 Umbrales | ✅ | τ = 0,8988; τ′ = 0,0519 |
-| 3.3 Congelamiento | ⏸ | esperando D-H11 |
+| 3.3 Congelamiento | ✅ | `congelar --verificar` → OK; etiqueta `modelo-congelado`. Falta la constancia H3 |
 | 4.1 Métricas y DeLong | ✅ | `tests/test_metricas.py`, `tests/test_delong.py` (valores publicados) |
 | 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
 | 4.2, 4.3, 5.2 | pendiente (después de H3) | — |
@@ -65,11 +65,19 @@ env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.verificar_descarga
 
 SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16`.
 
-## Observación antes del congelamiento (22/11/2026). Decisión pendiente (D-H11)
+## Observación antes del congelamiento (22/11/2026)
 - **Techo de AUC:** las 27 ejecuciones dan AUC de validación entre 0,978 y 0,99997. Con la tasa elegida, las tres arquitecturas superan 0,9996 y todas tienen sens@esp70 = 1,0.
 - **Selección:** la regla se resolvió en su último criterio, el menor número de parámetros. DenseNet121 y EfficientNet-B0 difieren en 0,00015 de AUC (< 0,005) y en 0 de sensibilidad (< 0,01). Ganó **EfficientNet-B0** (`efficientnet_b0_1e-04_1`, semilla mediana). Secundarios: `densenet121_1e-04_3` y `resnet50_1e-04_3`.
 - **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Cualquier umbral entre 0,34 y 0,63 daría sensibilidad 0,96 con especificidad 1,00. **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
-- Es la consecuencia literal de la regla preestablecida (Tabla 9). Hermes **no congela** hasta que los tesistas elijan una opción:
-  1. congelar tal cual (recomendado; mantiene el protocolo y la observación se comenta con el asesor en H3);
-  2. consultar antes al asesor;
-  3. cambiar la regla de τ, que quedaría registrado como desviación.
+- Es la consecuencia literal de la regla preestablecida (Tabla 9).
+
+### D-H11 (respondida 22/11/2026): se congela según la Tabla 9, sin cambiar la regla
+**Decisión:** τ = 0,8988 («mayor umbral con sensibilidad ≥ 0,90») queda como umbral principal y τ′ = 0,0519 (Youden) como secundario. EfficientNet-B0 queda como modelo seleccionado por el desempate de parámetros. Los tesistas delegaron en Hermes la redacción de la justificación y eligieron la opción recomendada.
+
+**Justificación:**
+1. **Preespecificación y validez.** La regla de τ, la de selección y sus desempates se fijaron en la Tabla 9 antes de observar ningún resultado. Cambiar la regla ahora, después de ver las predicciones de validación, sería elegir el umbral en función de los datos. Eso introduce grados de libertad del investigador y produce estimaciones optimistas (Kapoor y Narayanan, 2023). También rompe el principio que el propio informe sostiene: el umbral se fija en el desarrollo con un criterio establecido de antemano (Hwang et al., 2019; Kazemzadeh et al., 2023; Collins et al., 2024).
+2. **Coherencia con el objetivo de triaje.** La regla ancla τ al mínimo de sensibilidad del perfil de producto objetivo de la OMS (> 0,90; WHO, 2014). τ = 0,8988 cumple exactamente ese mínimo en la validación de desarrollo, que es lo que la regla pretende. La especificidad obtenida (1,00) se informa tal como exige la Tabla 9.
+3. **La información sobre el umbral no se pierde.** El plan ya incluye τ′ (Youden) como umbral secundario, y la Tabla 7 contempla el análisis de sensibilidad (d) «umbral τ′» para el OE3. Si un umbral más bajo rinde mejor, se verá en ese análisis secundario preespecificado, sin tocar el análisis principal.
+4. **El efecto techo no ofrece una alternativa mejor fundada.** Con un AUC de validación ≥ 0,999 y solo 100 positivos, cualquier umbral elegido en estos datos depende de unos pocos casos: τ lo fija el décimo positivo con menor puntuación. Una regla alternativa decidida ahora también se ajustaría a un conjunto casi separable y no tendría mejor sustento. Lo mismo vale para la selección: la diferencia de AUC entre DenseNet121 y EfficientNet-B0 (0,00015) está muy por debajo de la precisión que permite la validación. El informe lo anticipó en sus limitaciones («Precisión de la selección»), y por eso fijó los márgenes de empate y el desempate por parámetros.
+5. **Coherencia con las hipótesis.** HE2 contrasta si el punto de operación fijado en el desarrollo se mantiene en el hospital. Un τ alto, fijado en un conjunto en el techo, es justamente el escenario que HE2 está diseñada para revelar. Modificarlo ahora cambiaría lo que se pone a prueba.
+6. **Transparencia.** El efecto techo, el desempate por parámetros y la posición de τ se registran aquí y en el registro de congelamiento. Se comunican al asesor en el hito H3, antes de abrir la prueba interna, y se discuten en las limitaciones y en la discusión de resultados.

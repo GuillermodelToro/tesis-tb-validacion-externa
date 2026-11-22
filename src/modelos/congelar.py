@@ -99,6 +99,7 @@ def crear(cfg_s: dict) -> int:
         "commit_git": git("rev-parse", "HEAD"),
         "requirements_lock": {"archivo": "entorno/requirements.lock", "sha256": sha256_archivo(lock)},
         "seleccion": cfg_s["salida_seleccion"], "registro_umbrales": cfg_s["salida_umbrales"],
+        "observaciones": cfg_s.get("observaciones_congelamiento", []),
     }
     ruta(cfg_s["registro_congelamiento"]).write_bytes(
         (json.dumps(registro, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
