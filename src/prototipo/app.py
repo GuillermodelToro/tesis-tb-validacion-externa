@@ -55,14 +55,21 @@ class Prototipo:
     # ------------------------------------------------------------ entrada
     @staticmethod
     def leer_imagen(path: str | Path) -> Image.Image:
-        """Devuelve la imagen en escala de grises. DICOM → conversión congelada del paso 5.1."""
+        """Devuelve la imagen en escala de grises. DICOM → conversión congelada del paso 5.1.
+        PNG/JPG no cuadrados → relleno hasta cuadrado (TBX11K es 512 × 512 y no lo necesita)."""
         p = Path(path)
         if p.suffix.lower() in (".dcm", ".dicom") or _es_dicom(p):
             import pydicom
             from src.datos.conversion_dicom import dicom_a_matriz
             return Image.fromarray(dicom_a_matriz(pydicom.dcmread(p), cargar_config("datos").get("dicom")))
         with Image.open(p) as im:
-            return im.convert("L")
+            gris = im.convert("L")
+        if gris.width != gris.height:
+            # imágenes no cuadradas de otros conjuntos: relleno negro centrado, como en el Cap. III,
+            # para no deformar la anatomía al llevarlas a 512 × 512
+            from src.datos.conversion_dicom import rellenar_cuadrado
+            gris = Image.fromarray(rellenar_cuadrado(np.asarray(gris), 0))
+        return gris
 
     # ------------------------------------------------------------ inferencia
     def inferir(self, path: str | Path) -> dict:
