@@ -1,0 +1,91 @@
+{
+  "fecha": "22/11/2026",
+  "hora": "14:46:05 -0500",
+  "responsables": [
+    "William Jheampiere Pinedo Millones",
+    "Jair Florentino Saavedra García"
+  ],
+  "modelo": {
+    "rol": "principal",
+    "id_ejecucion": "efficientnet_b0_1e-04_1",
+    "arquitectura": "efficientnet_b0",
+    "tasa_aprendizaje": 0.0001,
+    "semilla": 1,
+    "sha256_pesos": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+    "archivo": "modelo_congelado/principal.pt"
+  },
+  "umbrales": {
+    "tau": 0.898767,
+    "tau_youden": 0.051942,
+    "validacion": {
+      "tau_sensibilidad_validacion": 0.9,
+      "tau_especificidad_validacion": 1.0,
+      "tau_youden": 0.051942,
+      "tau_youden_sensibilidad_validacion": 1.0,
+      "tau_youden_especificidad_validacion": 0.9905579399141631,
+      "n_pos": 100,
+      "n_neg": 1165
+    }
+  },
+  "modelos_secundarios": [
+    {
+      "rol": "secundario_densenet121",
+      "id_ejecucion": "densenet121_1e-04_3",
+      "arquitectura": "densenet121",
+      "tasa_aprendizaje": 0.0001,
+      "semilla": 3,
+      "sha256_pesos": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+      "archivo": "modelo_congelado/secundario_densenet121.pt"
+    },
+    {
+      "rol": "secundario_resnet50",
+      "id_ejecucion": "resnet50_1e-04_3",
+      "arquitectura": "resnet50",
+      "tasa_aprendizaje": 0.0001,
+      "semilla": 3,
+      "sha256_pesos": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+      "archivo": "modelo_congelado/secundario_resnet50.pt"
+    }
+  ],
+  "preprocesamiento": {
+    "entrada": 512,
+    "normalizacion": {
+      "media": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "desviacion": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "escala_de_grises_3_canales": true,
+    "aumento_en_inferencia": false
+  },
+  "conversion_dicom": {
+    "parametros": {
+      "lado": 512,
+      "relleno": 0,
+      "interpolacion": "bilineal"
+    },
+    "commit": "9bfed3d2ef72ad89b41757b5e6c4c21d46d83988",
+    "sha256_codigo": "6101abc03c8ac5705c1afd9e90b9099126e9adea1bcfc782fb34dd54058e246e"
+  },
+  "particion": {
+    "sha256": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16"
+  },
+  "commit_git": "4d19413a73405f3447f45f80880e24687365af95",
+  "requirements_lock": {
+    "archivo": "entorno/requirements.lock",
+    "sha256": "c5483a43de93b1531df7ba6a4897b4c60e0cde53d088419bdd4e1ef8ec54b136"
+  },
+  "seleccion": "registros/seleccion.json",
+  "registro_umbrales": "registros/umbrales.json",
+  "observaciones": [
+    "Efecto techo: AUC de validación ≥ 0,999 en las tres arquitecturas con la tasa elegida; sens@esp70 = 1,0 en todas.",
+    "La selección se resolvió por el último desempate de la Tabla 9 (menos parámetros): DenseNet121 vs EfficientNet-B0, ΔAUC = 0,00015 (< 0,005) y Δsens = 0 (< 0,01).",
+    "τ = 0,8988 (regla de la Tabla 9) da sens 0,90 y esp 1,00 en validación; τ′ = 0,0519 da sens 1,00 y esp 0,99. Se congela sin cambiar la regla para preservar la preespecificación (D-H11); τ′ se informa como análisis secundario preespecificado (Tabla 7)."
+  ]
+}
