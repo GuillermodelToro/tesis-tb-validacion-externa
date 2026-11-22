@@ -140,8 +140,15 @@ def construir_interfaz(proto: Prototipo):
                 entrada = gr.File(label="Radiografía (PNG, JPG o DICOM desidentificado)",
                                   file_types=[".png", ".jpg", ".jpeg", ".dcm", ".dicom"], type="filepath")
                 boton = gr.Button("Analizar", variant="primary")
-                gr.Examples(examples=[[e] for e in ejemplos()], inputs=[entrada],
-                            label="Ejemplos (validación de desarrollo de TBX11K)")
+                from src.prototipo.muestras import archivos_demo
+                demo_files = archivos_demo()
+                if demo_files:
+                    gr.Examples(examples=[[str(e)] for e in demo_files], inputs=[entrada], examples_per_page=16,
+                                label="Muestra de demostración: TBX11K (validación de desarrollo), Shenzhen, "
+                                      "Montgomery y DA/DB. El nombre indica la fuente y la etiqueta real (TB / sinTB)")
+                else:
+                    gr.Examples(examples=[[e] for e in ejemplos()], inputs=[entrada],
+                                label="Ejemplos (validación de desarrollo de TBX11K)")
             with gr.Column(scale=2):
                 with gr.Row():
                     original = gr.Image(label="Imagen procesada (512 × 512)", type="numpy")
@@ -179,7 +186,7 @@ def main(argv=None) -> int:
     if a.autotest:
         return autotest(proto)
     construir_interfaz(proto).launch(server_name="127.0.0.1", server_port=a.puerto, share=False,
-                                     inbrowser=not a.no_abrir, allowed_paths=[str(ruta("data/raw/TBX11K/imgs"))])
+                                     inbrowser=not a.no_abrir, allowed_paths=[str(ruta("data/raw/TBX11K/imgs")), str(ruta("data/demo"))])
     return 0
 
 
