@@ -14,10 +14,13 @@
 | 1.5 Partición (H2) | ✅ | `python -m src.datos.particion --verificar` → OK; etiqueta `particion-congelada` |
 | 2.1 Preprocesamiento y cargador | ✅ | `tests/test_preprocesamiento.py` (incluye workers con spawn y bloqueo de la prueba interna) |
 | 2.2 Entrenamiento y piloto | ✅ | `python -m src.modelos.entrenar --piloto` → sin OOM; `registros/estimacion_tiempo.md`: 20 h como máximo, de 8 a 14 h esperadas |
-| 2.3 Las 27 ejecuciones | ⏸ lanzador listo | falta el paso humano: desactivar la suspensión y lanzar `python -m src.modelos.lanzar_rejilla` |
+| 2.3 Las 27 ejecuciones | ✅ | `lanzar_rejilla --estado` → 27/27; todas del commit `7d2e1cd` |
+| 3.1 Selección | ✅ | EfficientNet-B0 (desempate por parámetros) |
+| 3.2 Umbrales | ✅ | τ = 0,8988; τ′ = 0,0519 |
+| 3.3 Congelamiento | ⏸ | esperando D-H11 |
 | 4.1 Métricas y DeLong | ✅ | `tests/test_metricas.py`, `tests/test_delong.py` (valores publicados) |
 | 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
-| 3.x, 4.2, 4.3, 5.2 | pendiente | — |
+| 4.2, 4.3, 5.2 | pendiente (después de H3) | — |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:
@@ -61,3 +64,12 @@ env -u PYTHONPATH .venv/Scripts/python.exe -m src.datos.verificar_descarga
 | latente_interna | 36 | — |
 
 SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16`.
+
+## Observación antes del congelamiento (22/11/2026). Decisión pendiente (D-H11)
+- **Techo de AUC:** las 27 ejecuciones dan AUC de validación entre 0,978 y 0,99997. Con la tasa elegida, las tres arquitecturas superan 0,9996 y todas tienen sens@esp70 = 1,0.
+- **Selección:** la regla se resolvió en su último criterio, el menor número de parámetros. DenseNet121 y EfficientNet-B0 difieren en 0,00015 de AUC (< 0,005) y en 0 de sensibilidad (< 0,01). Ganó **EfficientNet-B0** (`efficientnet_b0_1e-04_1`, semilla mediana). Secundarios: `densenet121_1e-04_3` y `resnet50_1e-04_3`.
+- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Cualquier umbral entre 0,34 y 0,63 daría sensibilidad 0,96 con especificidad 1,00. **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
+- Es la consecuencia literal de la regla preestablecida (Tabla 9). Hermes **no congela** hasta que los tesistas elijan una opción:
+  1. congelar tal cual (recomendado; mantiene el protocolo y la observación se comenta con el asesor en H3);
+  2. consultar antes al asesor;
+  3. cambiar la regla de τ, que quedaría registrado como desviación.

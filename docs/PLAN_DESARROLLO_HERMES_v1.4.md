@@ -315,8 +315,8 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | --- | --- |
 | 0 Entorno | **Completa** (03/11/2026): commits `paso 0.1` y `paso 0.2`; `verificar_entorno.py` → ENTORNO OK |
 | 1 TBX11K y partición (H2) | 1.1–1.3 completos (03/11/2026): recuentos OK salvo D-H5; 8 400 imágenes 512 × 512 RGB, 0 corruptas. 1.1–1.5 completos. **H2 alcanzado** (`particion-congelada`, 21/11/2026) |
-| 2 Las 27 ejecuciones | 2.1 y 2.2 completos (sin OOM; 8 a 14 h estimadas). 2.3: lanzador listo, falta el paso humano |
-| 3 Selección y congelamiento (H3) | Pendiente |
+| 2 Las 27 ejecuciones | Completa (27/27, 22/11/2026) |
+| 3 Selección y congelamiento (H3) | 3.1 y 3.2 completos; 3.3 esperando D-H11 |
 | 4 Evaluación interna | 4.1 completo (contrastes.py escrito y probado, sin ejecutar) |
 | 5 DICOM y prototipo | 5.1 completo |
 
@@ -363,3 +363,12 @@ Carpeta privada «Tesis TB - respaldos» (id `1KLO708DEb3fx3cuF61DXbchx5xihw3og`
 1. **D-H4 v1.4:** confirmación de casi duplicados con SSIM alineada (≥ 0,99 automático), pre-revisión de Hermes en 100 pares y validación de los tesistas solo en los si y dudoso.
 3. **D-H10:** los «dudoso» se confirman como duplicados.
 2. **D-H9:** el mismo paciente cuenta como duplicado; su detección es de mejor esfuerzo y queda documentada como limitación.
+
+## Observación antes del congelamiento (22/11/2026). Decisión pendiente (D-H11)
+- **Techo de AUC:** las 27 ejecuciones dan AUC de validación entre 0,978 y 0,99997. Con la tasa elegida, las tres arquitecturas superan 0,9996 y todas tienen sens@esp70 = 1,0.
+- **Selección:** la regla se resolvió en su último criterio, el menor número de parámetros. DenseNet121 y EfficientNet-B0 difieren en 0,00015 de AUC (< 0,005) y en 0 de sensibilidad (< 0,01). Ganó **EfficientNet-B0** (`efficientnet_b0_1e-04_1`, semilla mediana). Secundarios: `densenet121_1e-04_3` y `resnet50_1e-04_3`.
+- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Cualquier umbral entre 0,34 y 0,63 daría sensibilidad 0,96 con especificidad 1,00. **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
+- Es la consecuencia literal de la regla preestablecida (Tabla 9). Hermes **no congela** hasta que los tesistas elijan una opción:
+  1. congelar tal cual (recomendado; mantiene el protocolo y la observación se comenta con el asesor en H3);
+  2. consultar antes al asesor;
+  3. cambiar la regla de τ, que quedaría registrado como desviación.
