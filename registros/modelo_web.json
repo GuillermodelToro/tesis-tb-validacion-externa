@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-11-22T15:11:45-05:00",
+  "archivo": "principal_web.onnx",
+  "sha256": "ea957893fdb350dd4c86fb1cbaf52c5dd9578f9ff0624f5003de72547f7ee837",
+  "bytes": 16031899,
+  "origen": {
+    "archivo": "modelo_congelado/principal.pt",
+    "sha256_pesos": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+    "id_ejecucion": "efficientnet_b0_1e-04_1"
+  },
+  "arquitectura": "efficientnet_b0",
+  "tau": 0.898767,
+  "tau_youden": 0.051942,
+  "congelado": "22/11/2026",
+  "commit_congelamiento": "4d19413a73405f3447f45f80880e24687365af95",
+  "entrada": {
+    "nombre": "imagen",
+    "forma": [
+      1,
+      1,
+      512,
+      512
+    ],
+    "rango": [
+      0,
+      1
+    ],
+    "escala_de_grises": true
+  },
+  "salidas": {
+    "logit": [
+      1,
+      1
+    ],
+    "cam": [
+      1,
+      16,
+      16
+    ]
+  },
+  "paridad": {
+    "n_imagenes": 8,
+    "max_dif_puntuacion": 3.2901763916015625e-05,
+    "min_correlacion_cam_vs_gradcam": 0.9999999571731384,
+    "ok": true
+  }
+}
