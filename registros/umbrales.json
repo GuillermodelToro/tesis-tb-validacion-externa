@@ -1,0 +1,13 @@
+{
+  "tau": 0.898767,
+  "tau_sensibilidad_validacion": 0.9,
+  "tau_especificidad_validacion": 1.0,
+  "tau_youden": 0.051942,
+  "tau_youden_sensibilidad_validacion": 1.0,
+  "tau_youden_especificidad_validacion": 0.9905579399141631,
+  "n_pos": 100,
+  "n_neg": 1165,
+  "modelo": "efficientnet_b0_1e-04_1",
+  "fuente": "pred_validacion.csv (validación de desarrollo)",
+  "fecha": "2026-11-22T05:19:11-05:00"
+}
