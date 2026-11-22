@@ -278,6 +278,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
   - Tiene un aviso permanente: «Herramienta de investigación. No emite diagnósticos».
   - Solo escucha en `127.0.0.1`.
 - Verificación: `python -m src.prototipo.app --autotest`. Arranca, procesa una imagen de la prueba interna ya evaluada y termina con código 0.
+- **Nota v1.4 (22/11/2026):** a pedido de los tesistas, que necesitan presentar un prototipo funcional, el 5.2 se hizo antes del 4.2. Mientras la prueba interna no esté evaluada, la autoprueba y los ejemplos usan imágenes de la **validación de desarrollo**, que el modelo ya vio durante la selección, más un DICOM de `pydicom.data`. Así no se toca la prueba interna (regla 2).
 - Archivos: `src/prototipo/app.py`.
 - Bloqueado por: 3.3.
 
@@ -318,7 +319,7 @@ Verificado cuando: las pruebas DICOM pasan con los archivos de ejemplo de pydico
 | 2 Las 27 ejecuciones | Completa (27/27, 22/11/2026) |
 | 3 Selección y congelamiento (H3) | 3.1 y 3.2 completos; 3.3 completo; esperando la constancia H3 |
 | 4 Evaluación interna | 4.1 completo (contrastes.py escrito y probado, sin ejecutar) |
-| 5 DICOM y prototipo | 5.1 completo |
+| 5 DICOM y prototipo | 5.1 y 5.2 completos |
 
 ## Segunda verificación (31/10/2026): lo que faltaba y se corrigió en v1.2
 1. **OE2 secundario (Tabla 7):** faltaba evaluar las tres arquitecturas en la prueba interna con DeLong pareado. Ahora se congelan dos modelos secundarios (3.1 y 3.3) y se agrega la prueba pareada (4.1 y 4.2).

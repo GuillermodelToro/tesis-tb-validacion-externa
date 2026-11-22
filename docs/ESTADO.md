@@ -20,7 +20,8 @@
 | 3.3 Congelamiento | ✅ | `congelar --verificar` → OK; etiqueta `modelo-congelado`. Falta la constancia H3 |
 | 4.1 Métricas y DeLong | ✅ | `tests/test_metricas.py`, `tests/test_delong.py` (valores publicados) |
 | 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
-| 4.2, 4.3, 5.2 | pendiente (después de H3) | — |
+| 5.2 Prototipo | ✅ | `python -m src.prototipo.app --autotest` → 0; para abrirlo: `lanzar_prototipo.bat` |
+| 4.2, 4.3 | pendiente (después de la constancia H3) | — |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:

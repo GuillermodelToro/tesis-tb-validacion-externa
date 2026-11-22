@@ -5,3 +5,4 @@ registros/** -text
 entorno/requirements.lock -text
 *.png binary
 *.pdf binary
+*.bat text eol=crlf
