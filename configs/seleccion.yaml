@@ -1,0 +1,13 @@
+# Regla de selección y umbrales (Tabla 9 del informe; plan v1.4, Fase 3). Preestablecida: no se modifica.
+margen_empate_auc: 0.005          # (3) si la diferencia de AUC medio entre las dos primeras es < 0,005 ...
+margen_empate_sensibilidad: 0.01  # ... gana la mayor sens. media con esp ≥ 0,70; si esa diferencia es < 0,01, menos parámetros
+especificidad_minima: 0.70
+sensibilidad_objetivo_tau: 0.90   # τ: mayor umbral con sensibilidad ≥ 0,90 en la validación de desarrollo
+ficha_entrenamiento: registros/ficha_entrenamiento.csv
+salida_seleccion: registros/seleccion.json
+salida_umbrales: registros/umbrales.json
+registro_congelamiento: registros/registro_congelamiento.json
+dir_congelado: modelo_congelado
+responsables:
+  - William Jheampiere Pinedo Millones
+  - Jair Florentino Saavedra García
