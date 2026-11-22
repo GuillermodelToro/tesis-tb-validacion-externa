@@ -1,0 +1,147 @@
+{
+  "principal": {
+    "rol": "principal",
+    "id_ejecucion": "efficientnet_b0_1e-04_1",
+    "tasa_aprendizaje": 0.0001,
+    "semilla": 1,
+    "auc_validacion": 0.999863,
+    "aucs_semillas": [
+      0.999545,
+      0.999863,
+      0.999897
+    ],
+    "sha256_pesos": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e"
+  },
+  "secundarios": [
+    {
+      "rol": "secundario",
+      "id_ejecucion": "densenet121_1e-04_3",
+      "tasa_aprendizaje": 0.0001,
+      "semilla": 3,
+      "auc_validacion": 0.999914,
+      "aucs_semillas": [
+        0.999871,
+        0.999914,
+        0.999974
+      ],
+      "sha256_pesos": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9"
+    },
+    {
+      "rol": "secundario",
+      "id_ejecucion": "resnet50_1e-04_3",
+      "tasa_aprendizaje": 0.0001,
+      "semilla": 3,
+      "auc_validacion": 0.999708,
+      "aucs_semillas": [
+        0.999399,
+        0.999708,
+        0.999811
+      ],
+      "sha256_pesos": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444"
+    }
+  ],
+  "traza": {
+    "criterio_1_tasa_por_arquitectura": {
+      "densenet121": {
+        "auc_medio_por_tasa": {
+          "0.0001": 0.99992,
+          "0.0003": 0.999691,
+          "0.001": 0.994295
+        },
+        "tasa_elegida": 0.0001
+      },
+      "efficientnet_b0": {
+        "auc_medio_por_tasa": {
+          "0.0001": 0.999768,
+          "0.0003": 0.999748,
+          "0.001": 0.999585
+        },
+        "tasa_elegida": 0.0001
+      },
+      "resnet50": {
+        "auc_medio_por_tasa": {
+          "0.0001": 0.999639,
+          "0.0003": 0.998391,
+          "0.001": 0.982236
+        },
+        "tasa_elegida": 0.0001
+      }
+    },
+    "configuraciones": {
+      "densenet121": {
+        "auc_medio": 0.99992,
+        "auc_de": 5.2e-05,
+        "sens_esp70_media": 1.0,
+        "parametros": 6954881
+      },
+      "efficientnet_b0": {
+        "auc_medio": 0.999768,
+        "auc_de": 0.000194,
+        "sens_esp70_media": 1.0,
+        "parametros": 4008829
+      },
+      "resnet50": {
+        "auc_medio": 0.999639,
+        "auc_de": 0.000214,
+        "sens_esp70_media": 1.0,
+        "parametros": 23510081
+      }
+    },
+    "criterio_2_3": {
+      "orden_por_auc_medio": [
+        "densenet121",
+        "efficientnet_b0",
+        "resnet50"
+      ],
+      "diferencia_auc_1_2": 0.000151,
+      "margen_auc": 0.005,
+      "empate_auc": true,
+      "diferencia_sens_1_2": 0.0,
+      "margen_sens": 0.01,
+      "resuelto_por": "menos_parametros",
+      "arquitectura_elegida": "efficientnet_b0"
+    },
+    "criterio_4_semilla_mediana": {
+      "densenet121": {
+        "rol": "secundario",
+        "id_ejecucion": "densenet121_1e-04_3",
+        "tasa_aprendizaje": 0.0001,
+        "semilla": 3,
+        "auc_validacion": 0.999914,
+        "aucs_semillas": [
+          0.999871,
+          0.999914,
+          0.999974
+        ],
+        "sha256_pesos": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9"
+      },
+      "efficientnet_b0": {
+        "rol": "principal",
+        "id_ejecucion": "efficientnet_b0_1e-04_1",
+        "tasa_aprendizaje": 0.0001,
+        "semilla": 1,
+        "auc_validacion": 0.999863,
+        "aucs_semillas": [
+          0.999545,
+          0.999863,
+          0.999897
+        ],
+        "sha256_pesos": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e"
+      },
+      "resnet50": {
+        "rol": "secundario",
+        "id_ejecucion": "resnet50_1e-04_3",
+        "tasa_aprendizaje": 0.0001,
+        "semilla": 3,
+        "auc_validacion": 0.999708,
+        "aucs_semillas": [
+          0.999399,
+          0.999708,
+          0.999811
+        ],
+        "sha256_pesos": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444"
+      }
+    }
+  },
+  "fecha": "2026-11-22T05:19:05-05:00"
+}
