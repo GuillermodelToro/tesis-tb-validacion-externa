@@ -368,7 +368,7 @@ Carpeta privada «Tesis TB - respaldos» (id `1KLO708DEb3fx3cuF61DXbchx5xihw3og`
 ## Observación antes del congelamiento (22/11/2026)
 - **Techo de AUC:** las 27 ejecuciones dan AUC de validación entre 0,978 y 0,99997. Con la tasa elegida, las tres arquitecturas superan 0,9996 y todas tienen sens@esp70 = 1,0.
 - **Selección:** la regla se resolvió en su último criterio, el menor número de parámetros. DenseNet121 y EfficientNet-B0 difieren en 0,00015 de AUC (< 0,005) y en 0 de sensibilidad (< 0,01). Ganó **EfficientNet-B0** (`efficientnet_b0_1e-04_1`, semilla mediana). Secundarios: `densenet121_1e-04_3` y `resnet50_1e-04_3`.
-- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Cualquier umbral entre 0,34 y 0,63 daría sensibilidad 0,96 con especificidad 1,00. **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
+- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Ningún negativo supera 0,3397: un umbral entre 0,340 y 0,347 daría sensibilidad 0,97 con especificidad 1,00 (corregido el 22/11/2026; antes decía «entre 0,34 y 0,63, sensibilidad 0,96», que era impreciso: en ese rango la sensibilidad va de 0,95 a 0,97). **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
 - Es la consecuencia literal de la regla preestablecida (Tabla 9).
 
 ### D-H11 (respondida 22/11/2026): se congela según la Tabla 9, sin cambiar la regla

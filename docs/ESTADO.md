@@ -69,7 +69,7 @@ SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6
 ## Observación antes del congelamiento (22/11/2026)
 - **Techo de AUC:** las 27 ejecuciones dan AUC de validación entre 0,978 y 0,99997. Con la tasa elegida, las tres arquitecturas superan 0,9996 y todas tienen sens@esp70 = 1,0.
 - **Selección:** la regla se resolvió en su último criterio, el menor número de parámetros. DenseNet121 y EfficientNet-B0 difieren en 0,00015 de AUC (< 0,005) y en 0 de sensibilidad (< 0,01). Ganó **EfficientNet-B0** (`efficientnet_b0_1e-04_1`, semilla mediana). Secundarios: `densenet121_1e-04_3` y `resnet50_1e-04_3`.
-- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Cualquier umbral entre 0,34 y 0,63 daría sensibilidad 0,96 con especificidad 1,00. **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
+- **τ (mayor umbral con sensibilidad ≥ 0,90) = 0,8988:** da sensibilidad 0,90 y especificidad 1,00 en validación, y deja fuera 10 de 100 positivos. Ningún negativo supera 0,3397: un umbral entre 0,340 y 0,347 daría sensibilidad 0,97 con especificidad 1,00 (corregido el 22/11/2026; antes decía «entre 0,34 y 0,63, sensibilidad 0,96», que era impreciso: en ese rango la sensibilidad va de 0,95 a 0,97). **τ′ (Youden) = 0,0519:** sensibilidad 1,00 y especificidad 0,99.
 - Es la consecuencia literal de la regla preestablecida (Tabla 9).
 
 ### D-H11 (respondida 22/11/2026): se congela según la Tabla 9, sin cambiar la regla
@@ -90,3 +90,8 @@ SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6
 - Los ejemplos web salen de la validación de desarrollo de TBX11K, Shenzhen y Montgomery; nunca de la prueba interna.
 - **D-H12 (22/11/2026):** a pedido de los tesistas, para presentar con solo un enlace, el modelo se publica **cifrado con AES-256-GCM** en el repositorio público del prototipo (`public/modelo/principal_web.onnx.enc`). La clave va solo en el fragmento del *enlace de presentación* (`#k=…`), que no se envía al servidor. La clave y el enlace están en `modelo_congelado/clave_web.txt` y `modelo_congelado/enlace_presentacion.txt` (fuera de Git) y en el Drive privado. Sin la clave, el archivo publicado no sirve. Riesgo aceptado: quien tenga el enlace puede usar el modelo. Para cambiar la clave, borrar `clave_web.txt` y volver a ejecutar `scripts/cifrar_modelo.mjs`.
 - A pedido de los tesistas se quitó la alerta superior de la web. Queda una nota discreta en el pie, en la impresión y en la imagen descargada. El prototipo local (Gradio) mantiene el aviso que exige el paso 5.2.
+
+## Documentación actualizada (22/11/2026)
+- Informe de tesis (Google Doc `1HPbpfnhaQl20k8dKByVab4JdIQ3EmjgJyk3bt1gEYLo`) actualizado **como sugerencias** (control de cambios, autor «Hermes (asistente IA)»): Cap. IV (tiempos verbales, estructura real del repositorio, entorno, prototipos local y web, estado y decisiones), Cap. V (resultados del desarrollo y Tabla 10 completa), Anexos E y F (resultados; unidad del tiempo corregida a segundos) y Anexo J nuevo con las Tablas 29 a 31. Respaldo previo: Doc `1mpt8LWQfmyrXJAFYlSDp3vgxMhABvFVy_MGRTI3yGOQ`.
+- Documento aparte «Avance del desarrollo: interpretación, limitaciones, pendientes y recomendaciones» (Google Doc `105FakP2JGk857DHU7Qo3PozXxP_-j2wIZQRUN9J0CGc`).
+- Pendiente para los tesistas: aceptar o ajustar las sugerencias y actualizar la lista de tablas (29 a 31).
