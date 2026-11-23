@@ -95,3 +95,8 @@ SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6
 - Informe de tesis (Google Doc `1HPbpfnhaQl20k8dKByVab4JdIQ3EmjgJyk3bt1gEYLo`) actualizado **como sugerencias** (control de cambios, autor «Hermes (asistente IA)»): Cap. IV (tiempos verbales, estructura real del repositorio, entorno, prototipos local y web, estado y decisiones), Cap. V (resultados del desarrollo y Tabla 10 completa), Anexos E y F (resultados; unidad del tiempo corregida a segundos) y Anexo J nuevo con las Tablas 29 a 31. Respaldo previo: Doc `1mpt8LWQfmyrXJAFYlSDp3vgxMhABvFVy_MGRTI3yGOQ`.
 - Documento aparte «Avance del desarrollo: interpretación, limitaciones, pendientes y recomendaciones» (Google Doc `105FakP2JGk857DHU7Qo3PozXxP_-j2wIZQRUN9J0CGc`).
 - Pendiente para los tesistas: aceptar o ajustar las sugerencias y actualizar la lista de tablas (29 a 31).
+
+## Capítulos VI, VII, Recomendaciones y figuras (22/11/2026)
+- `src/evaluacion/figuras_desarrollo.py` genera las Figuras 5–10 del Cap. V en `registros/figuras/` (solo validación de desarrollo; la prueba interna sigue sin abrir) y `figuras_desarrollo.json` con las cifras citadas.
+- Informe (Doc `1HPbpfnhaQl20k8dKByVab4JdIQ3EmjgJyk3bt1gEYLo`) actualizado como sugerencias: figuras 5–10 en el Cap. V (el Gantt pasa a Figura 11), Cap. VI (discusión de lo ejecutado), Cap. VII (siete conclusiones) y Recomendaciones (ocho), redactados según Hernández Sampieri et al. (2014) y sin pronunciarse sobre HG/HE1/HE2. Fuentes Gungsuh/Caudex heredadas corregidas a Times New Roman. Respaldo previo: Doc `1wADrlIHR4NR1wPPmcxpdcPhWiz10wsNc-QNFEbFRFjU`.
+- Cuando existan resultados de la prueba interna y del hospital, los Caps. VI y VII deberán ampliarse (contraste de hipótesis, OE2–OE4).

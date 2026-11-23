@@ -1,0 +1,86 @@
+{
+ "curvas": {
+  "resnet50_1e-04_3": {
+   "epocas": 16,
+   "mejor_epoca": 11,
+   "auc_mejor": 0.9997081545064378,
+   "perdida_inicial": 0.13606029236468167,
+   "perdida_final": 0.0017451807423142355
+  },
+  "densenet121_1e-04_3": {
+   "epocas": 15,
+   "mejor_epoca": 10,
+   "auc_mejor": 0.9999141630901288,
+   "perdida_inicial": 0.140815823182723,
+   "perdida_final": 0.003664902595965377
+  },
+  "efficientnet_b0_1e-04_1": {
+   "epocas": 10,
+   "mejor_epoca": 5,
+   "auc_mejor": 0.9998626609442061,
+   "perdida_inicial": 0.17168656267119642,
+   "perdida_final": 0.006231634281770703
+  }
+ },
+ "roc": {
+  "tau": [
+   0.9,
+   1.0
+  ],
+  "tau_y": [
+   1.0,
+   0.9905579399141631
+  ]
+ },
+ "distribucion": {
+  "max_negativo": 0.339718,
+  "positivos_bajo_tau": 10,
+  "negativos_sobre_tau_y": 11,
+  "negativos_menor_0_01": 1102,
+  "positivos_mayor_0_99": 87
+ },
+ "confusion": {
+  "τ": [
+   [
+    90,
+    10
+   ],
+   [
+    0,
+    1165
+   ]
+  ],
+  "τ′": [
+   [
+    100,
+    0
+   ],
+   [
+    11,
+    1154
+   ]
+  ]
+ },
+ "gradcam": [
+  {
+   "tipo": "VP",
+   "id": "tb1180",
+   "puntuacion": 1.0
+  },
+  {
+   "tipo": "VP",
+   "id": "tb0825",
+   "puntuacion": 0.9999997615814209
+  },
+  {
+   "tipo": "FN con τ",
+   "id": "tb0267",
+   "puntuacion": 0.628835141658783
+  },
+  {
+   "tipo": "FP con τ′",
+   "id": "s0281",
+   "puntuacion": 0.34858450293540955
+  }
+ ]
+}
