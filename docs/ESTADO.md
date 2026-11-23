@@ -100,3 +100,8 @@ SHA-256 de `particion.csv`: `6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6
 - `src/evaluacion/figuras_desarrollo.py` genera las Figuras 5–10 del Cap. V en `registros/figuras/` (solo validación de desarrollo; la prueba interna sigue sin abrir) y `figuras_desarrollo.json` con las cifras citadas.
 - Informe (Doc `1HPbpfnhaQl20k8dKByVab4JdIQ3EmjgJyk3bt1gEYLo`) actualizado como sugerencias: figuras 5–10 en el Cap. V (el Gantt pasa a Figura 11), Cap. VI (discusión de lo ejecutado), Cap. VII (siete conclusiones) y Recomendaciones (ocho), redactados según Hernández Sampieri et al. (2014) y sin pronunciarse sobre HG/HE1/HE2. Fuentes Gungsuh/Caudex heredadas corregidas a Times New Roman. Respaldo previo: Doc `1wADrlIHR4NR1wPPmcxpdcPhWiz10wsNc-QNFEbFRFjU`.
 - Cuando existan resultados de la prueba interna y del hospital, los Caps. VI y VII deberán ampliarse (contraste de hipótesis, OE2–OE4).
+
+## Bases teóricas y definiciones con libros (23/11/2026)
+- Informe actualizado como sugerencias: las 18 bases teóricas citan solo libros (53 libros distintos entre bases y definiciones, ninguno repetido), las definiciones pasan de 15 a 30 y la lista de referencias queda en 114 entradas (−17 artículos que solo se citaban en las bases, +50 libros), en orden APA 7. Respaldo previo: Doc `16GmeBUj0fqvmkXFsebb8QJCa3I1ePClps_Z4wUo6HZM`.
+- Ficha de verificación (ISBN + catálogo): `Documents/pfc2/Verificacion_libros_bases_definiciones.docx`.
+- Pendientes de decisión: «Congelamiento del modelo» y «Radiografía índice» (definiciones operacionales sin libro); Bouthillier (2021) figura en la lista pero no se cita.
