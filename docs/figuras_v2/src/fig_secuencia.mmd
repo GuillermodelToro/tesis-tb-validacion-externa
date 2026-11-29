@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor U as Usuario
+  participant N as Interfaz (main.ts)
+  participant C as Web Crypto (AES-256-GCM)
+  participant P as Preprocesamiento (dicom.ts, preprocesamiento.ts)
+  participant W as Worker (ONNX Runtime Web)
+  U->>N: abre el enlace de presentación (incluye la clave)
+  N->>C: descarga el modelo cifrado y lo descifra con la clave
+  C-->>N: modelo ONNX
+  N->>W: carga la sesión de inferencia (WebAssembly)
+  U->>N: elige una radiografía (PNG, JPG o DICOM)
+  N->>P: lee el archivo
+  alt archivo DICOM
+    P->>P: LUT de modalidad y de visualización, 8 bits, MONOCHROME1
+  end
+  P->>P: escala de grises, relleno a cuadrado, bilineal 512 × 512
+  P-->>N: tensor 1 × 1 × 512 × 512
+  N->>W: inferir(tensor)
+  W-->>N: logit y mapa de activación 16 × 16
+  N->>N: puntuación = sigmoide(logit), clase con τ = 0,8988 y con τ′
+  N->>N: escala el mapa a 512 × 512 y lo superpone (paleta jet)
+  N-->>U: puntuación, clase y mapa, con el aviso de uso en investigación
+  Note over U,W: Todo ocurre en el navegador: la imagen no se envía a ningún servidor.

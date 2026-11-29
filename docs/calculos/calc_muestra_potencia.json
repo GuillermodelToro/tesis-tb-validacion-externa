@@ -1,0 +1,55 @@
+{
+ "buderer": {
+  "positivos": 71,
+  "negativos": 196
+ },
+ "escenarios_20pct": [
+  {
+   "prevalencia": 0.1,
+   "clasificables": 710,
+   "reclutar_con_20pct_perdidas": 888
+  },
+  {
+   "prevalencia": 0.17,
+   "clasificables": 418,
+   "reclutar_con_20pct_perdidas": 523
+  },
+  {
+   "prevalencia": 0.25,
+   "clasificables": 284,
+   "reclutar_con_20pct_perdidas": 355
+  }
+ ],
+ "potencia_he1": [
+  {
+   "auc_interno_supuesto": 0.9,
+   "potencia_delta_0.05": 0.425,
+   "potencia_delta_0.08": 0.711,
+   "potencia_delta_0.10": 0.846,
+   "delta_minimo_potencia_080": 0.092,
+   "semiamplitud_ic95_auc_externo": 0.064
+  },
+  {
+   "auc_interno_supuesto": 0.95,
+   "potencia_delta_0.05": 0.554,
+   "potencia_delta_0.08": 0.828,
+   "potencia_delta_0.10": 0.924,
+   "delta_minimo_potencia_080": 0.076,
+   "semiamplitud_ic95_auc_externo": 0.056
+  },
+  {
+   "auc_interno_supuesto": 0.98,
+   "potencia_delta_0.05": 0.704,
+   "potencia_delta_0.08": 0.915,
+   "potencia_delta_0.10": 0.968,
+   "delta_minimo_potencia_080": 0.06,
+   "semiamplitud_ic95_auc_externo": 0.05
+  }
+ ],
+ "supuestos": {
+  "prueba_interna": "164 positivas y 1 585 negativas (partición congelada)",
+  "muestra_externa": "71 positivos y 196 negativos clasificables (mínimo de Buderer)",
+  "alfa": "0,05 unilateral (z = 1,645)",
+  "varianza": "Hanley y McNeil (1982), muestras independientes, varianzas sumadas"
+ }
+}

@@ -1,0 +1,27 @@
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\definecolor{azul}{HTML}{DCE9F8}\definecolor{azulf}{HTML}{2B78D0}
+\definecolor{verde}{HTML}{D5EFE4}\definecolor{verdef}{HTML}{1FAF7C}
+\definecolor{naranja}{HTML}{FBE3D6}\definecolor{naranjaf}{HTML}{E86A3A}
+\definecolor{rosa}{HTML}{F8E4EE}\definecolor{rosaf}{HTML}{E87FA5}
+\definecolor{gris}{HTML}{7F7F7F}\definecolor{grisc}{HTML}{F2F2F2}
+\definecolor{morado}{HTML}{E9E2F5}\definecolor{moradof}{HTML}{7A5BB5}
+\tikzset{caja/.style={draw=gris,rounded corners=4pt,thick,align=center,inner sep=4pt,font=\small},
+  flecha/.style={-{Stealth[length=2.6mm]},thick,draw=black!70}}
+% cuboide 3D: \capa{x}{y}{ancho}{alto}{profundidad}{color}{nombre}
+\newcommand{\capa}[7]{%
+  \pgfmathsetmacro{\cx}{#1}\pgfmathsetmacro{\cy}{#2}\pgfmathsetmacro{\cw}{#3}%
+  \pgfmathsetmacro{\ch}{#4}\pgfmathsetmacro{\cd}{#5}\pgfmathsetmacro{\cdy}{0.6*(#5)}%
+  \fill[#6] (\cx,\cy) rectangle ++(\cw,\ch);
+  \fill[#6f!28!#6] (\cx,\cy+\ch) -- ++(\cd,\cdy) -- ++(\cw,0) -- ++(-\cd,-\cdy) -- cycle;
+  \fill[#6f!50!#6] (\cx+\cw,\cy) -- ++(\cd,\cdy) -- ++(0,\ch) -- ++(-\cd,-\cdy) -- cycle;
+  \draw[black!60] (\cx,\cy) rectangle ++(\cw,\ch);
+  \draw[black!60] (\cx,\cy+\ch) -- ++(\cd,\cdy) -- ++(\cw,0) -- ++(0,-\ch) -- ++(-\cd,-\cdy);
+  \draw[black!60] (\cx+\cw,\cy+\ch) -- ++(\cd,\cdy);
+  \coordinate (#7-c) at (\cx+\cw/2+\cd/2,\cy+\ch/2+\cdy/2);
+  \coordinate (#7-r) at (\cx+\cw+\cd,\cy+\ch/2+\cdy/2);
+  \coordinate (#7-l) at (\cx,\cy+\ch/2);}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[caja,fill=azul,minimum width=5.4cm,minimum height=2.4cm,align=left] (o) at (0,0) {\textbf{Dominio de origen (desarrollo)}\\TBX11K: hospitales de China\\Equipos y fechas no informados\\Referencia: microbiológica y radiólogos\\Distribución $P_{s}(X,Y)$};
+\node[caja,fill=naranja,minimum width=5.4cm,minimum height=2.4cm,align=left] (d) at (11,0) {\textbf{Dominio de destino (evaluación externa)}\\HNERM: población hospitalaria de Lima\\Equipos y protocolos propios del hospital\\Referencia: bacteriológica registrada\\Distribución $P_{t}(X,Y)$};
+\node[caja,fill=white,thick,draw=azulf,minimum width=3.2cm] (m) at (5.5,0) {Modelo congelado\\$f(\mathbf{x})$ y umbral $\tau$\\(sin reentrenar\\ni recalibrar)};
+\draw[flecha] (o) -- node[above,font=\small]{entrena} (m); \draw[flecha] (m) -- node[above,font=\small]{se aplica} (d);
+\node[caja,fill=rosa,align=left,text width=15.3cm] at (5.5,-3.0) {\textbf{Si $P_s(X,Y)\neq P_t(X,Y)$, el rendimiento del desarrollo deja de ser una garantía. Tipos de cambio:}\\
+• Cambio en las entradas, $P(X)$: equipo, proyección (PA o AP), procesamiento de la imagen, edad y comorbilidad.\\
+• Cambio en la prevalencia, $P(Y)$: proporción de tuberculosis activa distinta entre ámbitos.\\
+• Cambio en la relación imagen–etiqueta, $P(Y\mid X)$: estándar de referencia distinto.\\
+Esta investigación mide la diferencia de rendimiento entre ámbitos ($\Delta$AUC, $\Delta$Se, $\Delta$Sp) sin atribuirla a una sola causa.};
+\end{tikzpicture}
+\end{document}

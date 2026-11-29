@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\small\bfseries] at (3.2,3.7) {1. Tarea de origen (preentrenamiento)};
+\node[caja,fill=grisc,minimum width=2.2cm] (i1) at (0.9,1.6) {ImageNet-1K\\1 000 clases};
+\foreach \k/\c in {0/azul,1/azul,2/azul,3/azul} {\capa{2.4+\k*0.62}{0.7+\k*0.15}{0.3}{1.8-\k*0.3}{0.7-\k*0.1}{\c}{o\k}}
+\node[caja,fill=rosa] (h1) at (6.3,1.6) {Capa densa\\1 000 salidas};
+\draw[flecha] (i1) -- (2.35,1.6); \draw[flecha] (5.15,1.6) -- (h1);
+\node[font=\small,align=center] at (3.7,0.15) {Extractor de características};
+\node[font=\small\bfseries] at (12.4,3.7) {2. Tarea de destino (ajuste fino completo)};
+\node[caja,fill=grisc,minimum width=2.2cm] (i2) at (10.1,1.6) {TBX11K\\(radiografías)};
+\foreach \k/\c in {0/verde,1/verde,2/verde,3/verde} {\capa{11.6+\k*0.62}{0.7+\k*0.15}{0.3}{1.8-\k*0.3}{0.7-\k*0.1}{\c}{d\k}}
+\node[caja,fill=naranja] (h2) at (16.4,1.6) {Capa densa nueva\\1 salida + sigmoide};
+\draw[flecha] (i2) -- (11.55,1.6); \draw[flecha] (14.75,1.6) -- (h2);
+\node[font=\small,align=center] at (12.9,0.15) {Mismas capas, todos los pesos se reentrenan};
+\draw[flecha,draw=azulf,very thick,dashed] (4.2,3.05) .. controls (6.5,4.6) and (10.2,4.6) .. node[above,font=\small,text=azulf]{copia de los pesos IMAGENET1K\_V1} (12.6,3.05);
+\draw[thick,draw=naranjaf,-{Stealth}] (6.3,0.95) -- ++(0,-0.55) node[below,font=\small,text=naranjaf,align=center]{se descarta};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, fontname="Times New Roman,", nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.15, newrank=true];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#7F7F7F", penwidth=1.3, fontname="Times New Roman,", fontsize=13, margin="0.18,0.08"];
+edge [color="#555555", penwidth=1.3, arrowsize=0.8, fontname="Times New Roman,", fontsize=11];
+
+node [shape=component, style="filled", fontsize=12];
+subgraph cluster_d {label="«paquete» src/datos"; style="rounded,filled"; fillcolor="#F7F9FC"; color="#7F7F7F";
+  v [fillcolor="#F2F2F2", label="verificar_descarga"]; au [fillcolor="#DCE9F8", label="auditoria"]; du [fillcolor="#DCE9F8", label="duplicados\nrevision_duplicados"]; pa [fillcolor="#DCE9F8", label="particion"];
+  pr [fillcolor="#DCE9F8", label="preprocesamiento"]; dc [fillcolor="#DCE9F8", label="conversion_dicom\ndesidentificacion"]; }
+subgraph cluster_m {label="«paquete» src/modelos"; style="rounded,filled"; fillcolor="#F7FCF9"; color="#7F7F7F";
+  en [fillcolor="#D5EFE4", label="entrenar\nlanzar_rejilla"]; se [fillcolor="#D5EFE4", label="seleccionar"]; um [fillcolor="#D5EFE4", label="umbrales"]; co [fillcolor="#D5EFE4", label="congelar"]; }
+subgraph cluster_e {label="«paquete» src/evaluacion"; style="rounded,filled"; fillcolor="#FAF8FD"; color="#7F7F7F";
+  me [fillcolor="#E9E2F5", label="metricas · delong\nbootstrap · contrastes\ncalibracion"]; fi [fillcolor="#E9E2F5", label="figuras_desarrollo"]; }
+subgraph cluster_p {label="«paquete» src/prototipo"; style="rounded,filled"; fillcolor="#FDF8F6"; color="#7F7F7F";
+  ap [fillcolor="#FBE3D6", label="app (Gradio)\nmuestras"]; ex [fillcolor="#FBE3D6", label="exportar_onnx"]; }
+v -> au [label="manifiesto"]; au -> du [label="ficha de auditoría"]; du -> pa [label="duplicados\nconfirmados"];
+pa -> en [label="particion.csv"]; pr -> en [label="cargador"]; en -> se [label="ficha de\nentrenamiento"]; se -> um [label="seleccion.json"]; um -> co [label="umbrales.json"];
+dc -> co [style=dashed, label="parámetros\ny commit"]; me -> se [style=dashed, label="«usa»"]; me -> um [style=dashed, label="«usa»"]; en -> fi [style=dashed];
+co -> ap [label="registro de\ncongelamiento"]; co -> ex [label="pesos\nverificados"]; dc -> ap [style=dashed, label="«usa»"];
+
+}

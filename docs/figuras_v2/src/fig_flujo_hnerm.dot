@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB, fontname="Times New Roman,", nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.15];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#7F7F7F", penwidth=1.3, fontname="Times New Roman,", fontsize=13, margin="0.18,0.08"];
+edge [color="#555555", penwidth=1.3, arrowsize=0.8, fontname="Times New Roman,", fontsize=11];
+
+a [fillcolor="#FBE3D6", label="Pacientes ≥ 15 años con muestra respiratoria para M. tuberculosis\nen el periodo de extracción (registros de laboratorio)"];
+x [label="Excluidos: sin radiografía frontal en la ventana;\ntratamiento > 7 días antes; archivo ilegible"];
+b [fillcolor="#FBE3D6", label="Radiografía índice (una por paciente)\nextracción y desidentificación"];
+c [fillcolor="#FBE3D6", label="Clasificación del estándar de referencia\n(dos personas, sin puntuaciones del modelo)"];
+p [fillcolor="#D5EFE4", label="Positivo\ncultivo o prueba molecular +"];
+n [fillcolor="#D5EFE4", label="Negativo\nprueba molecular −, sin confirmación\nni tratamiento en 60 días"];
+i [label="Indeterminado\nanálisis de sensibilidad"];
+z [color="#E86A3A", penwidth=2.4, label="Base externa cerrada (SHA-256)\ntodos los elegibles del periodo\n(precisión prevista con ≥ 71 positivos y ≥ 196 negativos)"];
+a -> x [style=dashed]; a -> b; b -> c; c -> p; c -> n; c -> i [style=dashed]; p -> z; n -> z;
+}

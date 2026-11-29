@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm]
+\node[caja,fill=white] (x) {Entrada $\mathbf{x}$\\(256 canales)};
+\node[caja,fill=azul,right=12mm of x] (a) {Conv 1×1, 64\\BN + ReLU};
+\node[caja,fill=azul,right=of a] (b) {Conv 3×3, 64\\BN + ReLU};
+\node[caja,fill=azul,right=of b] (c) {Conv 1×1, 256\\BN};
+\node[draw,circle,thick,fill=verde,right=10mm of c,font=\large,inner sep=1pt] (s) {$+$};
+\node[caja,fill=azul,right=8mm of s] (r) {ReLU};
+\node[caja,fill=white,right=10mm of r] (y) {Salida\\$\mathbf{y}=\mathrm{ReLU}(\mathcal{F}(\mathbf{x})+\mathbf{x})$};
+\draw[flecha] (x) -- (a); \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- node[above,font=\small]{$\mathcal{F}(\mathbf{x})$} (s);
+\draw[flecha] (s) -- (r); \draw[flecha] (r) -- (y);
+\draw[flecha,draw=azulf,very thick] ($(x.east)+(0.4,0)$) -- ++(0,-1.25) -| node[pos=0.25,below,font=\small,text=azulf]{conexión de atajo (identidad): $\mathbf{x}$} (s.south);
+\node[draw=gris,dashed,rounded corners,fit=(a)(b)(c),inner sep=6pt,label={[font=\small]above:Rama residual $\mathcal{F}(\mathbf{x})$ (cuello de botella)}] {};
+\end{tikzpicture}
+\end{document}

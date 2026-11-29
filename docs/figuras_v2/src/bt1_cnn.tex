@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% entrada
+\fill[black!80] (0,0) rectangle (2.4,2.4);
+\shade[inner color=black!25,outer color=black!85] (0.15,0.15) rectangle (2.25,2.25);
+\draw[white!70!black,thick] (0.75,0.55) .. controls (0.55,1.2) and (0.7,1.9) .. (1.05,2.05);
+\draw[white!70!black,thick] (1.65,0.55) .. controls (1.85,1.2) and (1.7,1.9) .. (1.35,2.05);
+\node[font=\small,align=center,below] at (1.2,-0.1) {Radiografía\\512 × 512 × 3};
+% capas
+\capa{3.3}{0.15}{0.25}{2.1}{1.25}{azul}{c1}
+\capa{3.85}{0.15}{0.25}{2.1}{1.25}{azul}{c1b}
+\node[font=\small,align=center,below] at (4.3,-0.1) {Convolución\\+ normalización\\+ activación};
+\capa{5.9}{0.45}{0.35}{1.5}{0.9}{verde}{p1}
+\node[font=\small,align=center,below] at (6.3,-0.1) {Agrupamiento\\(reduce la\\resolución)};
+\capa{7.6}{0.55}{0.5}{1.3}{0.75}{azul}{c2}
+\capa{8.25}{0.55}{0.5}{1.3}{0.75}{azul}{c2b}
+\node[font=\small,align=center,below] at (8.8,-0.1) {Convolución\\(más canales)};
+\capa{10.2}{0.8}{0.75}{0.8}{0.45}{verde}{p2}
+\node[font=\small,align=center,below] at (10.65,-0.1) {Agrupamiento};
+\node[font=\Large] at (11.9,1.2) {$\cdots$};
+% GAP y salida
+\foreach \i in {0,...,7} {\draw[fill=naranja,draw=black!60] (12.9,0.25+\i*0.25) rectangle ++(0.25,0.25);}
+\node[font=\small,align=center,below] at (13.0,-0.1) {Agrupamiento\\promedio global};
+\draw[fill=rosa,draw=black!60,thick] (15.2,1.2) circle (0.32) node {$z$};
+\node[font=\small,align=center,below] at (15.2,-0.1) {Capa densa\\(salida única)};
+\node[caja,fill=white] (s) at (17.3,1.2) {$\sigma(z)\in(0,1)$\\puntuación};
+% flechas
+\draw[flecha] (2.45,1.2) -- (3.25,1.2);
+\draw[flecha] (5.4,1.2) -- (5.85,1.2);
+\draw[flecha] (6.95,1.2) -- (7.55,1.2);
+\draw[flecha] (9.55,1.2) -- (10.15,1.2);
+\draw[flecha] (11.4,1.2) -- (11.6,1.2);
+\draw[flecha] (12.25,1.2) -- (12.85,1.2);
+\foreach \i in {0,...,7} {\draw[black!35] (13.15,0.375+\i*0.25) -- (14.88,1.2);}
+\draw[flecha] (15.55,1.2) -- (s.west);
+\draw[decorate,decoration={brace,amplitude=6pt,raise=2pt}] (3.3,2.9) -- (11.6,2.9) node[midway,above=9pt,font=\small] {Extracción de características: de bordes y texturas a patrones complejos};
+\draw[decorate,decoration={brace,amplitude=6pt,raise=2pt}] (12.8,2.9) -- (18.3,2.9) node[midway,above=9pt,font=\small] {Clasificación binaria};
+\end{tikzpicture}
+\end{document}

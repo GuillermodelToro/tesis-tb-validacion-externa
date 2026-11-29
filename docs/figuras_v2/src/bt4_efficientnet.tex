@@ -1,0 +1,60 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!80] (0.0,0.10000000000000009) rectangle ++(2.7,3.0);\shade[inner color=black!20,outer color=black!85] (0.12,0.22000000000000008) rectangle (2.58,2.98);
+\coordinate (e0-r) at (2.7,1.6);
+\node[font=\scriptsize,align=center,anchor=north] at (1.35,-0.15) {Entrada\\[1pt]\textcolor{black!65}{512×512×3}};
+\capa{3.45}{0.30000000000000004}{0.18}{2.6}{2.2}{azul}{e1}
+\node[font=\scriptsize,align=center,anchor=north] at (4.640000000000001,-0.15) {Conv 3×3, s2\\(tallo)\\[1pt]\textcolor{black!65}{256×256×32}};
+\draw[flecha] (e0-r) -- (3.4000000000000004,1.6);
+\capa{6.58}{0.30000000000000004}{0.14}{2.6}{2.2}{verde}{e2}
+\node[font=\scriptsize,align=center,anchor=north] at (7.75,-0.15) {MBConv1, k3\\×1\\[1pt]\textcolor{black!65}{256×256×16}};
+\draw[flecha] (e1-r) -- (6.53,1.6);
+\capa{9.67}{0.55}{0.18}{2.1}{1.8}{verde}{e3}
+\node[font=\scriptsize,align=center,anchor=north] at (10.66,-0.15) {MBConv6, k3, s2\\×2\\[1pt]\textcolor{black!65}{128×128×24}};
+\draw[flecha] (e2-r) -- (9.62,1.6);
+\capa{12.4}{0.7750000000000001}{0.24}{1.65}{1.4}{verde}{e4}
+\node[font=\scriptsize,align=center,anchor=north] at (13.22,-0.15) {MBConv6, k5, s2\\×2\\[1pt]\textcolor{black!65}{64×64×40}};
+\draw[flecha] (e3-r) -- (12.35,1.6);
+\capa{14.79}{0.9750000000000001}{0.32}{1.25}{1.05}{verde}{e5}
+\node[font=\scriptsize,align=center,anchor=north] at (15.475,-0.15) {MBConv6, k3, s2\\×3\\[1pt]\textcolor{black!65}{32×32×80}};
+\draw[flecha] (e4-r) -- (14.739999999999998,1.6);
+\capa{16.91}{0.9750000000000001}{0.4}{1.25}{1.05}{verde}{e6}
+\node[font=\scriptsize,align=center,anchor=north] at (17.635,-0.15) {MBConv6, k5\\×3\\[1pt]\textcolor{black!65}{32×32×112}};
+\draw[flecha] (e5-r) -- (16.86,1.6);
+\capa{19.11}{1.1500000000000001}{0.5}{0.9}{0.75}{verde}{e7}
+\node[font=\scriptsize,align=center,anchor=north] at (19.735,-0.15) {MBConv6, k5, s2\\×4\\[1pt]\textcolor{black!65}{16×16×192}};
+\draw[flecha] (e6-r) -- (19.06,1.6);
+\capa{21.11}{1.1500000000000001}{0.6}{0.9}{0.75}{verde}{e8}
+\node[font=\scriptsize,align=center,anchor=north] at (21.785,-0.15) {MBConv6, k3\\×1\\[1pt]\textcolor{black!65}{16×16×320}};
+\draw[flecha] (e7-r) -- (21.06,1.6);
+\capa{23.21}{1.1500000000000001}{0.85}{0.9}{0.75}{azul}{e9}
+\node[font=\scriptsize,align=center,anchor=north] at (24.01,-0.15) {Conv 1×1\\[1pt]\textcolor{black!65}{16×16×1280}};
+\draw[flecha] (e8-r) -- (23.16,1.6);
+\foreach \k in {0,...,9} {\draw[fill=naranja,draw=black!60] (25.76,0.35+\k*0.25) rectangle ++(0.22,0.25);}
+\draw[flecha] (e9-r) -- (25.71,1.6);
+\node[font=\scriptsize,align=center,anchor=north] at (25.87,-0.15) {Agrupamiento\\promedio global\\\textcolor{black!65}{1280}};
+\node[draw,circle,thick,fill=rosa,font=\small] (z) at (27.860000000000003,1.6) {$z$};
+\foreach \k in {0,...,9} {\draw[black!30] (25.98,0.475+\k*0.25) -- (z.west);}
+\node[font=\scriptsize,align=center,anchor=north] at (27.860000000000003,-0.15) {Abandono 0,2\\+ capa densa\\\textcolor{black!65}{1 salida}};
+\node[caja,fill=white,font=\scriptsize] (s) at (29.560000000000002,1.6) {$\sigma(z)$\\puntuación};
+\draw[flecha] (z) -- (s);
+
+% detalle MBConv6 con SE
+\begin{scope}[yshift=-4.9cm,xshift=1.6cm,node distance=5mm,every node/.style={font=\scriptsize}]
+\node[caja,fill=white] (m0) {Entrada\\$C$ canales};
+\node[caja,fill=azul,right=of m0] (m1) {Conv 1×1\\expansión ×6\\BN + SiLU};
+\node[caja,fill=azul,right=of m1] (m2) {Conv en profundidad\\$k\times k$ (3 o 5)\\BN + SiLU};
+\node[caja,fill=morado,right=9mm of m2] (m3) {Compresión y excitación (SE)\\GAP → FC ($C/4$) → SiLU\\→ FC ($6C$) → sigmoide\\→ reescalado de canales};
+\node[caja,fill=azul,right=9mm of m3] (m4) {Conv 1×1\\proyección\\BN (lineal)};
+\node[draw,circle,thick,fill=verde,right=7mm of m4,font=\normalsize,inner sep=1pt] (m5) {$+$};
+\node[caja,fill=white,right=7mm of m5] (m6) {Salida};
+\draw[flecha] (m0)--(m1); \draw[flecha] (m1)--(m2); \draw[flecha] (m2)--(m3); \draw[flecha] (m3)--(m4); \draw[flecha] (m4)--(m5); \draw[flecha] (m5)--(m6);
+\draw[flecha,draw=azulf] (m0.south) -- ++(0,-0.55) -| node[pos=0.25,below,text=azulf]{atajo (solo si la entrada y la salida tienen la misma forma; con profundidad estocástica)} (m5.south);
+\node[draw=gris,dashed,rounded corners,fit=(m0)(m6),inner sep=10pt,label={[font=\small]above:Detalle de un bloque MBConv6 (cuello de botella invertido) con compresión y excitación}] (det) {};
+\end{scope}
+
+\draw[decorate,decoration={brace,amplitude=6pt,raise=2pt}] (6.58,4.45) -- (22.46,3.55) node[midway,above=9pt,font=\small] {16 bloques MBConv en 7 etapas (s2: la primera capa de la etapa reduce la resolución a la mitad)};
+\end{tikzpicture}
+\end{document}

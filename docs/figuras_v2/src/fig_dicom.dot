@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=TB, fontname="Times New Roman,", nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.6];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#7F7F7F", penwidth=1.3, fontname="Times New Roman,", fontsize=13, margin="0.18,0.08"];
+edge [color="#555555", penwidth=1.3, arrowsize=0.8, fontname="Times New Roman,", fontsize=11];
+
+A [fillcolor="#F2F2F2", label="Archivo DICOM"]; B [fillcolor="#DCE9F8", label="Lectura con pydicom\n(primer cuadro si hay varios)"]; C [shape=diamond, style=filled, fillcolor="#DCE9F8", label="¿Un solo\ncanal?"]; X [fillcolor="#FBE3D6", label="Error: se esperaba\nescala de grises"];
+D [fillcolor="#DCE9F8", label="Tabla de la modalidad\n(Modality LUT o\nRescale Slope/Intercept)"]; E [shape=diamond, style=filled, fillcolor="#DCE9F8", label="¿VOI LUT o\nventana?"]; F [fillcolor="#DCE9F8", label="Aplicar la tabla\nde visualización"]; H [fillcolor="#DCE9F8", label="Reescalar a 8 bits\ncon el mínimo y el máximo"];
+I [shape=diamond, style=filled, fillcolor="#DCE9F8", label="¿MONO-\nCHROME1?"]; J [fillcolor="#DCE9F8", label="Invertir la escala\n(255 − valor)"]; K [fillcolor="#DCE9F8", label="Relleno negro centrado\nhasta formar un cuadrado"]; L [fillcolor="#DCE9F8", label="Bilineal a\n512 × 512"]; M [fillcolor="#DCE9F8", label="Gris en 3 canales +\nnormalización de ImageNet"]; N [fillcolor="#D5EFE4", penwidth=2.2, color="#1FAF7C", label="Entrada del\nmodelo congelado"];
+{rank=same; A; B; C; X} {rank=same; D; E; F; H} {rank=same; I; J; K; L; M; N} 
+A -> B -> C; C -> X [label=" no"]; C -> D [label=" sí", constraint=false]; A -> D [style=invis]; D -> I [style=invis]; D -> E; E -> F [label=" sí"]; F -> H; E -> H [label=" no", constraint=false];
+H -> I [constraint=false]; I -> J [label=" sí"]; J -> K; I -> K [label=" no"]; K -> L -> M; M -> N;
+}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{comun.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!80] (0,0) rectangle (2.2,2.2); \shade[inner color=black!25,outer color=black!85] (0.12,0.12) rectangle (2.08,2.08);
+\node[font=\small,below] at (1.1,-0.05) {Radiografía};
+\foreach \k in {0,1,2} {\capa{3.0+\k*0.5}{0.25+\k*0.1}{0.25}{1.7-\k*0.25}{0.8-\k*0.15}{azul}{c\k}}
+\node[font=\small,align=center,below] at (3.9,-0.05) {Capas\\convolucionales};
+\foreach \k in {0,...,4} {\draw[fill=verde,draw=black!60] (6.0+\k*0.18,0.35+\k*0.18) rectangle ++(1.1,1.1);}
+\node[font=\small,align=center,above] at (6.9,2.25) {Mapas de activación\\$A^{k}$ (16 × 16 × 1280)};
+\node[draw,circle,thick,fill=rosa] (y) at (9.9,1.1) {$z$};
+\node[font=\small,align=center,above] at (9.9,1.45) {Puntuación\\(logit)};
+\draw[flecha] (2.25,1.1) -- (2.95,1.1); \draw[flecha] (5.1,1.1) -- (5.95,1.1); \draw[flecha] (8.0,1.1) -- (y);
+\draw[flecha,draw=naranjaf,very thick] (y.south) .. controls (9.9,-1.2) and (7.2,-1.6) .. node[below,font=\small,text=naranjaf]{retropropagación: $\partial z/\partial A^{k}_{ij}$} (6.9,-0.75);
+\node[caja,fill=morado,align=left,font=\small] (eq) at (13.5,2.9) {Pesos por canal:\\$\alpha_k=\dfrac{1}{Z}\sum_i\sum_j \dfrac{\partial z}{\partial A^{k}_{ij}}$\\[4pt]Mapa:\\$L=\mathrm{ReLU}\!\left(\sum_k \alpha_k A^{k}\right)$};
+\draw[flecha] (8.1,1.75) -- (eq.west);
+% mapa superpuesto
+\fill[black!80] (12.4,-1.6) rectangle (14.6,0.6); \shade[inner color=black!25,outer color=black!85] (12.52,-1.48) rectangle (14.48,0.48);
+\shade[inner color=red!85,outer color=yellow!0,opacity=0.75] (13.0,-0.9) circle (0.55);
+\shade[inner color=orange!80,outer color=yellow!0,opacity=0.6] (14.1,0.1) circle (0.35);
+\draw[flecha] (eq.south) -- node[left,font=\small,align=right]{reescalado a 512 × 512\\y superposición} (13.5,0.65);
+\node[font=\small,below,align=center] at (13.5,-1.65) {Mapa de calor: regiones con\\mayor influencia en la puntuación};
+\end{tikzpicture}
+\end{document}

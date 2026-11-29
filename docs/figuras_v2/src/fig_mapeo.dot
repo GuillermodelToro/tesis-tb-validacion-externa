@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB, fontname="Times New Roman,", nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.15];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#7F7F7F", penwidth=1.3, fontname="Times New Roman,", fontsize=13, margin="0.18,0.08"];
+edge [color="#555555", penwidth=1.3, arrowsize=0.8, fontname="Times New Roman,", fontsize=11];
+
+cat [label="Categorías publicadas (8 400 imágenes)\nsana · enferma sin TB · activa · activa y latente · latente"];
+map [fillcolor="#DCE9F8", label="Mapeo del estudio\nPositiva: activa; activa y latente\nNegativa: sana; enferma sin TB\nExcluida del análisis principal: latente sola"];
+ent [fillcolor="#DCE9F8", label="Entrenamiento oficial\n6 496 elegibles (496 positivas)"];
+val [fillcolor="#DCE9F8", label="Validación oficial\n1 764 elegibles (164 positivas)"];
+dup [fillcolor="#F2F2F2", label="Auditoría de duplicados\n193 pares confirmados (178 grupos)\n190 radiografías eliminadas, ninguna positiva"];
+e80 [fillcolor="#D5EFE4", label="Entrenamiento (80 %)\n5 056 (396 positivas)\naumento de datos y balanceo"];
+v20 [fillcolor="#D5EFE4", label="Validación de desarrollo (20 %)\n1 265 (100 positivas)\nselección y umbrales"];
+pi [color="#2B78D0", penwidth=2.4, label="PRUEBA INTERNA\n1 749 (164 positivas)\nuso único tras el congelamiento"];
+lat [fillcolor="#F2F2F2", label="Latente sola (validación oficial)\n36, análisis descriptivo"];
+cat -> map; map -> ent; map -> val; map -> lat [style=dashed];
+ent -> dup [label=" −175"]; val -> dup [label=" −15"];
+dup -> e80 [label=" estratificado,\n semilla 2026"]; dup -> v20; dup -> pi;
+{rank=same; e80; v20; pi}
+}

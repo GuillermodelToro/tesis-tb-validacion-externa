@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, fontname="Times New Roman,", nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.15, compound=true];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#7F7F7F", penwidth=1.3, fontname="Times New Roman,", fontsize=13, margin="0.18,0.08"];
+edge [color="#555555", penwidth=1.3, arrowsize=0.8, fontname="Times New Roman,", fontsize=11];
+
+node [shape=box3d, style="filled", fillcolor="#F2F2F2", fontsize=12];
+subgraph cluster_pc {label="«dispositivo» PC de los investigadores\nWindows 11 · i7-12700F · RTX 3060 12 GB · CUDA 13.0"; style="filled,rounded"; fillcolor="#F7F9FC"; color="#7F7F7F";
+  env [shape=box, style="rounded,filled", fillcolor="#DCE9F8", label="«entorno» .venv\nPython 3.13.16 · torch 2.14.1+cu130\nrequirements.lock (SHA-256)"];
+  rep [shape=box, style="rounded,filled", fillcolor="#DCE9F8", label="«artefacto» repositorio de la tesis\nsrc/ · configs/ · registros/"];
+  mc [shape=box, style="rounded,filled", fillcolor="#D5EFE4", label="«artefacto» modelo_congelado/\n(fuera de Git)"];
+  gr [shape=box, style="rounded,filled", fillcolor="#FBE3D6", label="«servicio» Gradio\n127.0.0.1"]; }
+gh [label="«nodo» GitHub (privado)\nrepositorio de la tesis\netiquetas de los hitos"];
+gp [label="«nodo» GitHub Pages\nsitio estático + modelo ONNX cifrado\n(AES-256-GCM)"];
+nav [label="«dispositivo» Navegador del usuario\nONNX Runtime Web (WebAssembly)\nla imagen no sale del equipo"];
+hn [label="«nodo» Entorno autorizado del HNERM\nconversión y desidentificación DICOM\n[pendiente: autorizaciones]", style="filled,dashed"];
+rep -> gh [label=" git push"]; mc -> gp [label=" exporta y cifra"]; gp -> nav [label=" HTTPS: código y\n modelo cifrado"];
+nav -> nav [label=" clave en el\n enlace (#k)"]; mc -> gr [label=" carga si el\n SHA-256 coincide"]; hn -> rep [style=dashed, label=" solo datos\n desidentificados"];
+}
