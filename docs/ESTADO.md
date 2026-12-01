@@ -1,6 +1,6 @@
 # Estado del proyecto y cómo retomar
 
-Última actualización: 03/11/2026, 01:45 (UTC−5). Último commit: `paso 1.4 (parcial): detectar duplicados; en espera de confirmación D-H4`.
+Última actualización: 01/12/2026, 15:30 (UTC−5). Paso 4.2 hecho (etiqueta `prueba-interna-evaluada`). Auditoría pre-OE2 en `auditoria_pre_oe2/` y entregables de OE2 en `oe2/`.
 
 ## Avance
 | Paso | Estado | Verificación |
@@ -17,11 +17,12 @@
 | 2.3 Las 27 ejecuciones | ✅ | `lanzar_rejilla --estado` → 27/27; todas del commit `7d2e1cd` |
 | 3.1 Selección | ✅ | EfficientNet-B0 (desempate por parámetros) |
 | 3.2 Umbrales | ✅ | τ = 0,8988; τ′ = 0,0519 |
-| 3.3 Congelamiento | ✅ | `congelar --verificar` → OK; etiqueta `modelo-congelado`. Falta la constancia H3 |
+| 3.3 Congelamiento | ✅ | `congelar --verificar` → OK; etiqueta `modelo-congelado`. H3: el asesor aprobó (01/12/2026); falta archivar la constancia firmada en `registros/constancia_H3.pdf` (declaración provisional en `registros/H3_declaracion_provisional.json`, DEV-09) |
 | 4.1 Métricas y DeLong | ✅ | `tests/test_metricas.py`, `tests/test_delong.py` (valores publicados) |
 | 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
 | 5.2 Prototipo | ✅ | `python -m src.prototipo.app --autotest` → 0; para abrirlo: `lanzar_prototipo.bat` |
-| 4.2, 4.3 | pendiente (después de la constancia H3) | — |
+| 4.2 Evaluación única de la prueba interna | ✅ 01/12/2026 | `python -m src.evaluacion.inferencia --verificar-unica` → OK; ejecución `oe2_20261201T150040`; AUC 0,9998 (0,9996–1,0000), Se(τ) 0,915 (0,862–0,948), Sp(τ) 0,999 (0,996–1,000); control de calidad 39/39 (`oe2/`) |
+| 4.3 Grad-CAM de la prueba interna | no ejecutado | La auditoría (EN-02) dejó el análisis sistemático para OE4; hace falta una autorización expresa |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:

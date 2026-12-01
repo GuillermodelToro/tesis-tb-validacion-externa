@@ -1,0 +1,98 @@
+item,tipo,detalle
+N08,reemplazo,"«Lima, 20 de noviembre de 2026.» → «1 de diciembre»"
+N08,reemplazo,"«Lima, 20 de noviembre de 2026.» → «1 de diciembre»"
+OE2-resumen,reemplazo,"«La prueba interna (segundo objetivo específico) aún no se ha evaluado y se evaluará una sola vez y la evaluación externa» → «En la evaluación única de la prueba interna (segundo objetivo específico; 1 749 radiografías, 164 positivas), realizada »"
+OE2-abstract,reemplazo,"«The internal test set (second specific objective) has not yet been evaluated and will be evaluated only once, and the ex» → «In the single evaluation of the internal test set (second specific objective; 1,749 radiographs, 164 positive), performe»"
+OE2-tiempos,reemplazo,«El desarrollo se realizó y la prueba interna se realizará con TBX11K» → «y la prueba interna se realizaron»
+OE2-tiempos,reemplazo,"«El desarrollo computacional se ejecutó, y la prueba interna se ejecutará, en el entorno» → «y la prueba interna se ejecutaron»"
+OE2-tiempos,reemplazo,«los pasos 2 a 4 ya se ejecutaron (Capítulos IV y V)» → «5»
+OE2-estructura,reemplazo,"«(pendientes: inferencia, subgrupos, gradcam)» → «inferencia de la prueba interna; pendientes:»"
+OE2-artefactos,reemplazo,"«Quedan pendientes las fichas de los Anexos G y H, los guiones de inferencia, subgrupos y Grad-CAM de la evaluación, y el» → «El 01/12/2026 se añadieron el guion de inferencia de la evaluación única, el cálculo de las medidas a partir de las pred»"
+OE2-H3,reemplazo,"«el hito H3 se completará cuando el registro se envíe al asesor y se archive la constancia, requisito previo para evaluar» → «asesor aprobó el registro y el hito H3 se dio por cumplido el 01/12/2026 (la constancia firmada está pendiente de archiv»"
+EN-01/EN-06,anexo," Antes de evaluar la prueba interna se registraron, además, dos precisiones aprobadas con el asesor: la definición operativa de la puntuación, que es la del procedimiento congelado (sigmoide de la salida en precisión mixta, redondeada a seis decimales, igual que en la selección del umbral), y el tra"
+D01,reemplazo,"«y el descarte por regla, sin revisión visual individual, de los 2 585 pares restantes» → «la revisión humana, por los investigadores, de los pares restantes, que se descartaron como no duplicados»"
+D01,reemplazo,«se descartaron sin revisión visual humana individual y se eliminaron» → «tras la revisión humana de los investigadores»
+D01,reemplazo,"«Sexta, la confirmación de duplicados combinó SSIM, una pre-revisión parcial de 100 pares y la regla D-H10, sin revisión » → «SHA-256, SSIM, la regla D-H10 y la revisión humana de los candidatos por los investigadores, de la que no se conserva un»"
+D01,reemplazo,"«y los 62 «no» se descartaron sin una validación individual documentada de los tesistas; los 2 585 pares restantes se des» → «y los 2 585 pares restantes se descartaron tras la revisión humana de los investigadores, sin un registro individual por»"
+D01,reemplazo,«con confirmación por SSIM y pre-revisión visual parcial (desviación registrada en la Tabla 36)» → «revisión humana de los candidatos (Tabla»
+D01,reemplazo,"«SHA-256, SSIM y revisión visual parcial (Tabla 36)» → «humana»"
+OE2-tabla1,reemplazo,"«Pendiente (OE2 y OE3)» → «Prueba interna: AUC-ROC 0,9998; sensibilidad 0,915; especificidad 0,999. Hospital: pendiente»"
+OE2-capV,reemplazo,«En esta versión se informan los resultados del desarrollo (OE1); los de la prueba interna (OE2) y los de la muestra hosp» → «OE1) y de la prueba interna (OE2); los de la muestra hospitalaria (OE3 y OE4) se incorporarán cuando se ejecute esa eval»
+Figura 25,título nuevo,"25: Curva ROC del modelo congelado en la prueba interna, con los puntos de operación de τ y τ′"
+Figura 25,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_roc.png
+Figura 26,título nuevo,26: Distribución de las puntuaciones del modelo congelado por clase de referencia en la prueba interna
+Figura 26,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_distribucion_puntuaciones.png
+Figura 27,título nuevo,27: Curva de calibración del modelo congelado en la prueba interna
+Figura 27,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_calibracion.png
+OE2-capV,párrafo borrado,"sustituido por el texto de la evaluación de la prueba interna «Las Tablas 16 y 17 se completarán después de la evaluación única de la prueba interna, que requiere la constancia del hito H3, y de la evaluación de l»"
+OE2-tabla16,reemplazo,« (estructura)» → «»
+OE2-tabla16,reemplazo,"«[pendiente]» → «0,9998 (0,9996 a 1,0000)»"
+OE2-tabla16,reemplazo,"«[pendiente]» → «0,915 (0,862 a 0,948)»"
+OE2-tabla16,reemplazo,"«[pendiente]» → «0,999 (0,996 a 1,000)»"
+OE2-tabla16,reemplazo,"«[pendiente]» → «0,9984 (0,9961 a 0,9998)»"
+OE2-tabla16,reemplazo,"«[pendiente]» → «VPP 0,993 (0,963 a 0,999); VPN 0,991 (0,985 a 0,995); F1 0,952 (0,925 a 0,972); exactitud 0,991 (0,986 a 0,995)»"
+OE2-tabla16,reemplazo,"«[pendiente]» → «Brier 0,0033 (0,0017 a 0,0054); intercepto 0,16; pendiente 1,37 (0,88 a 1,87)»"
+OE2-tabla16,fila nueva,"Sensibilidad con τ′ | 1,000 (0,977 a 1,000) | [pendiente] | [pendiente]"
+OE2-tabla16,fila nueva,"Especificidad con τ′ | 0,989 (0,983 a 0,993) | [pendiente] | [pendiente]"
+OE2-tabla16,fila nueva,"Matriz con τ / τ′ (VP, FN, FP, VN) | 150, 14, 1, 1 584 / 164, 0, 17, 1 568 | [pendiente] | "
+OE2-discusion,reemplazo,"«En la prueba interna cabe esperar también valores altos, porque comparte el origen con el desarrollo; la estimación deci» → «Como se anticipó, la prueba interna, que comparte el origen con el desarrollo, mantuvo valores altos»"
+OE2-limitaciones,reemplazo,"«Primera, las cifras provienen de la validación usada para seleccionar el modelo y son optimistas.» → «de desarrollo provienen de la validación usada para seleccionar el modelo; la prueba interna corrige ese optimismo, pero»"
+OE2-discusion,reemplazo,"«Estos controles fortalecen la validez interna de las estimaciones futuras,» → «la estimación de la prueba interna y de la futura evaluación externa»"
+OE2-implicaciones,reemplazo,"«No puede afirmarse todavía cuál es su rendimiento en datos independientes ni cuánto cambia en una población hospitalaria» → «En la prueba interna independiente de TBX11K mantuvo ese rendimiento (AUC-ROC de 0,9998; sensibilidad de 0,915 y especif»"
+OE2-concl,reemplazo,«(la constancia del hito H3 está pendiente)» → «el asesor aprobó el registro; la constancia firmada del hito H3 está pendiente de archivo»
+OE2-concl,reemplazo,«Su rendimiento solo se conoce en los datos usados para desarrollarlo; falta estimarlo en la prueba interna y en la muest» → «se estimó en la validación de desarrollo y en la prueba interna de TBX11K; falta estimarlo»
+OE2-concl,reemplazo,"«Cuarta. El OE2 no puede darse por cumplido: la prueba interna se evaluará una sola vez después de archivar la constancia» → «Se cumplió el OE2. En la evaluación única de la prueba interna independiente de TBX11K (1 749 radiografías, 164 positiva»"
+OE2-concl,anexo," En la prueba interna, como resultados complementarios, las tres arquitecturas obtuvieron AUC-ROC de 0,9989 a 0,9998, con diferencias menores que el margen práctico, y 34 de las 36 radiografías con solo tuberculosis latente se clasificaron como positivas con τ, proporción que no es una sensibilidad "
+OE2-recom,reemplazo,"«Primera. Completar el hito H3 y evaluar la prueba interna una sola vez, con el modelo y los umbrales congelados, e infor» → «Archivar la constancia firmada del hito H3 con el registro de la evaluación única de la prueba interna, y conservar sin »"
+OE2-crono,reemplazo,«Congelamiento el 22/11/2026; prueba interna pendiente» → «evaluada el 01/12/2026 (semana 5)»
+OE2-crono,reemplazo,«registro generado el 22/11/2026; constancia del asesor pendiente» → «22/11/2026 y aprobado por el asesor el 01/12/2026; constancia firmada»
+OE2-crono,reemplazo,"«las fases F2 y F3 y la parte técnica de F4 se completaron en la semana 3, antes de lo previsto,» → «3 y la evaluación de la prueba interna en la semana 5»"
+renumeración,reemplazo,«(Tabla 26 y Figura 25)» → «28»
+renumeración,reemplazo,«La Figura 25 compara» → «28»
+índice,reemplazo,« (estructura)» → «»
+índice,reemplazo,«Figura 25.» → «28»
+índice,párrafo nuevo,"Figura 25. Curva ROC del modelo congelado en la prueba interna, con los puntos de operación de τ y τ′	103"
+índice,párrafo nuevo,Figura 26. Distribución de las puntuaciones del modelo congelado por clase de referencia en la prueba interna	104
+índice,párrafo nuevo,Figura 27. Curva de calibración del modelo congelado en la prueba interna	105
+índice,reemplazo,«	56» → «	57»
+índice,reemplazo,«	57» → «	58»
+índice,reemplazo,«	80» → «	81»
+índice,reemplazo,«	81» → «	82»
+índice,reemplazo,«	82» → «	84»
+índice,reemplazo,«	86» → «	89»
+índice,reemplazo,«	96» → «	101»
+índice,reemplazo,«	97» → «	106»
+índice,reemplazo,«	97» → «	107»
+índice,reemplazo,«	122» → «	135»
+índice,reemplazo,«	125» → «	138»
+índice,reemplazo,«	126» → «	139»
+índice,reemplazo,«	126» → «	140»
+índice,reemplazo,«	127» → «	140»
+índice,reemplazo,«	127» → «	141»
+índice,reemplazo,«	128» → «	141»
+índice,reemplazo,«	128» → «	142»
+índice,reemplazo,«	129» → «	143»
+índice,reemplazo,«	132» → «	146»
+índice,reemplazo,«	133» → «	147»
+índice,reemplazo,«	133» → «	147»
+índice,reemplazo,«	134» → «	148»
+índice,reemplazo,«	135» → «	149»
+índice,reemplazo,«	135» → «	149»
+índice,reemplazo,«	140» → «	154»
+índice,reemplazo,«	140» → «	154»
+índice,reemplazo,«	141» → «	155»
+índice,reemplazo,«	141» → «	156»
+índice,reemplazo,«	59» → «	60»
+índice,reemplazo,«	77» → «	78»
+índice,reemplazo,«	78» → «	79»
+índice,reemplazo,«	79» → «	80»
+índice,reemplazo,«	83» → «	85»
+índice,reemplazo,«	85» → «	87»
+índice,reemplazo,«	86» → «	89»
+índice,reemplazo,«	92» → «	96»
+índice,reemplazo,«	92» → «	97»
+índice,reemplazo,«	94» → «	99»
+índice,reemplazo,«	94» → «	99»
+índice,reemplazo,«	95» → «	100»
+índice,reemplazo,«	96» → «	101»
+índice,reemplazo,«	131» → «	145»
