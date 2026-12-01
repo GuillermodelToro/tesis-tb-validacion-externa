@@ -32,6 +32,8 @@ RES = {(r["medida"], r["umbral"]): r for r in leer("registros/resultados_interno
 SEC = {r["arquitectura"]: r for r in leer("registros/secundario_arquitecturas.csv")}
 LAT = {r["umbral"]: r for r in leer("registros/latente_interna.csv")}
 T, TY = "0.898767", "0.051942"
+import json as _json
+GC = _json.loads((RAIZ / "registros/gradcam_interna_resumen.json").read_text(encoding="utf-8"))
 
 
 def n(v, d=3):
@@ -72,13 +74,14 @@ def indices(doc):
     f25 = next(p for p, m in ent if m[1] == "Figura" and m[2] == "25")
     t16 = next(p for p, m in ent if m[1] == "Tabla" and m[2] == "16")
     tc.reemplazar(t16, " (estructura)", "", "índice")
-    tc.reemplazar(f25, "Figura 25.", "Figura 28.", "índice")
+    tc.reemplazar(f25, "Figura 25.", "Figura 29.", "índice")
     nuevas = [(25, "Curva ROC del modelo congelado en la prueba interna, con los puntos de operación de τ y τ′"),
               (26, "Distribución de las puntuaciones del modelo congelado por clase de referencia en la prueba interna"),
-              (27, "Curva de calibración del modelo congelado en la prueba interna")]
+              (27, "Curva de calibración del modelo congelado en la prueba interna"),
+              (28, "Mapas Grad-CAM exploratorios del modelo congelado en la prueba interna, por celda de la matriz de confusión con τ")]
     tc.insertar_despues(f24, [tc.nuevo_parrafo(f24, f"Figura {k}. {t}\t{pag.get(f'Figura {k}', 0)}", "índice") for k, t in nuevas])
     for p, m in ent:
-        clave = f"{m[1]} {28 if (m[1], m[2]) == ('Figura', '25') else m[2]}"
+        clave = f"{m[1]} {29 if (m[1], m[2]) == ('Figura', '25') else m[2]}"
         if clave in pag and int(m[4]) != pag[clave]:
             tc.reemplazar(p, f"\t{m[4]}", f"\t{pag[clave]}", "índice", ajustar=False)
 
@@ -182,6 +185,10 @@ def main():
              "Las líneas verticales indican τ (continua) y τ′ (discontinua)."),
             ("oe2_calibracion.png", 27, "Curva de calibración del modelo congelado en la prueba interna",
              "Nota. Deciles de la puntuación; junto a cada punto se indica el número de radiografías. Análisis descriptivo; el modelo no se recalibró.")]
+    figs_gc = [("oe2_gradcam_ejemplos.png", 28, "Mapas Grad-CAM exploratorios del modelo congelado en la prueba interna, por celda de la matriz de confusión con τ",
+                "Nota. Cuatro ejemplos por celda (el único falso positivo) de la muestra aleatoria descrita en el texto (semilla 2027); sobre cada mapa se indican el "
+                "identificador y la puntuación oficial. El rojo indica mayor influencia en la puntuación. Análisis exploratorio, autorizado después de la evaluación "
+                "única; los mapas no demuestran localización de lesiones.")]
     for png, num, titulo, nota in figs:
         nuevos += [tc.nuevo_titulo(tpl_cap, num, titulo, f"Figura {num}"), tc.nueva_imagen(doc, tpl_img, str(FIG / png), 15.0, f"Figura {num}"),
                    tc.nuevo_parrafo(tpl_nota, nota)]
@@ -196,10 +203,24 @@ def main():
             f"{n(LAT['tau']['li'])} a {n(LAT['tau']['ls'])}), y con τ′, {LAT['tau_youden']['clasificadas_positivas']} ({n(LAT['tau_youden']['proporcion'])}). "
             "Esta proporción no es una sensibilidad para la tuberculosis activa; indica que el modelo marca como positivas la mayoría de las radiografías "
             "de tuberculosis latente de TBX11K."),
+        txt(f"Con autorización expresa de los investigadores y después de la evaluación única, se generaron mapas Grad-CAM exploratorios del modelo "
+            f"seleccionado en una muestra aleatoria (semilla 2027) de hasta 30 radiografías por celda de la matriz de confusión con τ: "
+            f"{GC['n_por_celda']['VP']} verdaderos positivos, los {GC['n_por_celda']['FN']} falsos negativos, el falso positivo y "
+            f"{GC['n_por_celda']['VN']} verdaderos negativos (Figura 28). Como medida auxiliar se calculó la proporción de la activación situada en el "
+            f"marco exterior del 10 % de la imagen, que ocupa el 36 % de su superficie: la mediana fue de {n(GC['prop_activacion_marco10_mediana_por_celda']['VP'], 2)} "
+            f"en los verdaderos positivos, {n(GC['prop_activacion_marco10_mediana_por_celda']['FN'], 2)} en los falsos negativos y "
+            f"{n(GC['prop_activacion_marco10_mediana_por_celda']['VN'], 2)} en los verdaderos negativos, de modo que en los verdaderos positivos parte "
+            "importante de la activación cae fuera de los campos pulmonares, junto a focos dentro de ellos. La clasificación de la región dominante de "
+            "cada mapa (campos pulmonares, mediastino, bordes o dispositivos y marcas) la realizarán los investigadores. Estos mapas no demuestran que el "
+            "modelo localice lesiones; en las radiografías con puntuación cercana a 0 cada mapa se normaliza por separado y su patrón es poco informativo."),
         txt(f"Frente a la validación de desarrollo, usada para seleccionar el modelo (AUC-ROC de 0,9999; sensibilidad de 0,900 y especificidad de 1,000 con τ), "
             "la prueba interna mostró valores casi iguales, con intervalos de confianza ampliamente solapados. Las Tablas 16 y 17 se completarán, en las columnas "
             "de la muestra hospitalaria y de la diferencia, después de la evaluación externa."),
     ]
+    k_gc = next(i for i, e in enumerate(nuevos) if "mapas Grad-CAM exploratorios" in tc.texto(e))
+    for png, num, titulo, nota in figs_gc:
+        nuevos[k_gc + 1:k_gc + 1] = [tc.nuevo_titulo(tpl_cap, num, titulo, f"Figura {num}"),
+                                     tc.nueva_imagen(doc, tpl_img, str(FIG / png), 14.0, f"Figura {num}"), tc.nuevo_parrafo(tpl_nota, nota)]
     tc.insertar_antes(ancla, nuevos)
     tc.borrar_parrafo(ancla, "OE2-capV", "sustituido por el texto de la evaluación de la prueba interna")
     # Tabla 16
@@ -240,8 +261,11 @@ def main():
             "con τ fuera ligeramente mayor que en el desarrollo (0,915 frente a 0,900) es coherente con un umbral que dependía de pocos casos; con τ′ no se perdió "
             "ningún positivo, a costa de 17 falsos positivos. El AUC no es el porcentaje de pacientes correctamente diagnosticados, y estas cifras no son comparables "
             "con las de estudios evaluados en otros conjuntos o con otros estándares de referencia."),
-        txt("Los 14 falsos negativos se concentraron en puntuaciones intermedias y no se examinaron con mapas de activación, porque el análisis sistemático de "
-            "Grad-CAM se reservó para la muestra hospitalaria (OE4). La alta proporción de radiografías con solo tuberculosis latente clasificadas como positivas "
+        txt("Los 14 falsos negativos se concentraron en puntuaciones intermedias. Los mapas Grad-CAM exploratorios de la prueba interna muestran, junto a "
+            "focos en los campos pulmonares, una proporción importante de activación en los bordes de la imagen en los verdaderos positivos, lo que es "
+            "compatible con que el modelo use también rasgos no anatómicos ligados a la procedencia de las imágenes; esta interpretación no está comprobada, "
+            "porque Grad-CAM no prueba qué información usa la red, y la clasificación de las regiones por los investigadores y el análisis sistemático "
+            "en la muestra hospitalaria (OE4) permitirán precisarla. La alta proporción de radiografías con solo tuberculosis latente clasificadas como positivas "
             "sugiere que, en TBX11K, esas imágenes presentan hallazgos que el modelo asocia con la clase positiva; como la definición de tuberculosis latente del "
             "conjunto no se basa en el mismo estándar bacteriológico previsto para el hospital, esta observación no se traslada a la práctica clínica. La comparación "
             "secundaria entre arquitecturas reprodujo el efecto techo del desarrollo: las diferencias fueron menores de una milésima y no cambian la interpretación."),
@@ -264,6 +288,9 @@ def main():
       f"y la especificidad de {n(SP['estimacion'])} (IC 95 %: {n(SP['li'])} a {n(SP['ls'])}; {miles(M['vn'])} de 1 585). Estos valores son casi iguales a los de "
       "desarrollo, por lo que dentro de TBX11K no se observó una pérdida apreciable atribuible al optimismo de selección; como la prueba interna comparte el "
       "origen de los datos de desarrollo, no permite inferir el rendimiento en otra población.", "OE2-concl")
+    R(doc, "los mapas Grad-CAM obtenidos en la validación de desarrollo son ilustrativos y no permiten caracterizar los errores del modelo en la población hospitalaria.",
+      "los mapas Grad-CAM de la validación de desarrollo y los exploratorios de la prueba interna, en los que parte de la activación cae en los bordes de la "
+      "imagen, no permiten caracterizar los errores del modelo en la población hospitalaria.", "OE4-concl")
     p = tc.uno(doc, "Tercera. El desarrollo se apoyó en condiciones que protegen las evaluaciones pendientes")
     tc.anexar(p, f" En la prueba interna, como resultados complementarios, las tres arquitecturas obtuvieron AUC-ROC de {n(r_['auc'], 4)} a {n(A['estimacion'], 4)}, "
                  f"con diferencias menores que el margen práctico, y {LAT['tau']['clasificadas_positivas']} de las 36 radiografías con solo tuberculosis latente se "
@@ -278,7 +305,7 @@ def main():
     R(doc, "las fases F2 y F3 y la parte técnica de F4 se completaron en la semana 3, antes de lo previsto,",
       "las fases F2 y F3 y la parte técnica de F4 se completaron en la semana 3 y la evaluación de la prueba interna en la semana 5, antes de lo previsto,", "OE2-crono")
     for frag in ("(Tabla 26 y Figura 25)", "La Figura 25 compara"):
-        R(doc, frag, frag.replace("Figura 25", "Figura 28"), "renumeración")
+        R(doc, frag, frag.replace("Figura 25", "Figura 29"), "renumeración")
     indices(doc)
     SAL.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(SAL))

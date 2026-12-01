@@ -24,6 +24,8 @@ Figura 26,título nuevo,26: Distribución de las puntuaciones del modelo congela
 Figura 26,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_distribucion_puntuaciones.png
 Figura 27,título nuevo,27: Curva de calibración del modelo congelado en la prueba interna
 Figura 27,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_calibracion.png
+Figura 28,título nuevo,"28: Mapas Grad-CAM exploratorios del modelo congelado en la prueba interna, por celda de la matriz de confusión con τ"
+Figura 28,figura nueva,C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\oe2\figuras\oe2_gradcam_ejemplos.png
 OE2-capV,párrafo borrado,"sustituido por el texto de la evaluación de la prueba interna «Las Tablas 16 y 17 se completarán después de la evaluación única de la prueba interna, que requiere la constancia del hito H3, y de la evaluación de l»"
 OE2-tabla16,reemplazo,« (estructura)» → «»
 OE2-tabla16,reemplazo,"«[pendiente]» → «0,9998 (0,9996 a 1,0000)»"
@@ -42,18 +44,20 @@ OE2-implicaciones,reemplazo,"«No puede afirmarse todavía cuál es su rendimien
 OE2-concl,reemplazo,«(la constancia del hito H3 está pendiente)» → «el asesor aprobó el registro; la constancia firmada del hito H3 está pendiente de archivo»
 OE2-concl,reemplazo,«Su rendimiento solo se conoce en los datos usados para desarrollarlo; falta estimarlo en la prueba interna y en la muest» → «se estimó en la validación de desarrollo y en la prueba interna de TBX11K; falta estimarlo»
 OE2-concl,reemplazo,"«Cuarta. El OE2 no puede darse por cumplido: la prueba interna se evaluará una sola vez después de archivar la constancia» → «Se cumplió el OE2. En la evaluación única de la prueba interna independiente de TBX11K (1 749 radiografías, 164 positiva»"
+OE4-concl,reemplazo,"«los mapas Grad-CAM obtenidos en la validación de desarrollo son ilustrativos y no permiten caracterizar los errores del » → «de la validación de desarrollo y los exploratorios de la prueba interna, en los que parte de la activación cae en los bo»"
 OE2-concl,anexo," En la prueba interna, como resultados complementarios, las tres arquitecturas obtuvieron AUC-ROC de 0,9989 a 0,9998, con diferencias menores que el margen práctico, y 34 de las 36 radiografías con solo tuberculosis latente se clasificaron como positivas con τ, proporción que no es una sensibilidad "
 OE2-recom,reemplazo,"«Primera. Completar el hito H3 y evaluar la prueba interna una sola vez, con el modelo y los umbrales congelados, e infor» → «Archivar la constancia firmada del hito H3 con el registro de la evaluación única de la prueba interna, y conservar sin »"
 OE2-crono,reemplazo,«Congelamiento el 22/11/2026; prueba interna pendiente» → «evaluada el 01/12/2026 (semana 5)»
 OE2-crono,reemplazo,«registro generado el 22/11/2026; constancia del asesor pendiente» → «22/11/2026 y aprobado por el asesor el 01/12/2026; constancia firmada»
 OE2-crono,reemplazo,"«las fases F2 y F3 y la parte técnica de F4 se completaron en la semana 3, antes de lo previsto,» → «3 y la evaluación de la prueba interna en la semana 5»"
-renumeración,reemplazo,«(Tabla 26 y Figura 25)» → «28»
-renumeración,reemplazo,«La Figura 25 compara» → «28»
+renumeración,reemplazo,«(Tabla 26 y Figura 25)» → «29»
+renumeración,reemplazo,«La Figura 25 compara» → «29»
 índice,reemplazo,« (estructura)» → «»
-índice,reemplazo,«Figura 25.» → «28»
+índice,reemplazo,«Figura 25.» → «29»
 índice,párrafo nuevo,"Figura 25. Curva ROC del modelo congelado en la prueba interna, con los puntos de operación de τ y τ′	103"
 índice,párrafo nuevo,Figura 26. Distribución de las puntuaciones del modelo congelado por clase de referencia en la prueba interna	104
 índice,párrafo nuevo,Figura 27. Curva de calibración del modelo congelado en la prueba interna	105
+índice,párrafo nuevo,"Figura 28. Mapas Grad-CAM exploratorios del modelo congelado en la prueba interna, por celda de la matriz de confusión con τ	107"
 índice,reemplazo,«	56» → «	57»
 índice,reemplazo,«	57» → «	58»
 índice,reemplazo,«	80» → «	81»
@@ -61,27 +65,27 @@ renumeración,reemplazo,«La Figura 25 compara» → «28»
 índice,reemplazo,«	82» → «	84»
 índice,reemplazo,«	86» → «	89»
 índice,reemplazo,«	96» → «	101»
-índice,reemplazo,«	97» → «	106»
-índice,reemplazo,«	97» → «	107»
-índice,reemplazo,«	122» → «	135»
-índice,reemplazo,«	125» → «	138»
-índice,reemplazo,«	126» → «	139»
+índice,reemplazo,«	97» → «	108»
+índice,reemplazo,«	97» → «	108»
+índice,reemplazo,«	122» → «	136»
+índice,reemplazo,«	125» → «	139»
 índice,reemplazo,«	126» → «	140»
-índice,reemplazo,«	127» → «	140»
+índice,reemplazo,«	126» → «	141»
 índice,reemplazo,«	127» → «	141»
-índice,reemplazo,«	128» → «	141»
+índice,reemplazo,«	127» → «	142»
 índice,reemplazo,«	128» → «	142»
-índice,reemplazo,«	129» → «	143»
-índice,reemplazo,«	132» → «	146»
-índice,reemplazo,«	133» → «	147»
-índice,reemplazo,«	133» → «	147»
-índice,reemplazo,«	134» → «	148»
-índice,reemplazo,«	135» → «	149»
-índice,reemplazo,«	135» → «	149»
-índice,reemplazo,«	140» → «	154»
-índice,reemplazo,«	140» → «	154»
-índice,reemplazo,«	141» → «	155»
+índice,reemplazo,«	128» → «	143»
+índice,reemplazo,«	129» → «	144»
+índice,reemplazo,«	132» → «	147»
+índice,reemplazo,«	133» → «	148»
+índice,reemplazo,«	133» → «	148»
+índice,reemplazo,«	134» → «	149»
+índice,reemplazo,«	135» → «	150»
+índice,reemplazo,«	135» → «	150»
+índice,reemplazo,«	140» → «	155»
+índice,reemplazo,«	140» → «	155»
 índice,reemplazo,«	141» → «	156»
+índice,reemplazo,«	141» → «	157»
 índice,reemplazo,«	59» → «	60»
 índice,reemplazo,«	77» → «	78»
 índice,reemplazo,«	78» → «	79»
@@ -95,4 +99,4 @@ renumeración,reemplazo,«La Figura 25 compara» → «28»
 índice,reemplazo,«	94» → «	99»
 índice,reemplazo,«	95» → «	100»
 índice,reemplazo,«	96» → «	101»
-índice,reemplazo,«	131» → «	145»
+índice,reemplazo,«	131» → «	146»

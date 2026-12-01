@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-12-01T15:35:37-05:00",
+ "regla": "hasta 30 por celda con τ, semilla 2027",
+ "n_por_celda": {
+  "VP": 30,
+  "FN": 14,
+  "FP": 1,
+  "VN": 30
+ },
+ "disponibles_por_celda": {
+  "VP": 150,
+  "FN": 14,
+  "FP": 1,
+  "VN": 1584
+ },
+ "capa": "features[-1] (EfficientNet-B0)",
+ "objetivo": "BinaryClassifierOutputTarget(1)",
+ "precision": "FP32",
+ "sha256_modelo": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+ "indice": "registros/gradcam_interna_indice.csv",
+ "sha256_indice": "64e36ca69826c6c66b7a5b75e2454ca01ee6ec438a6342f27c21e5118becc737",
+ "prop_activacion_marco10_mediana_por_celda": {
+  "VP": 0.5077,
+  "FN": 0.39375,
+  "FP": 0.0248,
+  "VN": 0.24205
+ },
+ "nota": "Exploratorio. La región dominante la clasifican los tesistas. Grad-CAM no demuestra localización de lesiones ni ausencia de atajos."
+}

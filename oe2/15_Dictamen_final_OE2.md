@@ -34,12 +34,12 @@ El pendiente principal es la constancia H3 firmada (DEV-09). Si se archiva con f
 - calibración;
 - comparación con desarrollo.
 
-**No ejecutado, por decisión de alcance:** Grad-CAM sobre la prueba interna (paso 4.3 del plan de desarrollo). En la auditoría, EN-02 limitó el análisis sistemático a OE4. Si los tesistas y el asesor quieren el 4.3, deben autorizarlo expresamente; se rotularía como exploratorio.
+**Grad-CAM de la prueba interna (paso 4.3):** se ejecutó el 01/12/2026 con autorización expresa, como análisis exploratorio. Son 75 mapas: 30 VP, 14 FN, 1 FP y 30 VN (`16_GradCAM_prueba_interna.md`). Falta que los tesistas clasifiquen la región dominante de cada mapa.
 
 ## Limitaciones y decisiones humanas pendientes
 
 1. Archivar `registros/constancia_H3.pdf` (DEV-09).
 2. Archivar el documento de exoneración ética y la declaración o registro de la revisión humana de duplicados. Hoy ambas se sostienen solo en lo declarado.
 3. Independencia por paciente no verificable en TBX11K. Además, el rendimiento casi perfecto puede depender de rasgos de procedencia de TBX11K. Ninguna de las dos cosas invalida OE2, pero limita su interpretación.
-4. Decidir si se ejecuta el Grad-CAM de la prueba interna (4.3) y la carta del comité de ética (pendiente).
+4. Clasificar la región dominante de los 75 mapas Grad-CAM (`registros/gradcam_interna_indice.csv`). La carta del comité de ética sigue pendiente.
 5. Revisar y aceptar los cambios del informe actualizado (`oe2/documentacion/Informe_de_Tesis_TB_HNERM_OE2.docx`, 97 cambios controlados sobre la versión de la auditoría con sus cambios aceptados; la revisión de los cambios de la auditoría sigue en `auditoria_pre_oe2/documentos/`).

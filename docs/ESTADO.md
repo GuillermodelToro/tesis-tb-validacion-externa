@@ -22,7 +22,7 @@
 | 5.1 DICOM | ✅ | `tests/test_dicom.py` (solo `pydicom.data`) |
 | 5.2 Prototipo | ✅ | `python -m src.prototipo.app --autotest` → 0; para abrirlo: `lanzar_prototipo.bat` |
 | 4.2 Evaluación única de la prueba interna | ✅ 01/12/2026 | `python -m src.evaluacion.inferencia --verificar-unica` → OK; ejecución `oe2_20261201T150040`; AUC 0,9998 (0,9996–1,0000), Se(τ) 0,915 (0,862–0,948), Sp(τ) 0,999 (0,996–1,000); control de calidad 39/39 (`oe2/`) |
-| 4.3 Grad-CAM de la prueba interna | no ejecutado | La auditoría (EN-02) dejó el análisis sistemático para OE4; hace falta una autorización expresa |
+| 4.3 Grad-CAM de la prueba interna | ✅ 01/12/2026 (exploratorio, con autorización expresa) | `python -m src.evaluacion.gradcam --verificar` → 75 mapas OK; los tesistas deben clasificar la región dominante en `registros/gradcam_interna_indice.csv` |
 
 ## Resultado del paso 1.4
 193 pares confirmados en 178 grupos. Se eliminaron 190 imágenes: 175 de entrenamiento y 15 de validación, todas negativas. Elegibles tras la deduplicación:
