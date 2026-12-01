@@ -1,0 +1,167 @@
+{
+ "id_ejecucion": "oe2_20261201T150040",
+ "inicio": "2026-12-01T15:00:40-05:00",
+ "fin": "2026-12-01T15:02:59-05:00",
+ "commit": "d49c6d29f50caf8b6e3c6b50f3b31ab7e00af79b",
+ "comando": "python -m src.evaluacion.inferencia --permitir-prueba-interna",
+ "hardware": {
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "so": "Windows-11-10.0.26300-SP0"
+ },
+ "software": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0"
+ },
+ "lock_sha256": "c5483a43de93b1531df7ba6a4897b4c60e0cde53d088419bdd4e1ef8ec54b136",
+ "modelos": [
+  {
+   "id_ejecucion": "efficientnet_b0_1e-04_1",
+   "arquitectura": "efficientnet_b0",
+   "archivo": "modelo_congelado/principal.pt",
+   "sha256_pesos": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e"
+  },
+  {
+   "id_ejecucion": "densenet121_1e-04_3",
+   "arquitectura": "densenet121",
+   "archivo": "modelo_congelado/secundario_densenet121.pt",
+   "sha256_pesos": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9"
+  },
+  {
+   "id_ejecucion": "resnet50_1e-04_3",
+   "arquitectura": "resnet50",
+   "archivo": "modelo_congelado/secundario_resnet50.pt",
+   "sha256_pesos": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444"
+  }
+ ],
+ "hashes_modelos_sin_cambios_tras_evaluar": {
+  "modelo_congelado/principal.pt": true,
+  "modelo_congelado/secundario_densenet121.pt": true,
+  "modelo_congelado/secundario_resnet50.pt": true
+ },
+ "umbrales": {
+  "tau": 0.898767,
+  "tau_youden": 0.051942,
+  "validacion": {
+   "tau_sensibilidad_validacion": 0.9,
+   "tau_especificidad_validacion": 1.0,
+   "tau_youden": 0.051942,
+   "tau_youden_sensibilidad_validacion": 1.0,
+   "tau_youden_especificidad_validacion": 0.9905579399141631,
+   "n_pos": 100,
+   "n_neg": 1165
+  }
+ },
+ "definicion_puntuacion": "EN-01: predecir(AMP) + f'{s:.6f}'",
+ "recuentos": {
+  "prueba_interna_por_modelo": 1749,
+  "latente_interna": 36,
+  "incidencias": 0
+ },
+ "comprobaciones": {
+  "vp_mas_fn": 164,
+  "vn_mas_fp": 1585,
+  "total": 1749,
+  "ids_unicos": true,
+  "puntuaciones_finitas": true,
+  "coinciden_con_lo_esperado": true
+ },
+ "calibracion": {
+  "intercepto": 0.1649564555064508,
+  "pendiente": 1.3746980834919482,
+  "pendiente_li": 0.8761865618170781,
+  "pendiente_ls": 1.8732096051668183,
+  "convergio": true,
+  "separacion": false,
+  "avisos": []
+ },
+ "curva_calibracion": [
+  {
+   "bin": 0,
+   "n": 137,
+   "media_puntuacion": 0.0,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 1,
+   "n": 199,
+   "media_puntuacion": 2.291457286432161e-06,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 2,
+   "n": 189,
+   "media_puntuacion": 1.2592592592592593e-05,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 3,
+   "n": 174,
+   "media_puntuacion": 3.917241379310345e-05,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 4,
+   "n": 174,
+   "media_puntuacion": 0.00010069540229885059,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 5,
+   "n": 176,
+   "media_puntuacion": 0.00025004545454545456,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 6,
+   "n": 174,
+   "media_puntuacion": 0.0005963045977011494,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 7,
+   "n": 176,
+   "media_puntuacion": 0.0014609375,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 8,
+   "n": 175,
+   "media_puntuacion": 0.012999320000000003,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 9,
+   "n": 175,
+   "media_puntuacion": 0.9144170514285714,
+   "frecuencia_observada": 0.9371428571428572
+  }
+ ],
+ "control_preejecucion": "oe2/02_Control_preejecucion_OE2.json",
+ "salidas": {
+  "ficha_predicciones": {
+   "ruta": "registros/ficha_predicciones_interna.csv",
+   "sha256": "557de2a0aef61da891cc134e48d7c858d7cd3d1efce776ca1ea3501cc49d0861"
+  },
+  "predicciones_detalle": {
+   "ruta": "oe2/predicciones/04_Predicciones_prueba_interna.csv",
+   "sha256": "e3d72a70da85907c13749b987c847167cb952c0c57934cf4356ddfd0fc2c751f"
+  },
+  "predicciones_latente": {
+   "ruta": "oe2/predicciones/09_Predicciones_TB_latente.csv",
+   "sha256": "aa4d042ceae79b53871ec9fde99a02b6b101f6c81b2c2718d9343a25d0b7d02f"
+  },
+  "resultados": {
+   "ruta": "registros/resultados_internos.csv",
+   "sha256": "9a1b1f20e2db0c885d0550ba5c78712a6c95f5503886d547d30a46afbde30bc9"
+  },
+  "secundario": {
+   "ruta": "registros/secundario_arquitecturas.csv",
+   "sha256": "a17872c43f927d1ae6a8c09080bef6a6df95ab6e3ef72e37f2b9aadb812645fb"
+  },
+  "latente": {
+   "ruta": "registros/latente_interna.csv",
+   "sha256": "e553d086cc3747316dfe4b5ad9550411d14cc3c5a8a50292a9552ac605a8fd32"
+  }
+ }
+}

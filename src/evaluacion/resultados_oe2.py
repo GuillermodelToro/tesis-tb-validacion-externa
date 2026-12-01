@@ -120,12 +120,12 @@ def comparacion_arquitecturas(pred: dict, nivel: float) -> list[dict]:
         assert d["ids"] == p["ids"] and (d["y"] == p["y"]).all(), "las arquitecturas no puntuaron las mismas imágenes"
         a = auc_delong(d["y"], d["s"], nivel)
         fila = {"arquitectura": arq, "rol": "seleccionado" if arq == PRINCIPAL else "secundario", "n": len(d["y"]),
-                "auc": repr(a["auc"]), "li": repr(a["li"]), "ls": repr(a["ls"]), "ic_degenerado": a["degenerado"],
+                "auc": repr(float(a["auc"])), "li": repr(float(a["li"])), "ls": repr(float(a["ls"])), "ic_degenerado": a["degenerado"],
                 "diferencia_vs_seleccionado": "", "ee_diferencia": "", "z": "", "p_bilateral": "", "contraste_estimable": ""}
         if arq != PRINCIPAL:
             c = delong_pareada(p["y"], p["s"], d["s"])
-            fila.update({"diferencia_vs_seleccionado": repr(c["diferencia"]), "ee_diferencia": repr(c["ee_diferencia"]),
-                         "z": repr(c["z"]), "p_bilateral": repr(c["p_bilateral"]) if c["estimable"] else "",
+            fila.update({"diferencia_vs_seleccionado": repr(float(c["diferencia"])), "ee_diferencia": repr(float(c["ee_diferencia"])),
+                         "z": repr(float(c["z"])), "p_bilateral": repr(float(c["p_bilateral"])) if c["estimable"] else "",
                          "contraste_estimable": c["estimable"]})
         filas.append(fila)
     return filas
@@ -138,7 +138,7 @@ def latente(s, tau: float, tauy: float, nivel: float) -> list[dict]:
         k, n = int((s >= u).sum()), len(s)
         p, li, ls = wilson(k, n, nivel)
         filas.append({"umbral": nombre, "valor_umbral": u, "clasificadas_positivas": k, "n": n,
-                      "proporcion": repr(p), "li": repr(li), "ls": repr(ls), "metodo_ic": "Wilson"})
+                      "proporcion": repr(float(p)), "li": repr(float(li)), "ls": repr(float(ls)), "metodo_ic": "Wilson"})
     q = np.quantile(s, [0, .25, .5, .75, 1])
     filas.append({"umbral": "distribucion", "valor_umbral": "", "clasificadas_positivas": "", "n": len(s),
                   "proporcion": "", "li": "", "ls": "",

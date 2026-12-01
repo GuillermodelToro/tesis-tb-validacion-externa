@@ -1,0 +1,13 @@
+{
+ "id_ejecucion": "oe2_20261201T150040",
+ "comprobaciones": {
+  "vp_mas_fn": 164,
+  "vn_mas_fp": 1585,
+  "total": 1749,
+  "ids_unicos": true,
+  "puntuaciones_finitas": true,
+  "coinciden_con_lo_esperado": true
+ },
+ "incidencias": 0
+}
+codigo=0

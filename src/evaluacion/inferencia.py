@@ -277,6 +277,33 @@ def oficial(reg, cfg, cfg_e) -> int:
     return 0
 
 
+def recalcular_metricas(reg, cfg) -> int:
+    """Recalcula los archivos de métricas desde las predicciones guardadas, SIN inferencia (p. ej., tras corregir
+    el formato numérico). Conserva los originales en oe2/manifiestos/metricas_originales/ y lo anota en el manifiesto."""
+    import shutil
+    S = {k: ruta(v) for k, v in cfg["salidas"].items()}
+    man = json.loads(S["manifiesto"].read_text(encoding="utf-8"))
+    dest = ruta("oe2/manifiestos/metricas_originales")
+    dest.mkdir(parents=True, exist_ok=True)
+    antes = {}
+    for k in ("resultados", "secundario", "latente"):
+        shutil.copy2(S[k], dest / S[k].name)
+        antes[k] = sha256_archivo(S[k])
+    calcular_y_escribir(S["predicciones_detalle"], reg, cfg, {"resultados": S["resultados"], "secundario": S["secundario"]})
+    with open(S["predicciones_latente"], encoding="utf-8") as f:
+        s_lat = np.array([float(r["puntuacion"]) for r in csv.DictReader(f)])
+    R.escribir_csv(S["latente"], R.latente(s_lat, reg["umbrales"]["tau"], reg["umbrales"]["tau_youden"], cfg["nivel_confianza"]))
+    reg_rec = {"fecha": ahora(), "motivo": "recálculo desde predicciones guardadas (sin inferencia)",
+               "sha256_antes": antes, "sha256_despues": {k: sha256_archivo(S[k]) for k in antes},
+               "predicciones_sin_cambios": sha256_archivo(S["predicciones_detalle"]) == man["salidas"]["predicciones_detalle"]["sha256"]}
+    man.setdefault("recalculos_metricas", []).append(reg_rec)
+    for k in antes:
+        man["salidas"][k]["sha256"] = reg_rec["sha256_despues"][k]
+    S["manifiesto"].write_bytes((json.dumps(man, ensure_ascii=False, indent=1, default=str) + "\n").encode())
+    print(json.dumps(reg_rec, ensure_ascii=False, indent=1))
+    return 0 if reg_rec["predicciones_sin_cambios"] else 1
+
+
 def verificar_unica(reg, cfg) -> int:
     S = {k: ruta(v) for k, v in cfg["salidas"].items()}
     if not S["ficha_predicciones"].exists():
@@ -305,6 +332,7 @@ def main(argv=None) -> int:
     g.add_argument("--control", action="store_true")
     g.add_argument("--permitir-prueba-interna", action="store_true")
     g.add_argument("--verificar-unica", action="store_true")
+    g.add_argument("--recalcular-metricas", action="store_true")
     a = ap.parse_args(argv)
     cfg, cfg_e = cargar_config("evaluacion"), cargar_config("entrenamiento")
     reg = json.loads(ruta("registros/registro_congelamiento.json").read_text(encoding="utf-8"))
@@ -320,6 +348,8 @@ def main(argv=None) -> int:
         return 0 if all(x["estado"] in ("cumple", "cumple_con_salvedad") for x in ctrl if x["critico"]) else 3
     if a.verificar_unica:
         return verificar_unica(reg, cfg)
+    if a.recalcular_metricas:
+        return recalcular_metricas(reg, cfg)
     return oficial(reg, cfg, cfg_e)
 
 
