@@ -1,0 +1,328 @@
+{
+ "advertencia": "Solo datos de desarrollo; la prueba interna y las latentes no se abrieron.",
+ "A_27_ejecuciones": {
+  "n": 27,
+  "todas_ok": false,
+  "incidencias": [
+   "resnet50_1e-03_2 DIFERENCIA: auc,auc_max",
+   "densenet121_1e-03_2 DIFERENCIA: auc,auc_max"
+  ],
+  "auc_min": 0.978266,
+  "auc_max": 0.999974,
+  "tiempo_total_ficha_h": 10.42,
+  "commits": [
+   "7d2e1cd693f4119c94ed5410474e3df78d9e77f1"
+  ]
+ },
+ "A_resumen_configuraciones": {
+  "densenet121_0.0001": {
+   "auc_media": 0.99992,
+   "auc_de_muestral": 5.2e-05,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 5955.4
+  },
+  "densenet121_0.0003": {
+   "auc_media": 0.999691,
+   "auc_de_muestral": 0.000295,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 7600.6
+  },
+  "densenet121_0.001": {
+   "auc_media": 0.994293,
+   "auc_de_muestral": 0.002724,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 3778.3
+  },
+  "efficientnet_b0_0.0001": {
+   "auc_media": 0.999768,
+   "auc_de_muestral": 0.000194,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 2383.0
+  },
+  "efficientnet_b0_0.0003": {
+   "auc_media": 0.999748,
+   "auc_de_muestral": 6.9e-05,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 2577.3
+  },
+  "efficientnet_b0_0.001": {
+   "auc_media": 0.999585,
+   "auc_de_muestral": 0.000325,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 3015.2
+  },
+  "resnet50_0.0001": {
+   "auc_media": 0.999639,
+   "auc_de_muestral": 0.000214,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 3711.0
+  },
+  "resnet50_0.0003": {
+   "auc_media": 0.998391,
+   "auc_de_muestral": 0.000204,
+   "sens70_media": 1.0,
+   "tiempo_total_s": 4622.3
+  },
+  "resnet50_0.001": {
+   "auc_media": 0.982153,
+   "auc_de_muestral": 0.004067,
+   "sens70_media": 0.9967,
+   "tiempo_total_s": 3869.2
+  }
+ },
+ "B_seleccion": {
+  "interpretacion_A_dos_primeras": {
+   "orden": [
+    "densenet121",
+    "efficientnet_b0",
+    "resnet50"
+   ],
+   "elegida": "efficientnet_b0",
+   "principal": "efficientnet_b0_1e-04_1",
+   "coincide_con_registro": true
+  },
+  "interpretacion_B_todas_en_margen": {
+   "empatadas_auc": [
+    "densenet121",
+    "efficientnet_b0",
+    "resnet50"
+   ],
+   "diferencias_con_primera": {
+    "densenet121": 0.0,
+    "efficientnet_b0": 0.000152,
+    "resnet50": 0.000281
+   },
+   "empatadas_sens": [
+    "densenet121",
+    "efficientnet_b0",
+    "resnet50"
+   ],
+   "elegida": "efficientnet_b0"
+  },
+  "cambia_la_seleccion": false,
+  "configuraciones": {
+   "densenet121": {
+    "auc_medio": 0.99992,
+    "auc_de": 5.2e-05,
+    "sens_esp70_media": 1.0,
+    "parametros": 6954881
+   },
+   "efficientnet_b0": {
+    "auc_medio": 0.999768,
+    "auc_de": 0.000194,
+    "sens_esp70_media": 1.0,
+    "parametros": 4008829
+   },
+   "resnet50": {
+    "auc_medio": 0.999639,
+    "auc_de": 0.000214,
+    "sens_esp70_media": 1.0,
+    "parametros": 23510081
+   }
+  },
+  "nota": "La traza usa los AUC de la ficha redondeados a 6 decimales, como el código congelado."
+ },
+ "C_umbrales": {
+  "tau_registrado": 0.898767,
+  "tau_recalculado": 0.898767,
+  "coincide_tau": true,
+  "tau_youden_registrado": 0.051942,
+  "tau_youden_recalculado": 0.051942,
+  "coincide_youden": true,
+  "precision_registrada": "6 decimales (pred_validacion.csv guarda la puntuación con 6 decimales)",
+  "regla": "positiva si puntuación ≥ umbral; τ = mayor valor observado con sensibilidad ≥ 0,90; Youden con empate → mayor",
+  "matriz_tau": {
+   "umbral": 0.898767,
+   "VP": 90,
+   "FN": 10,
+   "FP": 0,
+   "VN": 1165,
+   "sens": 0.9,
+   "esp": 1.0
+  },
+  "matriz_tau_youden": {
+   "umbral": 0.051942,
+   "VP": 100,
+   "FN": 0,
+   "FP": 11,
+   "VN": 1154,
+   "sens": 1.0,
+   "esp": 0.9905579399141631
+  },
+  "orden_estadistico_tau": {
+   "posicion_ascendente_entre_positivos": 11,
+   "posicion_descendente_entre_positivos": 90,
+   "positivos_excluidos": 10,
+   "empates_en_tau": 1
+  },
+  "max_puntuacion_negativa": 0.339718,
+  "segunda_negativa": 0.320715,
+  "positivos_por_encima_de_max_negativa": 97,
+  "intervalo_esp1_sens_maxima": {
+   "desde_excl": 0.339718,
+   "hasta_incl": 0.347316,
+   "sens": 0.97
+  },
+  "umbrales_observados_entre_max_neg_y_tau": {
+   "n": 7,
+   "sens_min": 0.91,
+   "sens_max": 0.97
+  },
+  "puntuaciones_positivas_mas_bajas": [
+   0.051942,
+   0.18418,
+   0.290176,
+   0.347316,
+   0.629888,
+   0.668123,
+   0.789558,
+   0.796292,
+   0.798501,
+   0.826991,
+   0.898767,
+   0.924959
+  ]
+ },
+ "D_falsos_negativos_tau": {
+  "n": 10,
+  "casos": [
+   {
+    "id": "tb1043",
+    "categoria": "activa",
+    "puntuacion": 0.051942,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0907",
+    "categoria": "activa",
+    "puntuacion": 0.18418,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb1115",
+    "categoria": "activa",
+    "puntuacion": 0.290176,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0337",
+    "categoria": "activa",
+    "puntuacion": 0.347316,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0267",
+    "categoria": "activa",
+    "puntuacion": 0.629888,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0839",
+    "categoria": "activa",
+    "puntuacion": 0.668123,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0137",
+    "categoria": "activa",
+    "puntuacion": 0.789558,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0755",
+    "categoria": "activa",
+    "puntuacion": 0.796292,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0197",
+    "categoria": "activa",
+    "puntuacion": 0.798501,
+    "clasif_tau_youden": "positiva"
+   },
+   {
+    "id": "tb0142",
+    "categoria": "activa_y_latente",
+    "puntuacion": 0.826991,
+    "clasif_tau_youden": "positiva"
+   }
+  ],
+  "categorias_positivos_validacion": {
+   "activa": 95,
+   "activa_y_latente": 5
+  }
+ },
+ "D_distribucion_puntuaciones": {
+  "positivas": {
+   "n": 100,
+   "min": 0.051942,
+   "p05": 0.66621125,
+   "mediana": 1.0,
+   "max": 1.0
+  },
+  "negativas": {
+   "n": 1165,
+   "min": 0.0,
+   "mediana": 0.000121,
+   "p95": 0.01053,
+   "p99": 0.047730959999999864,
+   "max": 0.339718
+  },
+  "negativas_sobre_0_05": 11,
+  "negativas_sobre_0_01": 63
+ },
+ "D_atajos_estadisticas_imagen": {
+  "n_imagenes": 6321,
+  "n_pos": 496,
+  "auc_univariado_max(AUC,1-AUC)": {
+   "media": 0.5328,
+   "desv": 0.7472,
+   "p01": 0.5138,
+   "p99": 0.6503,
+   "borde_media": 0.5305,
+   "centro_media": 0.5598,
+   "frac_saturados": 0.727,
+   "frac_negros": 0.5491,
+   "bytes": 0.691
+  },
+  "formatos_por_clase": {
+   "0": [
+    ".png"
+   ],
+   "1": [
+    ".png"
+   ]
+  },
+  "medianas_por_categoria": {
+   "activa": {
+    "media": 133.9489,
+    "desv": 69.9204,
+    "borde_media": 97.1055,
+    "frac_negros": 0.0776,
+    "bytes": 371685.0
+   },
+   "activa_y_latente": {
+    "media": 135.6657,
+    "desv": 68.1939,
+    "borde_media": 103.1531,
+    "frac_negros": 0.066,
+    "bytes": 380845.0
+   },
+   "enferma_sin_tb": {
+    "media": 150.776,
+    "desv": 62.7682,
+    "borde_media": 113.3495,
+    "frac_negros": 0.028,
+    "bytes": 355614.5
+   },
+   "sana": {
+    "media": 122.5566,
+    "desv": 65.5015,
+    "borde_media": 79.8912,
+    "frac_negros": 0.1098,
+    "bytes": 339245.0
+   }
+  },
+  "interpretacion": "Un AUC univariado alto de una propiedad global (no anatómica) indicaría un posible atajo; no demuestra su uso por el modelo."
+ }
+}

@@ -12,9 +12,12 @@ from src.evaluacion.metricas import wilson
 
 def he1_z_unilateral(auc_i: float, var_i: float, auc_e: float, var_e: float, alfa: float = 0.05) -> dict:
     """H0: AUCe ≥ AUCi; H1: AUCe < AUCi. Varianzas de DeLong sumadas (muestras independientes)."""
+    if var_i + var_e <= 0:
+        # Auditoría pre-OE2 (O33): varianzas nulas (AUC = 1 en ambos ámbitos) → no estimable.
+        return {"z": float("nan"), "p_unilateral": float("nan"), "rechaza_h0": False, "estimable": False}
     z = (auc_i - auc_e) / math.sqrt(var_i + var_e)
     p = float(norm.sf(z))
-    return {"z": z, "p_unilateral": p, "rechaza_h0": z > norm.ppf(1 - alfa)}
+    return {"z": z, "p_unilateral": p, "rechaza_h0": bool(z > norm.ppf(1 - alfa)), "estimable": True}
 
 
 def newcombe_diferencia(k1: int, n1: int, k2: int, n2: int, nivel: float = 0.95) -> dict:

@@ -1,0 +1,167 @@
+{
+ "fecha_verificacion": "2026-12-01T13:23:13-05:00",
+ "commit_head": "29aba57b0a28bc64ab093294cb46d4941d705d09",
+ "rama": "main",
+ "estado_arbol": "M src/evaluacion/calibracion.py\n M src/evaluacion/contrastes.py\n M src/evaluacion/delong.py\n?? auditoria_pre_oe2/\n?? tests/test_auditoria_estadistica.py",
+ "registro_congelamiento": {
+  "fecha": "22/11/2026",
+  "hora": "14:46:05 -0500",
+  "commit_git_registrado": "4d19413a73405f3447f45f80880e24687365af95",
+  "commit_que_lo_contiene": "6ff61d747ce47d24d287eaf874d43502b6378822 2026-11-22 14:46:11 -0500",
+  "tau_exacto": 0.898767,
+  "tau_youden_exacto": 0.051942,
+  "modelo": "efficientnet_b0_1e-04_1"
+ },
+ "artefactos": [
+  {
+   "elemento": "modelo principal (EfficientNet-B0)",
+   "archivo": "modelo_congelado/principal.pt",
+   "sha256_registrado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "modelo secundario (densenet121)",
+   "archivo": "modelo_congelado/secundario_densenet121.pt",
+   "sha256_registrado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "modelo secundario (resnet50)",
+   "archivo": "modelo_congelado/secundario_resnet50.pt",
+   "sha256_registrado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "partición congelada",
+   "archivo": "registros/particion.csv",
+   "sha256_registrado": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "partición congelada (hashes.txt)",
+   "archivo": "registros/particion.csv",
+   "sha256_registrado": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16",
+   "fuente_del_registro": "registros/hashes.txt",
+   "sha256_calculado": "6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "requirements.lock",
+   "archivo": "entorno/requirements.lock",
+   "sha256_registrado": "c5483a43de93b1531df7ba6a4897b4c60e0cde53d088419bdd4e1ef8ec54b136",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "c5483a43de93b1531df7ba6a4897b4c60e0cde53d088419bdd4e1ef8ec54b136",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "código de conversión DICOM",
+   "archivo": "src/datos/conversion_dicom.py",
+   "sha256_registrado": "6101abc03c8ac5705c1afd9e90b9099126e9adea1bcfc782fb34dd54058e246e",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "6101abc03c8ac5705c1afd9e90b9099126e9adea1bcfc782fb34dd54058e246e",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "modelo ONNX del prototipo",
+   "archivo": "modelo_congelado/principal_web.onnx",
+   "sha256_registrado": "ea957893fdb350dd4c86fb1cbaf52c5dd9578f9ff0624f5003de72547f7ee837",
+   "fuente_del_registro": "modelo_web.json",
+   "sha256_calculado": "ea957893fdb350dd4c86fb1cbaf52c5dd9578f9ff0624f5003de72547f7ee837",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "manifiesto TBX11K",
+   "archivo": "registros/manifiesto_tbx11k.csv",
+   "sha256_registrado": "b4be7e5d9e5abdd485aa270cce2cf47609ba53ab4ecb312d68c023433d85f08c",
+   "fuente_del_registro": "descarga_tbx11k.json",
+   "sha256_calculado": "b4be7e5d9e5abdd485aa270cce2cf47609ba53ab4ecb312d68c023433d85f08c",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "checkpoint de origen efficientnet_b0_1e-04_1",
+   "archivo": "runs/efficientnet_b0_1e-04_1/mejor.pt",
+   "sha256_registrado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "checkpoint de origen densenet121_1e-04_3",
+   "archivo": "runs/densenet121_1e-04_3/mejor.pt",
+   "sha256_registrado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+   "resultado": "COINCIDE"
+  },
+  {
+   "elemento": "checkpoint de origen resnet50_1e-04_3",
+   "archivo": "runs/resnet50_1e-04_3/mejor.pt",
+   "sha256_registrado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+   "fuente_del_registro": "registro_congelamiento.json",
+   "sha256_calculado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+   "resultado": "COINCIDE"
+  }
+ ],
+ "todos_coinciden": true,
+ "coherencia_entre_registros": {
+  "seleccion_vs_registro_principal": true,
+  "umbrales_json_vs_registro": true,
+  "web_vs_registro_umbrales": true,
+  "web_origen_sha_vs_registro": true,
+  "dicom_codigo_en_commit_registrado": true
+ },
+ "cambios_en_codigo_de_inferencia_despues_del_commit_registrado": {
+  "src/datos/preprocesamiento.py": "sin cambios",
+  "src/datos/conversion_dicom.py": "sin cambios",
+  "src/modelos/entrenar.py": "sin cambios",
+  "configs/entrenamiento.yaml": "sin cambios",
+  "configs/datos.yaml": "sin cambios",
+  "configs/seleccion.yaml": "sin cambios"
+ },
+ "etiquetas": [
+  {
+   "etiqueta": "modelo-congelado",
+   "fecha_etiquetador": "2026-11-22T14:46:11-05:00",
+   "commit": "6ff61d747ce47d24d287eaf874d43502b6378822"
+  },
+  {
+   "etiqueta": "particion-congelada",
+   "fecha_etiquetador": "2026-11-21T16:59:40-05:00",
+   "commit": "64fcf438daf72ff3a0c347fdbc6eeae5746b1bb0"
+  }
+ ],
+ "evidencia_temporal_externa": {
+  "fuente": "API de GitHub /repos/{owner}/{repo}/activity (marca de tiempo del servidor al recibir el push)",
+  "archivo": "auditoria_pre_oe2/evidencias/github_actividad_pushes.json",
+  "push_del_congelamiento": [
+   {
+    "activity_type": "push",
+    "actor": "GuillermodelToro",
+    "after": "6ff61d747ce47d24d287eaf874d43502b6378822",
+    "before": "28ac239a421fc8bd28e067385a6e237674116a16",
+    "ref": "refs/heads/main",
+    "timestamp": "2026-11-22T19:46:13Z"
+   }
+  ],
+  "interpretacion": "La marca del servidor acredita que el registro de congelamiento y los pesos referidos por su SHA-256 existían en GitHub en esa fecha. No acredita que se haya compartido con el asesor (H3)."
+ },
+ "observaciones": [
+  "El registro cita commit_git 4d19413 (HEAD al momento de escribirlo); el registro y requirements.lock se versionaron en el commit siguiente 6ff61d7 (etiqueta modelo-congelado).",
+  "El registro no fija el modo numérico de inferencia (AMP/FP16 frente a FP32) ni la precisión de comparación con τ; ver controles_desarrollo.json (hallazgos NUEVO-03 y NUEVO-04).",
+  "Los hashes acreditan integridad, no antigüedad (O42).",
+  "Los pesos se mantienen fuera de Git (.gitignore); su integridad se verifica por SHA-256 frente al registro."
+ ],
+ "h3": {
+  "estado": "PENDIENTE",
+  "evidencia": "No existe constancia fechada de que el registro se haya compartido con el asesor.",
+  "accion": "Los tesistas deben remitir el expediente H3 (auditoria_pre_oe2/plantillas/H3_*) al asesor y conservar la constancia."
+ }
+}

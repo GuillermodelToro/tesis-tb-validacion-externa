@@ -1,0 +1,129 @@
+{
+ "conjunto": "validacion_desarrollo",
+ "n": 1265,
+ "n_pos": 100,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.14.1+cu130",
+ "controles_enmascarado": {
+  "centro_enmascarado": {
+   "auc": 0.5087038626609441,
+   "sens_tau": 0.32,
+   "esp_tau": 0.8128755364806867,
+   "mediana_pos": 0.573693186044693,
+   "mediana_neg": 0.5119529962539673
+  },
+  "bordes_enmascarados": {
+   "auc": 0.44750214592274673,
+   "sens_tau": 0.04,
+   "esp_tau": 0.9991416309012876,
+   "mediana_pos": 0.11778327077627182,
+   "mediana_neg": 0.14318770170211792
+  },
+  "original_amp": {
+   "auc": 0.999862660944206,
+   "sens_tau": 0.89,
+   "esp_tau": 1.0
+  },
+  "definicion": "Relleno con la mediana de gris de cada imagen. 'centro_enmascarado': se borra el rectángulo central (80 % × 80 %) y quedan los bordes; 'bordes_enmascarados': se borra el marco exterior del 10 %. Copias en memoria; no se guardan imágenes."
+ },
+ "reinferencia": [
+  {
+   "id_ejecucion": "efficientnet_b0_1e-04_1",
+   "amp_vs_registro_max_abs": 0.0018839999999999968,
+   "amp_vs_registro_media_abs": 1.0290909090909095e-05,
+   "auc_amp_reinferido": 0.999862660944206,
+   "auc_registro_redondeado": 0.999862660944206,
+   "seg_amp_1265": 11.0,
+   "fp32_vs_amp_max_abs": 0.03096500039100647,
+   "fp32_vs_amp_media_abs": 0.00016065583739712175,
+   "fp32_vs_registro_max_abs": 0.029159000000000046,
+   "cambios_clase_tau_fp32_vs_amp": 0,
+   "cambios_clase_tau_youden_fp32_vs_amp": 0,
+   "cambios_clase_tau_reinferido_vs_registro": 1,
+   "cambios_clase_tau_youden_reinferido_vs_registro": 1,
+   "casos_a_menos_de_0_01_de_tau": [
+    {
+     "id": "tb0166",
+     "y": 1,
+     "registro": 0.898767,
+     "amp": 0.8987666,
+     "fp32": 0.8983323
+    }
+   ],
+   "casos_a_menos_de_0_01_de_tau_youden": [
+    {
+     "id": "h2252",
+     "y": 0,
+     "registro": 0.046812,
+     "amp": 0.046812,
+     "fp32": 0.0483634
+    },
+    {
+     "id": "h3198",
+     "y": 0,
+     "registro": 0.046551,
+     "amp": 0.0463782,
+     "fp32": 0.0469553
+    },
+    {
+     "id": "s0395",
+     "y": 0,
+     "registro": 0.056236,
+     "amp": 0.0561328,
+     "fp32": 0.0590072
+    },
+    {
+     "id": "s0772",
+     "y": 0,
+     "registro": 0.04725,
+     "amp": 0.0470742,
+     "fp32": 0.0479115
+    },
+    {
+     "id": "s1126",
+     "y": 0,
+     "registro": 0.042167,
+     "amp": 0.0421665,
+     "fp32": 0.0422749
+    },
+    {
+     "id": "s3788",
+     "y": 0,
+     "registro": 0.046551,
+     "amp": 0.0464647,
+     "fp32": 0.0448901
+    },
+    {
+     "id": "s4227",
+     "y": 0,
+     "registro": 0.048586,
+     "amp": 0.0485862,
+     "fp32": 0.049941
+    },
+    {
+     "id": "tb1043",
+     "y": 1,
+     "registro": 0.051942,
+     "amp": 0.0519416,
+     "fp32": 0.0497515
+    }
+   ]
+  },
+  {
+   "id_ejecucion": "densenet121_1e-04_3",
+   "amp_vs_registro_max_abs": 0.00013099999999999223,
+   "amp_vs_registro_media_abs": 4.853754940711649e-07,
+   "auc_amp_reinferido": 0.9999141630901287,
+   "auc_registro_redondeado": 0.9999141630901287,
+   "seg_amp_1265": 12.48
+  },
+  {
+   "id_ejecucion": "resnet50_1e-04_3",
+   "amp_vs_registro_max_abs": 0.00016700000000000048,
+   "amp_vs_registro_media_abs": 1.7193675889326662e-06,
+   "auc_amp_reinferido": 0.9997081545064377,
+   "auc_registro_redondeado": 0.9997081545064378,
+   "seg_amp_1265": 11.29
+  }
+ ]
+}

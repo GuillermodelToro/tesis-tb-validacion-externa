@@ -1,0 +1,23 @@
+### python -m src.datos.verificar_descarga
+Calculando SHA-256 de los archivos en C:\Users\USUARIO\Documents\pfc2\tesis-tb-validacion-externa\data\raw\TBX11K ...
+Archivos: 13101 | SHA-256 del manifiesto: b4be7e5d9e5abdd485aa270cce2cf47609ba53ab4ecb312d68c023433d85f08c
+Registrado:                                b4be7e5d9e5abdd485aa270cce2cf47609ba53ab4ecb312d68c023433d85f08c
+VERIFICACIÓN OK: el conjunto coincide con el manifiesto registrado.
+codigo=0
+### python -m src.datos.auditoria --check
+ "modos_de_imagen": {
+  "RGB": 8400
+ },
+ "resultado": "OK"
+}
+Imágenes corruptas: 0 | fuera de 512×512: 0
+codigo=0
+### python -m src.datos.particion --verificar
+SHA recalculado: 6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16
+SHA del archivo: 6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16
+SHA registrado:  6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16
+VERIFICACIÓN OK
+codigo=0
+### python -m src.modelos.congelar --verificar
+VERIFICACIÓN OK
+codigo=0

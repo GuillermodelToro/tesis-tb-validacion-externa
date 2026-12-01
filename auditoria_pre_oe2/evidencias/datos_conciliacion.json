@@ -1,0 +1,176 @@
+{
+ "n_ficha": 8400,
+ "ids_unicos": true,
+ "por_particion_oficial_y_categoria": {
+  "entrenamiento": {
+   "activa": 473,
+   "latente": 103,
+   "activa_y_latente": 23,
+   "tb_sin_anotacion": 1,
+   "sana": 3000,
+   "enferma_sin_tb": 3000
+  },
+  "validacion": {
+   "latente": 36,
+   "activa": 157,
+   "activa_y_latente": 7,
+   "sana": 800,
+   "enferma_sin_tb": 800
+  }
+ },
+ "mapeo_clase": {
+  "activa": {
+   "1": 630
+  },
+  "activa_y_latente": {
+   "1": 30
+  },
+  "enferma_sin_tb": {
+   "0": 3800
+  },
+  "latente": {
+   "excluida": 139
+  },
+  "sana": {
+   "0": 3800
+  },
+  "tb_sin_anotacion": {
+   "excluida": 1
+  }
+ },
+ "elegibles_antes_de_duplicados": {
+  "n": 8260,
+  "positivas": 660
+ },
+ "excluidas_por_duplicado": {
+  "n": 190,
+  "por_categoria": {
+   "sana": 14,
+   "enferma_sin_tb": 176
+  },
+  "por_particion_oficial": {
+   "entrenamiento": 175,
+   "validacion": 15
+  },
+  "coincide_con_resumen": true
+ },
+ "incluidas": {
+  "n": 8070,
+  "positivas": 660
+ },
+ "particion": {
+  "filas": 8106,
+  "ids_unicos": true,
+  "todas_las_incluidas_asignadas": true,
+  "latentes_val_oficial_en_latente_interna": true,
+  "ninguna_excluida_asignada_salvo_latente_interna": true,
+  "prueba_interna_solo_de_validacion_oficial": true,
+  "desarrollo_solo_de_entrenamiento_oficial": true,
+  "ficha_particion_estudio_coincide": true,
+  "tabla": {
+   "entrenamiento": {
+    "n": 5056,
+    "positivas": 396,
+    "negativas": 4660,
+    "proporcion_pos": 0.0783,
+    "por_categoria": {
+     "sana": 2391,
+     "enferma_sin_tb": 2269,
+     "activa": 378,
+     "activa_y_latente": 18
+    }
+   },
+   "validacion_desarrollo": {
+    "n": 1265,
+    "positivas": 100,
+    "negativas": 1165,
+    "proporcion_pos": 0.0791,
+    "por_categoria": {
+     "sana": 598,
+     "enferma_sin_tb": 567,
+     "activa": 95,
+     "activa_y_latente": 5
+    }
+   },
+   "prueba_interna": {
+    "n": 1749,
+    "positivas": 164,
+    "negativas": 1585,
+    "proporcion_pos": 0.0938,
+    "por_categoria": {
+     "sana": 797,
+     "enferma_sin_tb": 788,
+     "activa": 157,
+     "activa_y_latente": 7
+    }
+   },
+   "latente_interna": {
+    "n": 36,
+    "positivas": 0,
+    "negativas": 0,
+    "proporcion_pos": 0.0,
+    "por_categoria": {
+     "latente": 36
+    }
+   }
+  },
+  "coincide_con_tabla_del_prompt": true,
+  "total_principal": {
+   "n": 8070,
+   "positivas": 660
+  },
+  "coincide_con_particion_resumen": true,
+  "estratificacion": {
+   "prop_entrenamiento": 0.0783,
+   "prop_validacion_desarrollo": 0.0791,
+   "diferencia": 0.0008,
+   "tolerancia": 0.01,
+   "ok": true
+  }
+ },
+ "conciliacion_8400": {
+  "8400_con_etiqueta": 8400,
+  "menos_latente_entrenamiento": 103,
+  "menos_latente_validacion(reservadas)": 36,
+  "menos_tb_sin_anotacion": 1,
+  "elegibles": 8260,
+  "menos_duplicados": 190,
+  "analisis_principal": 8070
+ },
+ "duplicados": {
+  "pares": 2840,
+  "por_estado": {
+   "confirmado automáticamente": 155,
+   "confirmado por regla (sin revisión humana individual documentada)": 38,
+   "descartado sin validación humana individual documentada": 62,
+   "descartado por regla, sin revisión visual": 2585
+  },
+  "confirmados": 193,
+  "coincide_resumen": true,
+  "confirmados_por_clase": {
+   "0-0": 193
+  },
+  "candidatos_con_al_menos_una_positiva": 254,
+  "confirmados_con_positiva": 0,
+  "riesgo_residual": {
+   "candidatos_no_confirmados_entre_particiones_de_estudio": 1304,
+   "por_par_de_particiones": {
+    "('entrenamiento', 'validacion_desarrollo')": 445,
+    "('entrenamiento', 'prueba_interna')": 689,
+    "('prueba_interna', 'validacion_desarrollo')": 170
+   },
+   "que_involucran_prueba_interna": 859,
+   "por_estado": {
+    "descartado sin validación humana individual documentada": 32,
+    "descartado por regla, sin revisión visual": 1272
+   },
+   "hamming_0_a_2": 86,
+   "con_positiva": 120
+  },
+  "grupos": {
+   "n": 178,
+   "con_mas_de_una_incluida": 0,
+   "coincide_resumen": true
+  }
+ }
+}

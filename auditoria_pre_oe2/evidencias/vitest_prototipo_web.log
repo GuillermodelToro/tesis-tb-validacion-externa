@@ -1,0 +1,10 @@
+repo: 84a3210 2026-11-22 16:00:33 -0500
+
+ RUN  v5.1.1 C:/Users/USUARIO/Documents/pfc2/prototipo-tb-radiografia
+
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  14:07:14
+   Duration  281ms (tests 67%, import 15%, transform 14%, worker 4%)
+

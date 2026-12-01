@@ -35,8 +35,11 @@ def auc_delong(y, s, nivel: float = 0.95) -> dict:
     z = norm.ppf(1 - (1 - nivel) / 2)
     ee = var ** 0.5
     a = float(auc[0])
+    # Auditoría pre-OE2 (O33): con separación perfecta la varianza de DeLong es 0 y el IC es degenerado;
+    # se marca para no interpretarlo como ausencia de incertidumbre.
     return {"auc": a, "varianza": var, "ee": ee,
-            "li": max(0.0, a - z * ee), "ls": min(1.0, a + z * ee), "n_pos": m, "n_neg": n}
+            "li": max(0.0, a - z * ee), "ls": min(1.0, a + z * ee), "n_pos": m, "n_neg": n,
+            "degenerado": bool(var <= 0.0)}
 
 
 def delong_pareada(y, s1, s2) -> dict:
@@ -47,5 +50,7 @@ def delong_pareada(y, s1, s2) -> dict:
     var_dif = float(cov[0, 0] + cov[1, 1] - 2 * cov[0, 1])
     dif = float(auc[0] - auc[1])
     z = dif / var_dif ** 0.5 if var_dif > 0 else 0.0
+    # Auditoría pre-OE2 (O33): sin varianza de la diferencia el contraste no es estimable.
     return {"auc_1": float(auc[0]), "auc_2": float(auc[1]), "diferencia": dif,
-            "ee_diferencia": var_dif ** 0.5, "z": z, "p_bilateral": float(2 * norm.sf(abs(z)))}
+            "ee_diferencia": max(var_dif, 0.0) ** 0.5, "z": z, "p_bilateral": float(2 * norm.sf(abs(z))),
+            "estimable": bool(var_dif > 0)}

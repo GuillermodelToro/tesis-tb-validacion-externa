@@ -1,0 +1,79 @@
+{
+ "conjunto": "validacion_desarrollo",
+ "n": 1265,
+ "lado_caja_19pct": 223,
+ "variantes": {
+  "original": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.9999,
+   "sens_tau": 0.89,
+   "esp_tau": 1.0,
+   "mediana_pos": 1.0,
+   "mediana_neg": 0.0001
+  },
+  "marco_05_mediana": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.9409,
+   "sens_tau": 0.01,
+   "esp_tau": 1.0,
+   "mediana_pos": 0.2075,
+   "mediana_neg": 0.0983
+  },
+  "marco_05_negro": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.9997,
+   "sens_tau": 0.87,
+   "esp_tau": 1.0,
+   "mediana_pos": 1.0,
+   "mediana_neg": 0.0002
+  },
+  "marco_10_negro": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.9989,
+   "sens_tau": 0.79,
+   "esp_tau": 1.0,
+   "mediana_pos": 0.9957,
+   "mediana_neg": 0.0005
+  },
+  "marco_05_desenfocado": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.9998,
+   "sens_tau": 0.83,
+   "esp_tau": 1.0,
+   "mediana_pos": 0.9974,
+   "mediana_neg": 0.0001
+  },
+  "banda_superior_10_mediana": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.7208,
+   "sens_tau": 0.07,
+   "esp_tau": 1.0,
+   "mediana_pos": 0.2671,
+   "mediana_neg": 0.1329
+  },
+  "caja_central_19pct_mediana": {
+   "modo": "amp",
+   "nan_amp": 0,
+   "auc": 0.6328,
+   "sens_tau": 0.06,
+   "esp_tau": 0.9966,
+   "mediana_pos": 0.1422,
+   "mediana_neg": 0.0788
+  },
+  "caja_central_19pct_ruido": {
+   "modo": "fp32 (AMP produjo NaN)",
+   "nan_amp": 7,
+   "auc": 0.4782,
+   "sens_tau": 0.52,
+   "esp_tau": 0.4635,
+   "mediana_pos": 0.9363,
+   "mediana_neg": 0.986
+  }
+ }
+}

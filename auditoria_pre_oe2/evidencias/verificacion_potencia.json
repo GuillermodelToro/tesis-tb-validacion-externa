@@ -1,0 +1,38 @@
+{
+ "recalculo_identico": true,
+ "comparacion_potencia": [
+  {
+   "auc_interno": 0.95,
+   "delta": 0.08,
+   "potencia_analitica_hanley_mcneil": 0.828,
+   "potencia_simulada_delong_binormal": 0.978,
+   "repeticiones": 2000,
+   "semilla": 2027
+  },
+  {
+   "auc_interno": 0.95,
+   "delta": 0.05,
+   "potencia_analitica_hanley_mcneil": 0.554,
+   "potencia_simulada_delong_binormal": 0.765,
+   "repeticiones": 2000,
+   "semilla": 2027
+  },
+  {
+   "auc_interno": 0.98,
+   "delta": 0.05,
+   "potencia_analitica_hanley_mcneil": 0.704,
+   "potencia_simulada_delong_binormal": 0.964,
+   "repeticiones": 2000,
+   "semilla": 2027
+  },
+  {
+   "auc_interno": 0.9,
+   "delta": 0.1,
+   "potencia_analitica_hanley_mcneil": 0.846,
+   "potencia_simulada_delong_binormal": 0.957,
+   "repeticiones": 2000,
+   "semilla": 2027
+  }
+ ],
+ "nota": "La simulación usa un modelo binormal de varianzas iguales; Hanley y McNeil suponen una distribución exponencial. Con AUC altos la varianza binormal es menor, por lo que la potencia analítica informada resulta conservadora; la potencia depende del supuesto de distribución."
+}

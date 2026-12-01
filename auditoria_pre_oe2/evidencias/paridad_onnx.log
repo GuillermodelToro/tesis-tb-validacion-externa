@@ -1,0 +1,46 @@
+{
+ "conjunto": "validacion_desarrollo",
+ "n": 1265,
+ "onnxruntime": "1.32.0",
+ "proveedor": "CPUExecutionProvider",
+ "onnx_vs_pytorch_fp32": {
+  "max_abs": 0.00024664050817369,
+  "media_abs": 2.3951725549564803e-06,
+  "p99_abs": 6.11842650937649e-05,
+  "n_sobre_1e-4": 7,
+  "cambios_clase_tau": 0,
+  "cambios_clase_tau_youden": 0
+ },
+ "onnx_vs_registro_amp": {
+  "max_abs": 0.029510571329594892,
+  "media_abs": 0.00015798949754321218,
+  "cambios_clase_tau": 1,
+  "cambios_clase_tau_youden": 1,
+  "casos_que_cambian": [
+   {
+    "id": "tb0166",
+    "y": 1,
+    "registro": 0.898767,
+    "onnx": 0.8981812
+   },
+   {
+    "id": "tb1043",
+    "y": 1,
+    "registro": 0.051942,
+    "onnx": 0.0494613
+   }
+  ]
+ },
+ "pytorch_fp32_vs_registro_amp": {
+  "max_abs": 0.029757211837768582,
+  "cambios_clase_tau": 1,
+  "cambios_clase_tau_youden": 1
+ },
+ "tiempos_cpu": {
+  "carga_sesion_s": 0.606,
+  "inferencia_media_ms": 154.1,
+  "inferencia_p95_ms": 997.5
+ },
+ "criterio_original_plan": "diferencia < 1e-4 (paridad del modelo exportado)",
+ "nota": "PyTorch FP32 en CPU; el registro de validación se generó con AMP (FP16) en GPU y 6 decimales."
+}
