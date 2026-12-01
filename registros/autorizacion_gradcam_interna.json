@@ -1,0 +1,8 @@
+{
+ "fecha_registro": "2026-12-01T15:34:59-05:00",
+ "autorizacion": "Los tesistas autorizan de forma expresa ejecutar el paso 4.3 (Grad-CAM sobre la prueba interna) después de la evaluación única del paso 4.2.",
+ "texto_literal": "con respecto a las verificaciones procede con la ejecucion de gradcam sobre la prueba interna",
+ "efecto": "Amplía EN-02. El Grad-CAM de la prueba interna se rotula como EXPLORATORIO y no modifica el modelo, los umbrales, las clases ni las métricas de OE2. El análisis sistemático en el hospital (OE4) se mantiene.",
+ "regla": "plan v1.4, paso 4.3: hasta 30 por celda de la matriz con τ, semilla 2027; los tesistas clasifican la región dominante",
+ "posterior_a_evaluacion": "oe2_20261201T150040"
+}
