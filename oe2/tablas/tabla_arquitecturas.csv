@@ -1,0 +1,4 @@
+Arquitectura,AUC-ROC,IC 95 % (DeLong),Diferencia frente al seleccionado,"p (DeLong pareada, exploratorio)"
+EfficientNet-B0 (seleccionado),"0,9998","0,9996 – 1,0000",—,—
+DenseNet121,"0,9996","0,9992 – 1,0000","0,00022","0,123"
+ResNet50,"0,9989","0,9979 – 1,0000","0,00092","0,047"

@@ -1,0 +1,15 @@
+Medida,Estimación,IC 95 %,Método
+VPP (τ),"0,9934","0,9634 – 0,9988",Wilson
+VPP (τ′),"0,9061","0,8547 – 0,9405",Wilson
+VPN (τ),"0,9912","0,9853 – 0,9948",Wilson
+VPN (τ′),"1,0000","0,9976 – 1,0000",Wilson
+Exactitud (τ),"0,9914","0,9859 – 0,9948",Wilson
+Exactitud (τ′),"0,9903","0,9845 – 0,9939",Wilson
+F1 (τ),"0,9524","0,9251 – 0,9721",bootstrap percentil estratificado
+F1 (τ′),"0,9507","0,9266 – 0,9704",bootstrap percentil estratificado
+Sensibilidad (τ′),"1,0000","0,9771 – 1,0000",Wilson
+Especificidad (τ′),"0,9893","0,9829 – 0,9933",Wilson
+AUC-PR (precisión promedio),"0,9984","0,9961 – 0,9998",Bootstrap estratificado (2 000; semilla 2027)
+Puntaje de Brier,"0,0033","0,0017 – 0,0054",Bootstrap estratificado (2 000; semilla 2027)
+Pendiente de calibración,"1,37","0,88 – 1,87",Regresión logística (Wald)
+Intercepto de calibración,"0,16",—,Regresión logística con offset

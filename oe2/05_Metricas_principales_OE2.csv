@@ -1,0 +1,4 @@
+analisis,modelo,medida,umbral,estimacion,li,ls,metodo_ic,numerador,denominador,estado,nota
+principal,efficientnet_b0,auc_roc,,0.9998384242517504,0.9996447963871914,1.0,DeLong,,1749,estimado,ee=9.87915e-05; n_pos=164; n_neg=1585
+principal,efficientnet_b0,sensibilidad,0.898767,0.9146341463414634,0.8618190177583562,0.9484694589718745,Wilson,150,164,estimado,
+principal,efficientnet_b0,especificidad,0.898767,0.9993690851735015,0.9964348282784319,0.9998886193580427,Wilson,1584,1585,estimado,

@@ -151,7 +151,7 @@ def generar(pred_csv, salida, tau, tauy, etiqueta, lat_csv=None, dev=None) -> li
     arqs = [a for a in ("efficientnet_b0", "densenet121", "resnet50") if a in pred]
     for k, arq in enumerate(arqs):
         d = auc_delong(pred[arq]["y"], pred[arq]["s"])
-        ax.errorbar(d["auc"], k, xerr=[[d["auc"] - d["li"]], [d["ls"] - d["auc"]]], fmt="o", color=COLORES[arq], capsize=3)
+        ax.errorbar(d["auc"], k, xerr=[[max(0.0, d["auc"] - d["li"])], [max(0.0, d["ls"] - d["auc"])]], fmt="o", color=COLORES[arq], capsize=3)
         ax.text(d["ls"] + 0.0005, k, f"{c(d['auc'], 4)} [{c(d['li'], 4)}; {c(d['ls'], 4)}]", va="center", fontsize=8)
     ax.set_yticks(range(len(arqs)), [NOMBRE[a] for a in arqs])
     ax.invert_yaxis()
@@ -170,7 +170,7 @@ def generar(pred_csv, salida, tau, tauy, etiqueta, lat_csv=None, dev=None) -> li
         ax.scatter(sl, rng.uniform(-0.25, 0.25, sl.size), s=14, color="#8172B2", alpha=0.8)
         for u, ls_, nom in ((tau, "-", "τ"), (tauy, "--", "τ′")):
             ax.axvline(u, color="black", ls=ls_, lw=0.9)
-            ax.text(u, 0.33, nom, ha="center", fontsize=8)
+            ax.text(u + 0.012, 0.36, nom, ha="left", fontsize=9, bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
         ax.set(xlabel="Puntuación", yticks=[], xlim=(-0.02, 1.02), ylim=(-0.4, 0.45),
                title=f"Radiografías con solo TB latente (n = {sl.size}); no forman parte de la matriz principal")
         ax.xaxis.set_major_formatter(COMA)
@@ -185,16 +185,20 @@ def generar(pred_csv, salida, tau, tauy, etiqueta, lat_csv=None, dev=None) -> li
             m = medidas_en_umbral(yy, ss, tau)
             filas.append((nom, [(a["auc"], a["li"], a["ls"]), (m["sensibilidad"], m["sensibilidad_li"], m["sensibilidad_ls"]),
                                 (m["especificidad"], m["especificidad_li"], m["especificidad_ls"])]))
-        fig, ax = plt.subplots(figsize=(5.6, 3.0))
         meds = ["AUC-ROC", "Sensibilidad (τ)", "Especificidad (τ)"]
-        for k, (nom, vals) in enumerate(filas):
-            for j, (e, li, ls_) in enumerate(vals):
-                ax.errorbar(j + (k - 0.5) * 0.25, e, yerr=[[e - li], [ls_ - e]], fmt="os"[k], color=["0.45", COLORES[R.PRINCIPAL]][k],
-                            capsize=3, label=nom if j == 0 else None)
-        ax.set_xticks(range(3), meds)
-        ax.set(ylabel="Estimación (IC 95 %)", title="Desarrollo (usado en la selección) frente a la prueba interna")
-        ax.yaxis.set_major_formatter(COMA)
-        ax.legend(frameon=False, fontsize=8, loc="lower left")
+        fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.8), gridspec_kw={"wspace": 0.55})
+        for j, ax in enumerate(axs):
+            for k, (nom, vals) in enumerate(filas):
+                e, li, ls_ = vals[j]
+                ax.errorbar(k, e, yerr=[[max(0.0, e - li)], [max(0.0, ls_ - e)]], fmt="os"[k], color=["0.45", COLORES[R.PRINCIPAL]][k],
+                            capsize=3, label=nom)
+                ax.annotate(c(e, 4), (k, e), xytext=(6, 0), textcoords="offset points", fontsize=7.5, va="center")
+            ax.set_xticks([0, 1], ["Desarrollo", "Prueba\ninterna"])
+            ax.set_xlim(-0.5, 1.8)
+            ax.set_title(meds[j])
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _, j=j: f"{v:.{(5, 2, 4)[j]}f}".replace(".", ",")))
+        axs[0].set_ylabel("Estimación (IC 95 %)")
+        fig.suptitle("Validación de desarrollo (usada en la selección) frente a la prueba interna", fontsize=10.5, y=1.05)
         guardar(fig, salida, "oe2_desarrollo_vs_prueba")
         hechas.append("oe2_desarrollo_vs_prueba")
     return hechas

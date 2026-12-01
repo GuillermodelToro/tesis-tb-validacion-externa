@@ -1,0 +1,4 @@
+Medida,Estimación,IC 95 %,Método,n
+AUC-ROC,"0,9998","0,9996 – 1,0000",DeLong,1749
+Sensibilidad (τ),"0,9146","0,8618 – 0,9485",Wilson,150/164
+Especificidad (τ),"0,9994","0,9964 – 0,9999",Wilson,1584/1585

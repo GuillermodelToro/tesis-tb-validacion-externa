@@ -1,0 +1,90 @@
+{
+ "metodo": "Regresión logística de la clase de referencia sobre logit(puntuación); puntuaciones acotadas a [1e-6; 1-1e-6] solo para el logit; intercepto con offset (calibration-in-the-large). Descriptivo: no se recalibra.",
+ "n": 1749,
+ "n_pos": 164,
+ "resultado": {
+  "intercepto": 0.1649564555064508,
+  "pendiente": 1.3746980834919482,
+  "pendiente_li": 0.8761865618170781,
+  "pendiente_ls": 1.8732096051668183,
+  "convergio": true,
+  "separacion": false,
+  "avisos": []
+ },
+ "curva_deciles": [
+  {
+   "bin": 0,
+   "n": 137,
+   "media_puntuacion": 0.0,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 1,
+   "n": 199,
+   "media_puntuacion": 2.291457286432161e-06,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 2,
+   "n": 189,
+   "media_puntuacion": 1.2592592592592593e-05,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 3,
+   "n": 174,
+   "media_puntuacion": 3.917241379310345e-05,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 4,
+   "n": 174,
+   "media_puntuacion": 0.00010069540229885059,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 5,
+   "n": 176,
+   "media_puntuacion": 0.00025004545454545456,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 6,
+   "n": 174,
+   "media_puntuacion": 0.0005963045977011494,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 7,
+   "n": 176,
+   "media_puntuacion": 0.0014609375,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 8,
+   "n": 175,
+   "media_puntuacion": 0.012999320000000003,
+   "frecuencia_observada": 0.0
+  },
+  {
+   "bin": 9,
+   "n": 175,
+   "media_puntuacion": 0.9144170514285714,
+   "frecuencia_observada": 0.9371428571428572
+  }
+ ],
+ "brier": {
+  "analisis": "secundario",
+  "modelo": "efficientnet_b0",
+  "medida": "brier",
+  "umbral": "",
+  "estimacion": "0.0033032659066952546",
+  "li": "0.0016749545053810178",
+  "ls": "0.0053907375352761",
+  "metodo_ic": "bootstrap percentil estratificado",
+  "numerador": "",
+  "denominador": "",
+  "estado": "estimado",
+  "nota": ""
+ }
+}

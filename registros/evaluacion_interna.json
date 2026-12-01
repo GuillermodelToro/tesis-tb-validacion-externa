@@ -157,11 +157,28 @@
   },
   "secundario": {
    "ruta": "registros/secundario_arquitecturas.csv",
-   "sha256": "a17872c43f927d1ae6a8c09080bef6a6df95ab6e3ef72e37f2b9aadb812645fb"
+   "sha256": "818e5328d317a3b7eef278e01e09bb75f809d3775f1fe4adc400207b6fe8aa10"
   },
   "latente": {
    "ruta": "registros/latente_interna.csv",
-   "sha256": "e553d086cc3747316dfe4b5ad9550411d14cc3c5a8a50292a9552ac605a8fd32"
+   "sha256": "fb6eb2ffdc13cec7cc467e5dcaa9ad02a9bbc66bd5c722abd32b74c033ab2c4a"
   }
- }
+ },
+ "recalculos_metricas": [
+  {
+   "fecha": "2026-12-01T15:03:44-05:00",
+   "motivo": "recálculo desde predicciones guardadas (sin inferencia)",
+   "sha256_antes": {
+    "resultados": "9a1b1f20e2db0c885d0550ba5c78712a6c95f5503886d547d30a46afbde30bc9",
+    "secundario": "a17872c43f927d1ae6a8c09080bef6a6df95ab6e3ef72e37f2b9aadb812645fb",
+    "latente": "e553d086cc3747316dfe4b5ad9550411d14cc3c5a8a50292a9552ac605a8fd32"
+   },
+   "sha256_despues": {
+    "resultados": "9a1b1f20e2db0c885d0550ba5c78712a6c95f5503886d547d30a46afbde30bc9",
+    "secundario": "818e5328d317a3b7eef278e01e09bb75f809d3775f1fe4adc400207b6fe8aa10",
+    "latente": "fb6eb2ffdc13cec7cc467e5dcaa9ad02a9bbc66bd5c722abd32b74c033ab2c4a"
+   },
+   "predicciones_sin_cambios": true
+  }
+ ]
 }

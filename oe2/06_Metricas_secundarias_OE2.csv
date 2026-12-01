@@ -1,0 +1,24 @@
+analisis,modelo,medida,umbral,estimacion,li,ls,metodo_ic,numerador,denominador,estado,nota
+secundario,efficientnet_b0,vpp,0.898767,0.9933774834437086,0.9634445765212873,0.9988300050721444,Wilson,150,151,estimado,
+secundario,efficientnet_b0,vpn,0.898767,0.9912390488110138,0.9853478248128891,0.9947741412872164,Wilson,1584,1598,estimado,
+secundario,efficientnet_b0,exactitud,0.898767,0.9914236706689536,0.9858976130747182,0.9947957584504722,Wilson,1734,1749,estimado,
+secundario,efficientnet_b0,f1,0.898767,0.9523809523809523,0.9250814332247557,0.9721362229102167,bootstrap percentil estratificado,,,estimado,
+secundario,efficientnet_b0,matriz_vp,0.898767,,,,recuento,150,,estimado,
+secundario,efficientnet_b0,matriz_fn,0.898767,,,,recuento,14,,estimado,
+secundario,efficientnet_b0,matriz_vn,0.898767,,,,recuento,1584,,estimado,
+secundario,efficientnet_b0,matriz_fp,0.898767,,,,recuento,1,,estimado,
+secundario,efficientnet_b0,sensibilidad,0.051942,1.0,0.9771125748805723,0.9999999999999999,Wilson,164,164,estimado,
+secundario,efficientnet_b0,especificidad,0.051942,0.9892744479495268,0.9828902237413253,0.993292762540527,Wilson,1568,1585,estimado,
+secundario,efficientnet_b0,vpp,0.051942,0.9060773480662984,0.8547447918110028,0.9405313380024808,Wilson,164,181,estimado,
+secundario,efficientnet_b0,vpn,0.051942,1.0,0.9975560774280785,1.0,Wilson,1568,1568,estimado,
+secundario,efficientnet_b0,exactitud,0.051942,0.9902801600914809,0.9844887884673952,0.9939225740490107,Wilson,1732,1749,estimado,
+secundario,efficientnet_b0,f1,0.051942,0.9507246376811594,0.9265536723163842,0.9704142011834319,bootstrap percentil estratificado,,,estimado,
+secundario,efficientnet_b0,matriz_vp,0.051942,,,,recuento,164,,estimado,
+secundario,efficientnet_b0,matriz_fn,0.051942,,,,recuento,0,,estimado,
+secundario,efficientnet_b0,matriz_vn,0.051942,,,,recuento,1568,,estimado,
+secundario,efficientnet_b0,matriz_fp,0.051942,,,,recuento,17,,estimado,
+secundario,efficientnet_b0,auc_pr_precision_promedio,,0.9984231518957776,0.9961100934105701,0.9998195987877039,bootstrap percentil estratificado,,,estimado,prevalencia de referencia=0.093768
+complementario,efficientnet_b0,auc_pr_trapecio,,0.9984179737819165,,,,,,estimado,interpolación lineal; puede sobrestimar respecto de la precisión promedio
+secundario,efficientnet_b0,brier,,0.0033032659066952546,0.0016749545053810178,0.0053907375352761,bootstrap percentil estratificado,,,estimado,
+secundario,efficientnet_b0,calibracion_intercepto,,0.1649564555064508,,,regresión logística con offset,,,estimado,
+secundario,efficientnet_b0,calibracion_pendiente,,1.3746980834919482,0.8761865618170781,1.8732096051668183,Wald (regresión logística),,,estimado,avisos=[]

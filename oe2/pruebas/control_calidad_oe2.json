@@ -1,0 +1,201 @@
+{
+ "n_controles": 39,
+ "aprobados": 39,
+ "controles": [
+  {
+   "control": "efficientnet_b0: cada imagen de la partición una sola vez",
+   "resultado": "aprobado",
+   "detalle": "n=1749"
+  },
+  {
+   "control": "efficientnet_b0: SHA del modelo = registro",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "efficientnet_b0: clases = (puntuación ≥ umbral)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "efficientnet_b0: puntuación oficial = bruta con 6 decimales (EN-01)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "efficientnet_b0: sigmoide(logit) = puntuación bruta",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "densenet121: cada imagen de la partición una sola vez",
+   "resultado": "aprobado",
+   "detalle": "n=1749"
+  },
+  {
+   "control": "densenet121: SHA del modelo = registro",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "densenet121: clases = (puntuación ≥ umbral)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "densenet121: puntuación oficial = bruta con 6 decimales (EN-01)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "densenet121: sigmoide(logit) = puntuación bruta",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "resnet50: cada imagen de la partición una sola vez",
+   "resultado": "aprobado",
+   "detalle": "n=1749"
+  },
+  {
+   "control": "resnet50: SHA del modelo = registro",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "resnet50: clases = (puntuación ≥ umbral)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "resnet50: puntuación oficial = bruta con 6 decimales (EN-01)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "resnet50: sigmoide(logit) = puntuación bruta",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "latentes: las 36 de la partición, una vez",
+   "resultado": "aprobado",
+   "detalle": "n=36"
+  },
+  {
+   "control": "VP + FN = 164; VN + FP = 1 585; total = 1 749",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "AUC (sklearn) = AUC informado",
+   "resultado": "aprobado",
+   "detalle": "0.9998384242517504"
+  },
+  {
+   "control": "IC DeLong (implementación directa) = informado",
+   "resultado": "aprobado",
+   "detalle": "li=np.float64(0.9996447963871914)"
+  },
+  {
+   "control": "sensibilidad con 0.898767: recuento y Wilson (statsmodels)",
+   "resultado": "aprobado",
+   "detalle": "150/164 [0.861819; 0.948469]"
+  },
+  {
+   "control": "especificidad con 0.898767: recuento y Wilson (statsmodels)",
+   "resultado": "aprobado",
+   "detalle": "1584/1585 [0.996435; 0.999889]"
+  },
+  {
+   "control": "matriz vp con 0.898767",
+   "resultado": "aprobado",
+   "detalle": "150"
+  },
+  {
+   "control": "matriz fn con 0.898767",
+   "resultado": "aprobado",
+   "detalle": "14"
+  },
+  {
+   "control": "matriz vn con 0.898767",
+   "resultado": "aprobado",
+   "detalle": "1584"
+  },
+  {
+   "control": "matriz fp con 0.898767",
+   "resultado": "aprobado",
+   "detalle": "1"
+  },
+  {
+   "control": "sensibilidad con 0.051942: recuento y Wilson (statsmodels)",
+   "resultado": "aprobado",
+   "detalle": "164/164 [0.977113; 1.000000]"
+  },
+  {
+   "control": "especificidad con 0.051942: recuento y Wilson (statsmodels)",
+   "resultado": "aprobado",
+   "detalle": "1568/1585 [0.982890; 0.993293]"
+  },
+  {
+   "control": "matriz vp con 0.051942",
+   "resultado": "aprobado",
+   "detalle": "164"
+  },
+  {
+   "control": "matriz fn con 0.051942",
+   "resultado": "aprobado",
+   "detalle": "0"
+  },
+  {
+   "control": "matriz vn con 0.051942",
+   "resultado": "aprobado",
+   "detalle": "1568"
+  },
+  {
+   "control": "matriz fp con 0.051942",
+   "resultado": "aprobado",
+   "detalle": "17"
+  },
+  {
+   "control": "AUC-PR (precisión promedio, sklearn)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "Brier",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "AUC densenet121 (sklearn)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "diferencia de AUC frente a densenet121",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "AUC resnet50 (sklearn)",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "diferencia de AUC frente a resnet50",
+   "resultado": "aprobado",
+   "detalle": ""
+  },
+  {
+   "control": "latentes ≥ τ",
+   "resultado": "aprobado",
+   "detalle": "34"
+  },
+  {
+   "control": "SHA de los modelos congelados sin cambios después de la evaluación",
+   "resultado": "aprobado",
+   "detalle": "{'modelo_congelado/principal.pt': True, 'modelo_congelado/secundario_densenet121.pt': True, 'modelo_congelado/secundario_resnet50.pt': True}"
+  }
+ ]
+}
