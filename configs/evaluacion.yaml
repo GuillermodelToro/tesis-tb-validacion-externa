@@ -31,6 +31,7 @@ casos_degenerados:
 
 # Archivos de entrada y salida
 constancia_h3: registros/constancia_H3.pdf
+declaracion_h3_provisional: registros/H3_declaracion_provisional.json   # admitida por decisión de los tesistas (01/12/2026)
 decisiones: registros/decisiones_pre_oe2.json
 salidas:
   ficha_predicciones: registros/ficha_predicciones_interna.csv      # campos de la Tabla 27 (Anexo H)

@@ -107,10 +107,15 @@ def controles_preejecucion(cfg: dict, reg: dict) -> list[dict]:
         c.append({"requisito": req, "estado": "cumple" if ok else "falla", "critico": critico, "evidencia": ev})
 
     p = ruta(cfg["constancia_h3"])
-    add("H3: constancia del envío del registro de congelamiento al asesor (plan v1.4, paso 3.3)",
-        p.is_file() and p.stat().st_size > 0,
-        {"archivo": cfg["constancia_h3"], "sha256": sha256_archivo(p) if p.is_file() else None,
-         "modificado": datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat(timespec="seconds") if p.is_file() else None})
+    prov = ruta(cfg["declaracion_h3_provisional"])
+    hay_pdf = p.is_file() and p.stat().st_size > 0
+    c.append({"requisito": "H3: constancia del envío del registro de congelamiento al asesor (plan v1.4, paso 3.3)",
+              "estado": "cumple" if hay_pdf else ("cumple_con_salvedad" if prov.is_file() else "falla"), "critico": True,
+              "evidencia": {"archivo": cfg["constancia_h3"], "sha256": sha256_archivo(p) if hay_pdf else None,
+                            "modificado": datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat(timespec="seconds") if hay_pdf else None,
+                            "declaracion_provisional": cfg["declaracion_h3_provisional"] if prov.is_file() else None,
+                            "sha256_declaracion": sha256_archivo(prov) if prov.is_file() else None,
+                            "salvedad": None if hay_pdf else "Constancia firmada pendiente; se evalúa con la declaración provisional de los tesistas (DEV-09 si la constancia resultara posterior)"}})
     d = ruta(cfg["decisiones"])
     dec = json.loads(d.read_text(encoding="utf-8")) if d.is_file() else {}
     for k, txt in (("h3_aprobado", "H3 aprobado por el asesor"), ("en01_aprobada", "EN-01 aprobada (definición de la puntuación)"),
@@ -232,7 +237,7 @@ def oficial(reg, cfg, cfg_e) -> int:
     out_ctrl = ruta("oe2/02_Control_preejecucion_OE2.json")
     out_ctrl.parent.mkdir(parents=True, exist_ok=True)
     out_ctrl.write_bytes((json.dumps({"fecha": ahora(), "modo": "oficial", "controles": ctrl}, ensure_ascii=False, indent=1) + "\n").encode())
-    fallos = [x["requisito"] for x in ctrl if x["critico"] and x["estado"] != "cumple"]
+    fallos = [x["requisito"] for x in ctrl if x["critico"] and x["estado"] not in ("cumple", "cumple_con_salvedad")]
     if fallos:
         print("DETENIDO: no se cumplen los controles de preejecución:\n - " + "\n - ".join(fallos))
         return 3
@@ -312,7 +317,7 @@ def main(argv=None) -> int:
         p.write_bytes((json.dumps({"fecha": ahora(), "modo": "control (sin inferencia)", "controles": ctrl}, ensure_ascii=False, indent=1) + "\n").encode())
         for x in ctrl:
             print(f"[{x['estado']:6}] {x['requisito']}")
-        return 0 if all(x["estado"] == "cumple" for x in ctrl if x["critico"]) else 3
+        return 0 if all(x["estado"] in ("cumple", "cumple_con_salvedad") for x in ctrl if x["critico"]) else 3
     if a.verificar_unica:
         return verificar_unica(reg, cfg)
     return oficial(reg, cfg, cfg_e)

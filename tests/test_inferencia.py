@@ -80,7 +80,8 @@ def test_latente_proporcion_wilson():
 
 def test_control_falla_sin_constancia_h3(monkeypatch, tmp_path):
     monkeypatch.setattr(I.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0, stdout="", stderr=""))
-    cfg = dict(CFG, constancia_h3=str(tmp_path / "no_existe.pdf"), decisiones=str(tmp_path / "no_existe.json"))
+    cfg = dict(CFG, constancia_h3=str(tmp_path / "no_existe.pdf"), decisiones=str(tmp_path / "no_existe.json"),
+               declaracion_h3_provisional=str(tmp_path / "no_existe_prov.json"))
     import json
     from src.comun import ruta
     reg = json.loads(ruta("registros/registro_congelamiento.json").read_text(encoding="utf-8"))

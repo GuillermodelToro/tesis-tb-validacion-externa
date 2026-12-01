@@ -1,0 +1,9 @@
+{
+ "tipo": "declaracion_provisional_H3",
+ "registrada": "2026-12-01T14:59:07-05:00",
+ "declaracion_de_los_tesistas": "El registro de congelamiento (registros/registro_congelamiento.json) se entregó formalmente al asesor, Mg. Juan Orlando Salazar Campos, que lo aprobó e indicó continuar con el procedimiento. A la constancia le falta la firma del asesor; los tesistas la entregarán al finalizar.",
+ "texto_literal_del_tesista": "al finalizar te lo paso, mi asesor se olvido de colocar una firma y me dijo que siga con el procedimiento",
+ "sha256_registro_congelamiento": "80eded0cb47587dbe8f00797b38540abfad0d0456df0e882db0855f8545c67ef",
+ "pendiente": "archivar registros/constancia_H3.pdf. Su fecha de comunicación debe ser anterior al inicio de la evaluación interna (registros/evaluacion_interna_INICIADA.json); si no lo es, se registrará como desviación DEV-09",
+ "evidencia_temporal": "Este archivo se publica en GitHub (origin/main) antes de la evaluación; la API de actividad de GitHub registra la hora del push"
+}
