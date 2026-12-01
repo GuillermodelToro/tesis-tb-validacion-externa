@@ -70,3 +70,5 @@ Los asuntos exclusivamente hospitalarios no impiden OE2: autorizaciones, periodo
 - medición del tráfico de red en el navegador.
 
 **DETENIDO AQUÍ. No se ejecuta el Prompt 2.**
+
+Commit de la auditoría: `fec2595` (01/12/2026, 14:16 −05:00), enviado a `origin/main`. Los SHA-256 de `manifiestos/manifiesto_final_sha256.csv` corresponden a la copia de trabajo en Windows: Git normaliza a LF algunos archivos de texto, por lo que un clon puede dar otro hash en esos `.md`, `.csv`, `.json` y `.log`. Los binarios (DOCX, PDF, PNG, pesos) no cambian.
