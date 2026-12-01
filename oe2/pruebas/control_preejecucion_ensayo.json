@@ -1,60 +1,63 @@
 {
- "fecha": "2026-12-01T14:48:27-05:00",
+ "fecha": "2026-12-01T14:59:50-05:00",
  "modo": "control (sin inferencia)",
  "controles": [
   {
    "requisito": "H3: constancia del envío del registro de congelamiento al asesor (plan v1.4, paso 3.3)",
-   "estado": "falla",
+   "estado": "cumple_con_salvedad",
    "critico": true,
    "evidencia": {
     "archivo": "registros/constancia_H3.pdf",
     "sha256": null,
-    "modificado": null
+    "modificado": null,
+    "declaracion_provisional": "registros/H3_declaracion_provisional.json",
+    "sha256_declaracion": "da33704e43b2daf8bb8aa1484e9a909e5bf8a686ad6c301b57c08b74964e1efc",
+    "salvedad": "Constancia firmada pendiente; se evalúa con la declaración provisional de los tesistas (DEV-09 si la constancia resultara posterior)"
    }
   },
   {
    "requisito": "H3 aprobado por el asesor",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
     "archivo": "registros/decisiones_pre_oe2.json",
-    "valor": null
+    "valor": true
    }
   },
   {
    "requisito": "EN-01 aprobada (definición de la puntuación)",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
     "archivo": "registros/decisiones_pre_oe2.json",
-    "valor": null
+    "valor": true
    }
   },
   {
    "requisito": "EN-06 aprobada (casos degenerados)",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
     "archivo": "registros/decisiones_pre_oe2.json",
-    "valor": null
+    "valor": true
    }
   },
   {
    "requisito": "Duplicados entre conjuntos resueltos",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
     "archivo": "registros/decisiones_pre_oe2.json",
-    "valor": null
+    "valor": true
    }
   },
   {
    "requisito": "Requisito ético de la fase pública (exoneración)",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
     "archivo": "registros/decisiones_pre_oe2.json",
-    "valor": null
+    "valor": true
    }
   },
   {
@@ -104,11 +107,11 @@
   },
   {
    "requisito": "Árbol Git limpio (código y configuración versionados)",
-   "estado": "falla",
+   "estado": "cumple",
    "critico": true,
    "evidencia": {
-    "git_status": "?? auditoria_pre_oe2/evidencias/verificacion_en01.json\n?? auditoria_pre_oe2/scripts/verificar_en01.py\n?? configs/evaluacion.yaml\n?? oe2/\n?? src/evaluacion/inferencia.py\n?? src/evaluacion/resultados_oe2.py\n?? tests/test_inferencia.py",
-    "commit": "34144a9d93858deb1be4117ddbaae80da641b2fd"
+    "git_status": "",
+    "commit": "e601454f99d6cc552fc4acc1de4c902c4dee320e"
    }
   },
   {
