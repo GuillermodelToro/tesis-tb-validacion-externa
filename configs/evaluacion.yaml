@@ -1,0 +1,43 @@
+# Paso 4.2 (OE2): evaluación única de la prueba interna. Parámetros preestablecidos (plan v1.4; informe, Tabla 8;
+# auditoría pre-OE2: EN-01 y EN-06, aprobadas el 01/12/2026). No se modifican después de ver resultados.
+
+conjuntos:
+  principal: prueba_interna           # 1 749 imágenes (164 positivas, 1 585 negativas)
+  latente: latente_interna            # 36 imágenes de TB solo latente (análisis descriptivo separado)
+recuentos_esperados:
+  prueba_interna: {n: 1749, positivas: 164, negativas: 1585}
+  latente_interna: {n: 36}
+
+# EN-01: la «puntuación» es la del procedimiento congelado: src/modelos/entrenar.py::predecir con autocast FP16
+# (configs/entrenamiento.yaml: amp) y redondeo a 6 decimales con f"{s:.6f}", igual que pred_validacion.csv, sobre
+# la que se fijaron τ y τ′. Verificado en la validación de desarrollo: 0 diferencias en las 1 265 puntuaciones
+# (auditoria_pre_oe2/evidencias/verificacion_en01.json). Regla de clase: puntuación ≥ umbral.
+decimales_puntuacion: 6
+regla_clase: mayor_o_igual
+
+# Medidas (Tabla 8): Wilson para proporciones; DeLong para el AUC-ROC; bootstrap estratificado para AUC-PR y
+# medidas sin fórmula cerrada; calibración descriptiva con logit acotado solo para la regresión.
+nivel_confianza: 0.95
+bootstrap: {n_remuestreos: 2000, semilla: 2027}
+calibracion: {eps_logit: 1.0e-6, n_bins_curva: 10}
+
+# EN-06 (O33/O34): tratamiento predefinido de casos degenerados (ver auditoria_pre_oe2/13_Decisiones_01-12-2026.md)
+casos_degenerados:
+  delong_varianza_nula: "informar AUC puntual; IC DeLong 'no estimable (varianza nula)'; complementario: IC bootstrap percentil"
+  delong_pareada_varianza_nula: "diferencia descriptiva; contraste 'no estimable'"
+  calibracion_separacion_o_no_convergencia: "intercepto y pendiente 'no estimables'; se informan Brier y curva"
+  proporcion_denominador_cero: "'no estimable'"
+  puntuacion_no_finita: "incidencia registrada; la imagen permanece en el denominador previsto y la evaluación no se declara completa"
+
+# Archivos de entrada y salida
+constancia_h3: registros/constancia_H3.pdf
+decisiones: registros/decisiones_pre_oe2.json
+salidas:
+  ficha_predicciones: registros/ficha_predicciones_interna.csv      # campos de la Tabla 27 (Anexo H)
+  predicciones_detalle: oe2/predicciones/04_Predicciones_prueba_interna.csv
+  predicciones_latente: oe2/predicciones/09_Predicciones_TB_latente.csv
+  resultados: registros/resultados_internos.csv
+  secundario: registros/secundario_arquitecturas.csv
+  latente: registros/latente_interna.csv
+  manifiesto: registros/evaluacion_interna.json
+  marca_inicio: registros/evaluacion_interna_INICIADA.json

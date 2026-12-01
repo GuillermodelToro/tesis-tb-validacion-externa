@@ -1,0 +1,166 @@
+{
+ "fecha": "2026-12-01T14:48:27-05:00",
+ "modo": "control (sin inferencia)",
+ "controles": [
+  {
+   "requisito": "H3: constancia del envío del registro de congelamiento al asesor (plan v1.4, paso 3.3)",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/constancia_H3.pdf",
+    "sha256": null,
+    "modificado": null
+   }
+  },
+  {
+   "requisito": "H3 aprobado por el asesor",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/decisiones_pre_oe2.json",
+    "valor": null
+   }
+  },
+  {
+   "requisito": "EN-01 aprobada (definición de la puntuación)",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/decisiones_pre_oe2.json",
+    "valor": null
+   }
+  },
+  {
+   "requisito": "EN-06 aprobada (casos degenerados)",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/decisiones_pre_oe2.json",
+    "valor": null
+   }
+  },
+  {
+   "requisito": "Duplicados entre conjuntos resueltos",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/decisiones_pre_oe2.json",
+    "valor": null
+   }
+  },
+  {
+   "requisito": "Requisito ético de la fase pública (exoneración)",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "archivo": "registros/decisiones_pre_oe2.json",
+    "valor": null
+   }
+  },
+  {
+   "requisito": "SHA-256 de modelo_congelado/principal.pt",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "registrado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e",
+    "calculado": "d5889e4657ae65977120c7397f717a9e206ad639a750931cd3568bf9cb1b481e"
+   }
+  },
+  {
+   "requisito": "SHA-256 de modelo_congelado/secundario_densenet121.pt",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "registrado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9",
+    "calculado": "fec7e3b09058f7b0544dd4f5ce510c79f83eac905c3a65ac863b7e20756a57e9"
+   }
+  },
+  {
+   "requisito": "SHA-256 de modelo_congelado/secundario_resnet50.pt",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "registrado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444",
+    "calculado": "b1004e78805ad4a0e8840901b63c79e95642bffbc17a1e92312b11b0ea003444"
+   }
+  },
+  {
+   "requisito": "src.modelos.congelar --verificar",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "codigo": 0,
+    "salida": "VERIFICACIÓN OK\n"
+   }
+  },
+  {
+   "requisito": "src.datos.particion --verificar",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "codigo": 0,
+    "salida": "SHA recalculado: 6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16\nSHA del archivo: 6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16\nSHA registrado:  6adf0ffd1a0e35a8ce8ce496c4041573790a87379b9858f42b6b7ca5478eee16\nVERIFICACIÓN OK\n"
+   }
+  },
+  {
+   "requisito": "Árbol Git limpio (código y configuración versionados)",
+   "estado": "falla",
+   "critico": true,
+   "evidencia": {
+    "git_status": "?? auditoria_pre_oe2/evidencias/verificacion_en01.json\n?? auditoria_pre_oe2/scripts/verificar_en01.py\n?? configs/evaluacion.yaml\n?? oe2/\n?? src/evaluacion/inferencia.py\n?? src/evaluacion/resultados_oe2.py\n?? tests/test_inferencia.py",
+    "commit": "34144a9d93858deb1be4117ddbaae80da641b2fd"
+   }
+  },
+  {
+   "requisito": "Código de preprocesamiento/predicción y partición sin cambios desde el congelamiento",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "commit_congelamiento": "4d19413a73405f3447f45f80880e24687365af95",
+    "archivos_con_cambios": ""
+   }
+  },
+  {
+   "requisito": "No existe una evaluación interna previa",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "archivos_existentes": []
+   }
+  },
+  {
+   "requisito": "Recuentos de la partición (prueba interna y latentes)",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "prueba_interna": {
+     "n": 1749,
+     "positivas": 164,
+     "ids_unicos": true
+    },
+    "latente_interna": {
+     "n": 36,
+     "positivas": 0,
+     "ids_unicos": true
+    }
+   }
+  },
+  {
+   "requisito": "Umbrales exactos coinciden (umbrales.json = registro de congelamiento)",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "tau": 0.898767,
+    "tau_youden": 0.051942
+   }
+  },
+  {
+   "requisito": "GPU disponible (mismo dispositivo que el congelamiento)",
+   "estado": "cumple",
+   "critico": true,
+   "evidencia": {
+    "gpu": "NVIDIA GeForce RTX 3060"
+   }
+  }
+ ]
+}

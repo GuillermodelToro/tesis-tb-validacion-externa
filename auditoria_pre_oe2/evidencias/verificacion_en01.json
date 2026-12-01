@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-12-01T14:41:57-05:00",
+ "conjunto": "validacion_desarrollo",
+ "n": 1265,
+ "tau": 0.898767,
+ "tau_youden": 0.051942,
+ "procedimiento_congelado": "src/modelos/entrenar.py::predecir(amp=configs/entrenamiento.yaml:amp) + formato f'{s:.6f}' (pred_validacion.csv)",
+ "tam_lote": 16,
+ "amp": true,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.14.1+cu130",
+ "determinismo_amp_entre_corridas_max_abs": 0.0,
+ "determinismo_amp_redondeo6_identico": true,
+ "max_diferencia_amp_vs_registro": {
+  "id": "h1511",
+  "registro": 1e-06,
+  "amp": 5.004225158700137e-07,
+  "y": 0
+ },
+ "candidatas": {
+  "A_amp_sin_redondeo": {
+   "tau": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb0166"
+    ],
+    "VP": 89,
+    "FN": 11,
+    "VN": 1165,
+    "FP": 0
+   },
+   "tau_youden": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb1043"
+    ],
+    "VP": 99,
+    "FN": 1,
+    "VN": 1154,
+    "FP": 11
+   },
+   "max_abs_vs_registro": 4.995774841299862e-07
+  },
+  "B_amp_redondeo_6": {
+   "tau": {
+    "cambios_clase_vs_registro": 0,
+    "ids": [],
+    "VP": 90,
+    "FN": 10,
+    "VN": 1165,
+    "FP": 0
+   },
+   "tau_youden": {
+    "cambios_clase_vs_registro": 0,
+    "ids": [],
+    "VP": 100,
+    "FN": 0,
+    "VN": 1154,
+    "FP": 11
+   },
+   "max_abs_vs_registro": 0.0
+  },
+  "C_fp32_sin_redondeo": {
+   "tau": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb0166"
+    ],
+    "VP": 89,
+    "FN": 11,
+    "VN": 1165,
+    "FP": 0
+   },
+   "tau_youden": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb1043"
+    ],
+    "VP": 99,
+    "FN": 1,
+    "VN": 1154,
+    "FP": 11
+   },
+   "max_abs_vs_registro": 0.029274712238311795
+  },
+  "D_fp32_redondeo_6": {
+   "tau": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb0166"
+    ],
+    "VP": 89,
+    "FN": 11,
+    "VN": 1165,
+    "FP": 0
+   },
+   "tau_youden": {
+    "cambios_clase_vs_registro": 1,
+    "ids": [
+     "tb1043"
+    ],
+    "VP": 99,
+    "FN": 1,
+    "VN": 1154,
+    "FP": 11
+   },
+   "max_abs_vs_registro": 0.02927500000000005
+  }
+ },
+ "margen_minimo_a_tau_registro": 0.026191999999999993
+}

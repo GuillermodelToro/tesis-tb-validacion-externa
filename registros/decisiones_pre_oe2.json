@@ -1,0 +1,18 @@
+{
+ "fecha_registro": "2026-12-01",
+ "fuente": "Comunicación de los tesistas en la sesión de trabajo del 01/12/2026 (auditoria_pre_oe2/13_Decisiones_01-12-2026.md)",
+ "h3_aprobado": true,
+ "h3_detalle": "Los tesistas entregaron la constancia formal al asesor (Mg. Juan Orlando Salazar Campos), que aprobó. Hay que archivar el documento en registros/constancia_H3.pdf (plan v1.4, paso 3.3).",
+ "en01_aprobada": true,
+ "en01_detalle": "Puntuación = predecir(AMP) + f'{s:.6f}', regla puntuación ≥ umbral. Es el procedimiento congelado. Verificado en la validación de desarrollo con 0 diferencias en 1 265 × 3 modelos (auditoria_pre_oe2/evidencias/verificacion_en01.json; oe2/pruebas/preparacion_desarrollo/preparacion.json).",
+ "en06_aprobada": true,
+ "en06_detalle": "Tratamiento predefinido de los casos degenerados (configs/evaluacion.yaml: casos_degenerados). Los tesistas encargaron al auditor elegir el más conveniente y justificarlo.",
+ "duplicados_resueltos": true,
+ "duplicados_detalle": "Los tesistas declaran que todos los candidatos se verificaron por revisión humana. En el repositorio no hay registro individual por par.",
+ "etica_fase_publica": true,
+ "etica_detalle": "Los tesistas declaran que existe exoneración ética para el uso de datos públicos (TBX11K). Documento a archivar.",
+ "cambios_codigo_auditoria_en_acta": true,
+ "titulo_aprobado": true,
+ "carta_comite_etica_hospital": "pendiente",
+ "modelo_abierto": true
+}

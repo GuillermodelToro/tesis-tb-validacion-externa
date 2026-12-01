@@ -1,0 +1,43 @@
+{
+ "id_ejecucion": "prep_20261201T144600",
+ "fecha": "2026-12-01T14:47:25-05:00",
+ "conjunto": "validacion_desarrollo",
+ "comparacion_con_registro": {
+  "efficientnet_b0_1e-04_1": {
+   "n": 1265,
+   "puntuaciones_distintas_al_registro": 0,
+   "max_abs": 0.0
+  },
+  "densenet121_1e-04_3": {
+   "n": 1265,
+   "puntuaciones_distintas_al_registro": 0,
+   "max_abs": 0.0
+  },
+  "resnet50_1e-04_3": {
+   "n": 1265,
+   "puntuaciones_distintas_al_registro": 0,
+   "max_abs": 0.0
+  }
+ },
+ "auc": 0.999862660944206,
+ "sens_tau": 0.9,
+ "esp_tau": 1.0,
+ "sens_tau_youden": 1.0,
+ "esp_tau_youden": 0.9905579399141631,
+ "calibracion": {
+  "intercepto": 0.18502813708598614,
+  "pendiente": 1.7743349446741068,
+  "pendiente_li": 0.8404687710161753,
+  "pendiente_ls": 2.7082011183320382,
+  "convergio": true,
+  "separacion": false,
+  "avisos": []
+ },
+ "comprobaciones": {
+  "vp_mas_fn": 100,
+  "vn_mas_fp": 1165,
+  "total": 1265,
+  "ids_unicos": true,
+  "puntuaciones_finitas": true
+ }
+}

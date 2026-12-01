@@ -171,6 +171,25 @@ for i, (h, pr, ver, comp, ev0, prop, est) in N.items():
     txt, a = ejecutada(i)
     filas.append(dict(zip(campos, [i, h, pr, ver, comp, ubicaciones(i, ev0), ev0, prop, txt, ev0, "; ".join(x for x, d in ((DOCI, "informe"), (DOCP, "plan")) if a[d]) or "—",
                                    "Sí" if est == "pendiente de aprobación" else "No", "Fase 0-8", est])))
+# Actualización del 01/12/2026: decisiones de los investigadores (13_Decisiones_01-12-2026.md)
+ACT = {
+ "D01": ("previamente resuelto", "Revisión humana de todos los candidatos declarada por los tesistas (01/12/2026); sin registro individual por par"),
+ "O09": ("previamente resuelto", "Ídem D01; riesgo residual bajo según la revisión humana declarada"),
+ "D07": ("documentado y justificado", "Exoneración ética de la fase pública declarada por los tesistas (01/12/2026)"),
+ "O29": ("corregido y verificado", "EN-01 aprobada; verificada con 0 diferencias en 1 265 × 3 modelos (verificacion_en01.json)"),
+ "N04": ("corregido y verificado", "EN-01: el procedimiento congelado (AMP + 6 decimales) reproduce el registro exactamente; no es una desviación"),
+ "O40": ("corregido y verificado", "Con EN-01 los casos de borde (tb0166, tb1043) mantienen su clase"),
+ "M07": ("corregido y verificado", "Registro N.° 1 en el acta (01/12/2026); falta adjuntar la confirmación del asesor"),
+ "N08": ("corregido y verificado", "Declaraciones fechadas el 01/12/2026, fecha real de la versión con OE2"),
+ "N20": ("documentado y justificado", "Decisión de los tesistas: el modelo será abierto"),
+ "D08": ("corregido y verificado", "Título aprobado (confirmado por los tesistas)"),
+ "O02": ("pendiente de aprobación", "Sin cambio (EN-04)"),
+}
+for f in filas:
+    if f["ID"] in ACT:
+        f["Estado final"], nota = ACT[f["ID"]]
+        f["Corrección ejecutada"] += " | 01/12/2026: " + nota
+        f["Requiere aprobación"] = "No (aprobado 01/12/2026)" if f["ID"] not in ("O02",) else f["Requiere aprobación"]
 ids77 = [k for k in list(FILAS) + list(O) + list(M)]
 assert len(ids77) == 77 and len(set(ids77)) == 77, len(ids77)
 buf = io.StringIO(newline="")

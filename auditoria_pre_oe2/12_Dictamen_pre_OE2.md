@@ -72,3 +72,11 @@ Los asuntos exclusivamente hospitalarios no impiden OE2: autorizaciones, periodo
 **DETENIDO AQUÍ. No se ejecuta el Prompt 2.**
 
 Commit de la auditoría: `fec2595` (01/12/2026, 14:16 −05:00), enviado a `origin/main`. Los SHA-256 de `manifiestos/manifiesto_final_sha256.csv` corresponden a la copia de trabajo en Windows: Git normaliza a LF algunos archivos de texto, por lo que un clon puede dar otro hash en esos `.md`, `.csv`, `.json` y `.log`. Los binarios (DOCX, PDF, PNG, pesos) no cambian.
+
+---
+
+## Adenda del 01/12/2026: decisiones de los investigadores
+
+Después de revisar este dictamen, los tesistas comunicaron que H3 está aprobado, que EN-01 y EN-06 están aprobadas, que los duplicados se revisaron por personas, que existe exoneración ética para la fase pública y que el asesor autoriza OE2 (detalle en `13_Decisiones_01-12-2026.md`). La verificación de EN-01 dio **0 diferencias** frente al registro, así que no supone ningún cambio de procedimiento.
+
+**Dictamen actualizado: APTO PARA OE2**, con una condición: archivar `registros/constancia_H3.pdf` (plan v1.4, paso 3.3). El control de preejecución automático no permite la inferencia sin ese archivo.

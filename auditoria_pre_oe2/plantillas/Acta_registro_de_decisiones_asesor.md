@@ -31,3 +31,21 @@
 | 6 | EN-03: excluir de la contingencia las 16 radiografías Shenzhen/Montgomery usadas en demostraciones | D10 | No (solo contingencia) |
 | 7 | Reglas de adjudicación bacteriológica y del antecedente de TB (propuesta) | O17, O18, M06 | No (fase hospitalaria) |
 | 8 | Aprobación del registro de desviaciones y de la matriz de trazabilidad | M01, M02 | No |
+
+---
+
+## Registro N.° 1 (transcrito de lo que comunicaron los tesistas)
+
+| Campo | Contenido |
+|---|---|
+| N.° de acta o registro | 1 |
+| Fecha | 01/12/2026 |
+| Modalidad | Lo comunicaron los tesistas en la sesión de trabajo. Los tesistas añaden la constancia o el correo del asesor |
+| Asistentes | Tesistas y asesor (Mg. Juan Orlando Salazar Campos), según los tesistas |
+| Tema | ☒ Congelamiento/H3 ☒ Preparación de OE2 ☒ Duplicados ☒ Enmienda al protocolo (EN-01, EN-06) ☒ Otro: cambios de código de la auditoría |
+| ID relacionados | H3, O29, N04 (EN-01), O33, O34 (EN-06), D01, O09 (DEV-01), D07 |
+| Antecedente y evidencia | `12_Dictamen_pre_OE2.md`, `13_Decisiones_01-12-2026.md`, `evidencias/verificacion_en01.json` |
+| Decisión adoptada | 1) **H3 aprobado**: el asesor recibió la constancia formal. 2) **EN-01** aprobada: puntuación = predecir(AMP) + 6 decimales, regla ≥; verificada con 0 diferencias. 3) **EN-06**: tratamiento predefinido de los casos degenerados (`configs/evaluacion.yaml`). 4) **Duplicados**: verificados por revisión humana, según los tesistas. 5) **Ética de la fase pública**: hay exoneración. 6) **Cambios de código de la auditoría** que quedan registrados: `src/evaluacion/delong.py` (marca `degenerado`; `delong_pareada` → `estimable`), `src/evaluacion/contrastes.py` (guarda ante varianza nula en HE1), `src/evaluacion/calibracion.py` (`convergio`, `separacion`, `avisos`) y el módulo nuevo `src/evaluacion/preparacion_futura.py`. No cambian ni métodos ni estimaciones ni artefactos congelados. 7) Autorización para ejecutar OE2 |
+| ¿Se modifica algún artefacto congelado? | ☒ No |
+| Responsable y plazo | Tesistas: archivar `registros/constancia_H3.pdf` y el documento de exoneración |
+| Firma o confirmación del asesor | [PENDIENTE: adjuntar constancia o correo] |
